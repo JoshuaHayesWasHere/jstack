@@ -7,8 +7,9 @@ You pick how far an agent goes by the phrase you use:
 | ["prototype"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | Tries several approaches on throwaway branches. | A report, then asks you what to keep. |
 | ["full stop"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | Builds one change, proves it, and opens a PR. | A PR ready for you to merge. |
 | ["full send"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) | Does the same, unattended. | A merged PR. |
+| ["run through workflow"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) | Hands a direct T3 Code request to the durable `direct-task` workflow. | A **Needs you** approval card or merged PR (zero orchestrator tokens). |
 
-Every other skill supports those three modes. You can also run any skill on its own.
+Every other skill supports those modes. You can also run any skill on its own. See [[Durable workflows]] for how T3 Code's durable engine pairs with jstack.
 
 This decision tree shows which phrase to use for a task.
 

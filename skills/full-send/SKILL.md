@@ -20,6 +20,18 @@ Before step 1, read `~/repos/jstack/docs/rules.md` in full. Its rules,
 principles, playbooks, and subagent rules apply to every step here. Where it
 and this file disagree, this file wins.
 
+## Durable workflow path (T3 Code)
+
+When running inside T3 Code with the `t3` CLI available, prefer handing
+standalone unattended code changes to `direct-workflow` (`mode: "ship"`)
+instead of keeping a live orchestrator thread awake across `no-comments`,
+score-driven `review-loop`, verification, and CI waits. If `t3 workflow start
+direct-task` fails (Workflows disabled or `direct-task` not installed on this
+machine), fall back cleanly to the in-thread steps below. Also stay in-thread
+when outside T3 Code, when the user explicitly wants live in-thread execution,
+or when the task is an ops/deploy or multi-PR coordination run that does not
+fit `direct-task`.
+
 The user grants you permission to:
 
 - Merge this task's PRs once the merge gate passes. Any other PR you open

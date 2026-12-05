@@ -58,6 +58,11 @@ of the same family, then omit `model`. Say so.
 You own every subagent's work. Review the diff and write your own summary. A
 second opinion is the same prompt on another vendor's model.
 
+When a T3 Code durable workflow starts an `agent(...)` step, the workflow
+engine owns orchestration, retries, and journaled state across steps. Each
+workflow agent step still follows the Worker rules above, and review steps
+never spawn nested subagents.
+
 Give a fix round, a follow-up, a retry, or the next queue item to a fresh
 subagent with the original brief, every later directive, and the prior
 agent's report and branch. Resume an existing subagent only when the work

@@ -24,6 +24,11 @@ full, applies here too. Run its playbook step as written. Wherever full-send
 says merged, read ready: done is every PR verified, green, and ready for the
 user, never merged.
 
+In T3 Code with durable Workflows enabled, `direct-workflow` (`mode: "review"`)
+runs the same durable pipeline and pauses at a **Needs you** approval gate
+without merging. Use it for standalone code changes when appropriate; otherwise
+run the in-thread steps below.
+
 ## Several PRs
 
 Follow full-send's "Several PRs", with these changes:

@@ -1,9 +1,10 @@
 # jstack mode rules
 
-The three modes (**prototype**, **full-stop**, **full-send**) read this file
-in full before their first step. Adapted from pstack's `poteto-mode`. Skill
-names below are jstack skills. Read [harness/README.md](harness/README.md)
-once per session for how to open them in your harness.
+The three in-thread modes (**prototype**, **full-stop**, **full-send**) read
+this file in full before their first step; **direct-workflow** hands off to T3
+Code's durable engine instead. Adapted from pstack's `poteto-mode`. Skill names
+below are jstack skills. Read [harness/README.md](harness/README.md) once per
+session for how to open them in your harness.
 
 ## Non-negotiables
 
@@ -14,6 +15,11 @@ principles whose `principle-*` SKILL.md you read this session.
 - First message: restate the user's goal and the smallest change that meets
   it, then proceed. Open each subagent brief and final report with the goal.
   A PR description opens the way **file-pr** says.
+- Durable workflows in T3 Code: when multi-stage unattended work (implement,
+  **no-comments**, score-driven **review-loop**, verification, CI wait) runs in
+  T3 Code with Workflows enabled, prefer handing it to a durable workflow
+  (**direct-workflow**; see `t3-workflows` for authoring) instead of burning
+  parent LLM context across restarts and waits.
 - A fork you could settle by running something: try it on a branch instead of
   asking. In **prototype** that is the job. In **full-stop** and
   **full-send**, run steps 3-5 of `playbooks/prototype.md` on a scratch

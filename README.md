@@ -17,8 +17,10 @@ behind the design. Its source is [`wiki/`](wiki/). To publish changes, run
 Skills live flat in `skills/<name>/`, because they open each other by
 relative path. jstack has three layers:
 
-- **Modes**: `prototype`, `full-stop`, and `full-send` take a request from
-  start to finish. Each reads [`docs/rules.md`](docs/rules.md) first.
+- **Modes**: `prototype`, `full-stop`, `full-send`, and `direct-workflow` take
+  a request from start to finish (in-thread or via T3 Code's durable workflow
+  engine). The in-thread modes (`prototype`, `full-stop`, `full-send`) read
+  [`docs/rules.md`](docs/rules.md) first.
 - **Library**: `playbooks/` (step lists) and `principle-*` skills (one rule
   each). The modes read these, and you can ask for a playbook by name.
 - **Skills**: the rest, grouped by the step of the work they serve. The
@@ -33,7 +35,7 @@ relative path. jstack has three layers:
 | [Hypothesize](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#hypothesize) | `swarm`, `arena` |
 | [Prove](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#prove) | `blast-radius`, `benchmark-checklist`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` |
 | [Review](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#review) | `review-loop`, `council`, `interrogate`, `no-comments` |
-| [Ship](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#ship) | `file-pr`, `babysit-pr`, `leaving-pr-comments`, `show-me-your-work` |
+| [Ship](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#ship) | `file-pr`, `babysit-pr`, `leaving-pr-comments`, `show-me-your-work`, `t3-workflows` |
 | [Write](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#write) | `technical-writing`, `unslop`, `bro` |
 | [Learn](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#learn) | `reflect`, `correct` |
 

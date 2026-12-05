@@ -6,7 +6,7 @@
 | `playbooks/<title>.md` | The playbooks. See [[Playbooks]]. |
 | `agents/comment-sicko.md` | The comment reviewer that [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) starts. |
 | `hooks/<script>`, `hooks/hooks.json` | Hook scripts, and the event and matcher each runs on per harness. |
-| `docs/rules.md` | Shared rules that the three modes read first. |
+| `docs/rules.md` | Shared rules that the three in-thread modes read first. |
 | `docs/subagents.md` | Rules for starting subagents, and the rules every subagent reads. |
 | `docs/models.md` | The model for each role. See [[Models and seats]]. |
 | `docs/harness/` | Maps pstack's Cursor names to Claude Code, Codex, Cursor, and Antigravity. |
@@ -17,10 +17,10 @@
 | `settings.example.json` | The published settings template. |
 | `settings.json` | The live settings. Not tracked, because it names private config paths. |
 | `UPSTREAM.md` | Source commits and every local change. |
-| `licenses/` | The MIT licenses for pstack and tstack. |
+| `licenses/` | The MIT licenses for pstack, tstack, and t3code. |
 | `install` | Links everything into place. |
 
-To count the skills, run `ls ~/repos/jstack/skills | wc -l`. The count at this commit is 58.
+To count the skills, run `ls ~/repos/jstack/skills | wc -l`. The count at this commit is 60.
 
 ## What `install` links
 

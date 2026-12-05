@@ -14,12 +14,21 @@ right.
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never run
-both on the same PR. Every watcher on a GitHub account shares one rate limit.
+per PR: the `pr-babysit` durable workflow (when active in T3 Code),
+`watch_pull_request` in T3 Code, or `pr-wait` everywhere else. Never run two
+watchers on the same PR, and never let both a live thread and `pr-babysit` push
+fixes to the same branch at the same time. Every watcher on a GitHub account
+shares one rate limit.
 
-### In T3 Code: `watch_pull_request`
+### In T3 Code: `pr-babysit` workflow or `watch_pull_request`
 
-Handle the existing checks and comments first. Then call
+Before calling `watch_pull_request`, check whether an active `pr-babysit`
+workflow run (status `running`, `waiting`, or `paused`) already owns the PR
+(`t3 workflow list --subject <pr-url>` when `t3` is available). If an active
+`pr-babysit` run owns the PR, let it drive CI waits and bounded auto-fixes
+instead of adding a second watcher in this thread.
+
+Otherwise, handle the existing checks and comments first, then call
 `watch_pull_request` and end your turn. T3 Code wakes you with a message when
 a check fails, the required checks pass, someone comments or reviews, or the
 branch conflicts.

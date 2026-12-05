@@ -109,10 +109,11 @@ In this order:
 
 When the change went through `review-loop`, add its line first:
 
-`Reviewed with review-loop: <N> rounds with <model> at <effort>. Reviewer verdict: <verdict>.`
+`Reviewed with review-loop: <N> rounds with <model> at <effort>. Score: <r1> -> ... -> <rN>/10. Reviewer verdict: <verdict>.`
 
-Drop `at <effort>` when the effort was not reported to you. A `council`
-section goes above both lines.
+Drop `at <effort>` when the effort was not reported to you, and drop the
+`Score:` segment only when no scores were returned. A `council` section goes
+above both lines.
 
 End with the public model name and harness that made the changes, for example
 `Created with <model> in <harness>.` Include subagent models that wrote part
@@ -127,8 +128,11 @@ hostname. Look at every screenshot for them too: window titles, terminal
 prompts, and file paths.
 
 Write the body to a file and pass it with `--body-file`. Open a real PR rather
-than a draft so review bots run. If `gh pr create` fails because the GraphQL
-rate limit is used up, open it through REST with
+than a draft when filing manually after local review so review bots run; inside
+a durable T3 workflow, open a **draft** PR until `no-comments`, `review-loop`,
+and `verify` finish so `pr-babysit` does not race the review loop (the workflow
+marks it ready once verification passes). If `gh pr create` fails because the
+GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 If the user also asked to babysit it, continue with the `babysit-pr` skill.
 

@@ -1,4 +1,4 @@
-Use this guide to bring changes from pstack and tstack into jstack.
+Use this guide to bring changes from pstack, tstack, and t3code into jstack.
 
 `UPSTREAM.md` records the commit that jstack copied from each source. It also lists every local change. Keep both current.
 
@@ -7,6 +7,7 @@ Use this guide to bring changes from pstack and tstack into jstack.
 	```sh
 	git clone https://github.com/cursor/plugins /tmp/up/plugins
 	git clone https://github.com/t3dotgg/tstack /tmp/up/tstack
+	git clone https://github.com/pingdotgg/t3code /tmp/up/t3code
 	```
 
 2. List what changed since the recorded commit. Use the commit from `UPSTREAM.md`:
@@ -14,6 +15,7 @@ Use this guide to bring changes from pstack and tstack into jstack.
 	```sh
 	git -C /tmp/up/plugins diff <recorded-commit> HEAD --stat -- pstack/
 	git -C /tmp/up/tstack diff <recorded-commit> HEAD --stat
+	git -C /tmp/up/t3code diff <recorded-commit> HEAD --stat -- skills/t3-workflows/
 	```
 
 3. For each changed file that jstack also has, read the upstream diff. Port the change by hand. Keep the local changes that `UPSTREAM.md` lists.
