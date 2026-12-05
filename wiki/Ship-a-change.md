@@ -22,9 +22,9 @@ This flowchart shows a `full stop` run from your message to your merge.
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    ask("You state the change and say full stop") --> build("Agent picks a playbook, finishes the change, and proves it")
-    build --> review("A reviewer model reviews it with review-loop")
-    review --> pr("Agent files the PR and babysits CI and review bots")
+    ask("You state the change and say full stop") --> build("Agent picks a playbook, finishes the change, runs no-comments, and proves it")
+    build --> review("Reviewer scores the diff in review-loop until 10/10 and APPROVE")
+    review --> pr("Agent files the PR and babysits CI (or pr-babysit owns it in T3)")
     pr --> gate("Agent checks the merge gate and stops")
     gate --> report("Agent reports the PR link, head commit, proof, and review outcome")
     report --> merge("You merge when you agree")

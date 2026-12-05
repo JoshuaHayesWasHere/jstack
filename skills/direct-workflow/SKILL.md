@@ -1,0 +1,55 @@
+---
+name: direct-workflow
+description: Hand a direct user request off to T3 Code's durable `direct-task` workflow. Use when the user asks to "run through workflow", "direct workflow", "workflow full send", or "hand to workflow".
+metadata:
+  group: Modes
+  group-order: "1"
+---
+
+# Direct Workflow
+
+Hand a direct request in T3 Code (from mobile or desktop, skipping an issue
+tracker or external coordinator) off to the durable `direct-task` workflow so
+orchestration runs in TypeScript at zero LLM coordinator cost and survives
+server restarts.
+
+## Steps
+
+1. Gather parameters from the user's request and current project:
+   - `project`: the current project's root folder (not a temporary worktree
+     path).
+   - `task`: the user's full request verbatim, plus any brief context already
+     gathered in this thread.
+   - `title`: short 4 to 8 word title for the workflow run.
+   - `mode`: `"ship"` if the user explicitly asked for `full send`, `ship it`,
+     or `auto-merge`; otherwise `"review"` (pauses at **Workflows -> Needs you**
+     before merging).
+   - `minReviewScore`: omit for the default **10/10** score-driven review gate,
+     or pass `9` or `8` if the user explicitly named a lower bar.
+   - `attachments`: absolute paths of any local screenshots or files attached
+     in this thread.
+   - `baseRef`: omit for `origin/main`, or pass an explicit branch if stacked
+     on unmerged work.
+2. Pick a short deterministic idempotency key (for example
+   `direct-<slug>-<YYYYMMDD-HHMM>`).
+3. Start the durable run through the `t3` CLI:
+   ```sh
+   t3 workflow start direct-task \
+     --input '<json>' \
+     --key '<idempotency-key>'
+   ```
+   If the command fails (Workflows off or `direct-task` not installed on this
+   machine), say so in one line and fall back to the in-thread `full-send`
+   (`mode: "ship"`) or `full-stop` (`mode: "review"`) skill.
+4. Once `t3 workflow start` succeeds, do not duplicate the implementation in this
+   thread and do not poll or sleep waiting for it.
+5. Reply concisely with the returned `runId`, chosen `mode`, and where to track
+   or approve it (**Open workflows -> Needs you**).
+
+## When not to hand off
+
+- Interactive design workshops, open-ended architecture exploration, or
+  read-only measurements stay in chat until the user asks to send the finalized
+  spec to the workflow.
+- Production deploys, live database migrations, and infrastructure ops do not
+  run through `direct-task`.

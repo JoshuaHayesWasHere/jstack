@@ -3,7 +3,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 
 declare -A want
-for name in prototype full-stop full-send; do want[$name]="Modes 1"; done
+for name in prototype full-stop full-send direct-workflow; do want[$name]="Modes 1"; done
 order=1
 while IFS= read -r row; do
     order=$((order + 1))

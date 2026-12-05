@@ -1,4 +1,4 @@
-jstack has three modes. Each one is a skill that starts on its phrase. Each reads `docs/rules.md` before its first step.
+jstack has four modes. Each one is a skill that starts on its phrase. The three in-thread modes (`prototype`, `full-stop`, `full-send`) read `docs/rules.md` before their first step; [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) hands off to T3 Code's durable engine instead (see [Durable workflow handoff in T3 Code](#durable-workflow-handoff-in-t3-code)).
 
 | | [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) |
 | --- | --- | --- | --- |
@@ -36,6 +36,10 @@ The [session-pickup](https://github.com/JoshuaHayesWasHere/jstack/blob/main/play
 | Delete branches or worktrees | Only after you answer | No | No |
 | Disable or skip a check | No | No | No |
 | Deploy, delete data, message people outside the run | Asks first | Asks first | Asks first |
+
+## Durable workflow handoff in T3 Code
+
+When running in T3 Code with Workflows enabled, [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) hands standalone changes to the durable `direct-task` workflow (`mode: "review"` for `full-stop`, `mode: "ship"` for `full-send`). That keeps `no-comments`, the score-driven `review-loop`, serialized verification, **Needs you** approvals, and zero-token CI waits out of the parent chat's context window. See [[Durable workflows]].
 
 ## Shared steps in `full-stop` and `full-send`
 

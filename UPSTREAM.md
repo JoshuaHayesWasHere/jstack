@@ -1,6 +1,6 @@
 # Upstream
 
-jstack vendors skills from two MIT-licensed repos. Their licenses are in
+jstack vendors skills from three MIT-licensed repos. Their licenses are in
 [`licenses/`](licenses/). To update, diff each upstream path between the
 recorded commit and its latest, port the changes by hand, then record the new
 commit here.
@@ -9,6 +9,7 @@ commit here.
 | --- | --- | --- |
 | [cursor/plugins](https://github.com/cursor/plugins), `pstack/` (Lauren Tan) | `e1cc03121a0e71129a4fb730d7c5528a0a3e43c8` | 2026-11-16 |
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (Theo Browne) | `11e37a74d0a6868c121cd0910ab2b3bd9873b92a` | 2026-11-11 |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code), `skills/t3-workflows/` | `bc0f04da94` (`v0.1.13`) | 2026-11-26 |
 
 ## What came from where
 
@@ -16,6 +17,7 @@ commit here.
 | --- | --- |
 | `skills/<name>/`, 26 skills plus 24 `principle-*` | `pstack/skills/<name>/` |
 | `skills/{full-send,full-stop,file-pr,babysit-pr,leaving-pr-comments,council,review-loop}/` | `tstack/skills/<name>/` (`review-loop` adapted from `sol-loop`) |
+| `skills/t3-workflows/` | `pingdotgg/t3code/skills/t3-workflows/` |
 | `agents/comment-sicko.md` | `pstack/agents/comment-sicko.md` |
 | `playbooks/*.md`, 16 playbooks | `pstack/skills/poteto-mode/playbooks/` (not `babysit`, `shipping`, `opening-a-pr`, `autonomous-run`, `autopilot-full`, `autopilot-stack`) |
 | `scripts/worktree-audit.sh` | `pstack/skills/poteto-mode/scripts/worktree-audit.sh` |
@@ -48,8 +50,14 @@ commit here.
   read `docs/rules.md` and route to playbooks. `full-send` gains "Unattended
   runs" (from `autonomous-run`) and "Several PRs" (from `autopilot-full`).
   `full-stop` gains the stacking rules from `autopilot-stack`.
-- `skills/prototype/` is jstack's own: a third mode for exploration on
-  `proto/` branches.
+- `skills/prototype/` and `skills/direct-workflow/` are jstack's own: a mode for
+  exploration on `proto/` branches and a mode for handing direct T3 Code
+  requests to durable workflows.
+- `skills/t3-workflows/` is ported from `pingdotgg/t3code` with `metadata.group:
+  Ship` added and em dashes replaced.
+- `review-loop` replaces its fixed 3-round budget with a deterministic 1-10
+  score and `APPROVE` convergence gate (default 10/10, escalating on genuine
+  dispute or stall), mirrored in `file-pr`'s review-loop footer.
 - Playbooks: Cursor names replaced (`/loop`, the control skill, model slugs,
   transcript paths, `create-skill`, `figure-it-out`), and mode handoffs added.
 - `arena`, `swarm`, `interrogate` (through arena), `council`, and `review-loop`

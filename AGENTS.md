@@ -34,7 +34,7 @@ Skills open each other by relative path, so `skills/` stays flat.
 
 - Public repo. No private hostnames, email addresses, account names or machine-specific paths. The live `settings.json` is gitignored; mirror shareable settings into `settings.example.json` by hand.
 - No em dashes in anything you write. The `no-em-dash` hook blocks commits, tags and `gh` bodies that carry one.
-- Upstream skills come from pstack and tstack (`UPSTREAM.md`). Keep a skill's upstream name so later syncs line up.
+- Upstream skills come from pstack, tstack, and t3code (`UPSTREAM.md`). Keep a skill's upstream name so later syncs line up.
 - Commit subjects are one plain sentence saying what agents now do differently, for example `Full send and full stop review with neon-loop, and run council only on request`.
 
 ## Done means

@@ -12,6 +12,6 @@ Use this guide to change which model a skill uses for a role, such as an arena r
 	- To list the models a provider offers, ask an agent in T3 Code to call `orchestrator_capabilities`.
 	- Keep the effort at `xhigh` or below. Gemini 4 Carbon goes up to `high`.
 4. To fall back to the skill's default, delete the line.
-5. Commit and push. The next session reads the new value.
+5. Commit and push. The next session (and durable workflow runs that read `docs/models.md`) picks up the new value on its next run.
 
 For every role and its default, see [[Models and seats]].

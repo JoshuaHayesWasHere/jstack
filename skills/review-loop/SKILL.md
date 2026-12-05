@@ -17,17 +17,35 @@ to review your code in a loop.
 Make the most minimal possible changes to appease the reviewer. Be careful
 of scope creep and don't be scared to push back.
 
-## Budget
+## Stopping rule and baseline score
 
-- Default: 3 rounds total. Round 1 is full. Later rounds check only
-  changed code and open findings.
-- Extend to 5 only for security, permissions, auth, data loss, or
-  state/concurrency, while a blocker or should stays open with evidence. Or when
-  the user asks.
-- Stop early if a round returns only nits. Declined nits and comment,
-  doc, or format-only fixes need no new round.
+Do not cap the loop at 3 rounds. Convergence is driven by the reviewer's
+1-10 score, verdict, and finding ledger:
+
+- **10/10 (`APPROVE`)**: 0 blockers, 0 shoulds, 0 actionable in-scope issues
+  left. Smallest clean change, solid tests and proof, matches intent and repo
+  rules. Nits outside the intent (other paths, rare cases, small perf, extra
+  compat, or subjective style preferences) do not withhold 10/10.
+- **9/10 (`APPROVE`)**: 0 blockers, 0 shoulds, only concrete in-scope polish
+  nits remain.
+- **7-8/10 (`CHANGES`)**: 0 blockers, 1+ `should` findings (a real bug callers
+  will hit, missing test for intended behavior, or convention mismatch).
+- **1-6/10 (`CHANGES`)**: 1+ `blocker` findings (intended case wrong, broken
+  build or tests, data loss, security or auth bug, or regression).
+
+Target score defaults to **10/10** unless the user names a lower bar (such as
+`9/10` or `8/10`).
+
+- Round 1 is full. Later rounds check only changed code and open findings.
+- Keep looping while the score rises or open findings drop, until `VERDICT:
+  APPROVE`, `SCORE >= target`, `blockers == 0`, and `shoulds == 0`.
+- Stop and escalate to the user on a genuine deadlock: the same finding ID
+  stays disputed across two replies, two consecutive rounds make no score or
+  finding progress, or a safety ceiling of 10 rounds is reached. A ceiling is
+  never approval.
 - One reviewer only. The reviewer must not start subagents or reviewers.
-- Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
+- Keep a ledger: id, severity, score history, outcome, usage if returned.
+  Never guess it.
 
 ## 1. Scope
 
@@ -91,8 +109,10 @@ Skip style unless it hides a bug. Hold to the smallest change. Flag code,
 tests, or guards the intent does not need. Other paths, rare cases, small
 perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+Score 1-10: 10 = APPROVE with 0 blockers, 0 shoulds, 0 actionable in-scope issues (nits outside intent such as other paths, rare cases, small perf, extra compat, or style preference do not withhold 10). 9 = APPROVE with concrete in-scope polish only. 7-8 = CHANGES with shoulds. 1-6 = CHANGES with blockers.
 Reply:
 VERDICT: APPROVE or CHANGES
+SCORE: <1-10>/10
 S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 ```
 
@@ -103,17 +123,19 @@ small cost is a nit, whatever label it came with.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
+  that fails without the fix, if intent needs it. Fix concrete in-scope nits
+  when needed to reach the target score without scope creep.
 - Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Out of scope: decline in one line. List as follow-up.
 
 Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
 review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code
-changed, or approval does not cover the current behavior diff. Use a fresh
+Start one whenever `VERDICT` is not `APPROVE`, `SCORE < target`, a blocker or
+should is open, behavior code changed, or approval does not cover the current
+behavior diff (unless deadlocked per the stopping rule above). Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer: open ids and changed code only.
@@ -121,15 +143,17 @@ Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: APPROVE on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
-or budget ends. Show both sides in 2-3 lines each. The user decides.
-Budget end is not approval.
+Agreed: `VERDICT: APPROVE` and `SCORE >= target` (default 10/10) on the current
+behavior diff, no blocker or should open, no concern of your own. Stuck: an item
+stays disputed after two replies, two consecutive rounds make no progress, or
+the 10-round safety ceiling is reached. Show both sides and the score trajectory
+in 2-3 lines each. The user decides. Reaching a ceiling is not approval.
 
-Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add the review-loop line
-from the footer in `file-pr`.
+Do not push during the loop unless running inside a durable workflow that
+reviews the PR branch. Push after agreement only if the user asked to push,
+ship, or update the PR. If you push to a PR, add the review-loop line (with
+score progression) from the footer in `file-pr`.
 
-Report: rounds, model, what the reviewer changed, diff size before/after,
-fixed and declined findings with reasons, usage if exposed (else say not),
-pushed or not.
+Report: rounds, model, score trajectory, what the reviewer changed, diff size
+before/after, fixed and declined findings with reasons, usage if exposed (else
+say not), pushed or not.

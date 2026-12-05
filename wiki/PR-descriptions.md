@@ -65,10 +65,10 @@ The footer has these lines, in this order.
 2. The [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md) line, when the change went through `review-loop`:
 
 	```
-	Reviewed with review-loop: <N> rounds with <model> at <effort>. Reviewer verdict: <verdict>.
+	Reviewed with review-loop: <N> rounds with <model> at <effort>. Score: <r1> -> ... -> <rN>/10. Reviewer verdict: <verdict>.
 	```
 
-	The agent drops `at <effort>` when nobody reported the effort to it.
+	The agent drops `at <effort>` when nobody reported the effort to it, and drops the `Score:` segment only when no scores were returned.
 3. The model and harness that made the change, such as `Created with <model> in <harness>.` The line includes subagent models that wrote part of the change. When the harness does not report a model, the line names only the harness.
 
 ## Before the agent submits
@@ -76,5 +76,5 @@ The footer has these lines, in this order.
 - The agent checks the title, the body, quotes, and attachments for secrets and private details, such as a private email address or a machine hostname.
 - The agent also looks at every screenshot for those details, including window titles, terminal prompts, and file paths.
 - The agent writes the body to a file and passes it with `--body-file`.
-- The agent opens a real PR, not a draft, so that review bots run. When the GraphQL rate limit is used up, the agent opens it through the REST API.
+- The agent opens a real PR, not a draft, when filing manually after local review so that review bots run. Inside a durable T3 workflow, the agent opens a draft PR until `no-comments`, `review-loop`, and `verify` finish so `pr-babysit` does not race the review loop (the workflow marks it ready once verification passes). When the GraphQL rate limit is used up, the agent opens it through the REST API.
 - The agent posts a follow-up comment only when the request needs one, and formats it with [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md).

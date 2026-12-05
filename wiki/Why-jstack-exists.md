@@ -12,7 +12,7 @@ pstack, from Lauren Tan, has depth. Its 24 principles say how to think about a c
 
 tstack, from Theo Browne, has the shape for unattended work. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) takes a change to a merged PR with nobody watching. It proves the change, gets a review, files the PR, watches CI, and merges. tstack is small and works in Claude Code and Codex. It has no principles or playbooks. It assumes the agent already knows how to build the change.
 
-jstack keeps tstack's shape and gives it pstack's depth. `poteto-mode` is not in jstack. Its rules, principle index, and subagent rules moved to `docs/rules.md`, which every mode reads first. Its playbooks became the first step of `full-send` and [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md).
+jstack keeps tstack's shape and gives it pstack's depth. `poteto-mode` is not in jstack. Its rules, principle index, and subagent rules moved to `docs/rules.md`, which the in-thread modes read first. Its playbooks became the first step of `full-send` and [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md).
 
 ## Three modes, one dial
 
