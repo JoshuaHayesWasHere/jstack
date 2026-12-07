@@ -12,7 +12,7 @@ The [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/
 | [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/prototype.md) | A design or behavior decision that a cheap experiment can settle. | The variants, the evidence, the tradeoffs, and a recommendation. |
 | [`runtime-forensics`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/runtime-forensics.md) | A live symptom, such as a leak or a spinning process. | A diagnosis from a captured profile or trace, mapped to source. |
 | [`trace-forensics`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/trace-forensics.md) | An existing capture, such as a CPU profile or heap snapshot. | A diagnosis from the artifact, mapped to source. |
-| [`eval`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/eval.md) | A test of how a skill or prompt change affects agent behavior. | Blinded results from several models and a judge, with a verdict on the change. |
+| [`eval`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/eval.md) | A test of how a skill or prompt change affects agent behavior. | Preregistered, blinded results from several models against an unmodified control arm, graded by deterministic checks and a judge, with a verdict to promote, trim, or reject the change. |
 | [`multi-phase-plan`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/multi-phase-plan.md) | Work that spans phases or several PRs. | A plan file with the PRs, their order, and how each one is verified. |
 
 ## Build playbooks

@@ -62,6 +62,7 @@ Decide what to build before you build it.
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
 | [`sharpen`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/sharpen/SKILL.md) | Typed | Rewrites your prompt to ask for more depth: what an expert would also do, the material they would start from, and how to check the result. It does not do the task. | pstack |
+| [`reframe`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reframe/SKILL.md) | Typed | Teaches the expert words for what you are building, with a cited source for each, borrows terms from neighboring fields, and rewrites your description with them. When your description could mean several problems, it lists them first. | pstack |
 | [`in-your-own-words`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/in-your-own-words/SKILL.md) | Typed | Restates your goal and the problem behind it before any work starts. | pstack |
 | [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Settles types, signatures, and module shape before code crosses a function boundary. Stays involved while the code is written. | pstack |
 | [`statechart`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/statechart/SKILL.md) | Typed | Checks a TLA+ model of a system that moves between states and draws it as a Mermaid statechart. Shows the shortest path to each state that breaks a rule. | pstack |
@@ -135,3 +136,4 @@ Make agents do better next time.
 | --- | --- | --- | --- |
 | [`reflect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reflect/SKILL.md) | Typed | Reads the current chat for lessons and turns each one into an edit to an existing skill. | pstack |
 | [`correct`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/correct/SKILL.md) | Typed | Finds mistakes that agents keep repeating in a repository and makes each one impossible. Tries architecture, then types, then a lint, then a test, and writes docs last. | pstack |
+| [`no-prose`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-prose/SKILL.md) | Typed | Audits agent-facing docs, rules, and skills. Turns each enforceable claim into code, a type, a lint, or a test, deletes dead prose, and drops text that fails a blinded ablation run on separate T3 threads. | pstack |

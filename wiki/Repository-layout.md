@@ -20,7 +20,7 @@
 | `licenses/` | The MIT licenses for pstack, tstack, and t3code. |
 | `install` | Links everything into place. |
 
-To count the skills, run `ls ~/repos/jstack/skills | wc -l`. The count at this commit is 60.
+To count the skills, run `ls ~/repos/jstack/skills | wc -l`. The count at this commit is 62.
 
 ## What `install` links
 

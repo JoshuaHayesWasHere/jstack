@@ -36,8 +36,8 @@ flowchart TD
 | `perf-issue` | `claude/claude-opus-5-5 high` | [Perf issue](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/perf-issue.md) playbook |
 | `hillclimb` | `claude/claude-opus-5-5 high` | [Hillclimb](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/hillclimb.md) playbook |
 | `judgment and prose` | `antigravity/gemini-4-neon medium` | Writing and judgment calls |
-| `arena runners` | Opus 5.5 high, GPT-6.2 Sol medium, Gemini 4 Carbon medium | [`arena`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/arena/SKILL.md), [`eval`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/eval.md) |
-| `arena cross-judge pool` | Gemini 4 Neon medium, GPT-6.2 Sol medium, Opus 5.5 medium | [`arena`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/arena/SKILL.md) judge |
+| `arena runners` | Opus 5.5 high, GPT-6.2 Sol medium, Gemini 4 Carbon medium | [`arena`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/arena/SKILL.md), [`eval`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/eval.md), [`no-prose`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-prose/SKILL.md) |
+| `arena cross-judge pool` | Gemini 4 Neon medium, GPT-6.2 Sol medium, Opus 5.5 medium | [`arena`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/arena/SKILL.md) judge, [`no-prose`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-prose/SKILL.md) judge |
 | `swarm workers` | `antigravity/gemini-4-neon medium` | [`swarm`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/swarm/SKILL.md), verification, trivial edits |
 | `interrogate reviewers` | Sonnet 5.5 high, Gemini 4 Carbon medium, Gemini 4 Neon medium | [`interrogate`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/interrogate/SKILL.md) |
 | `council` | Gemini 4 Neon high, GPT-6.2 Sol high, Gemini 4 Carbon medium | [`council`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/council/SKILL.md) |

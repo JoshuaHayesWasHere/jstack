@@ -15,7 +15,7 @@ commit here.
 
 | Here | Upstream |
 | --- | --- |
-| `skills/<name>/`, 26 skills plus 24 `principle-*` | `pstack/skills/<name>/` |
+| `skills/<name>/`, 28 skills plus 24 `principle-*` | `pstack/skills/<name>/` |
 | `skills/{full-send,full-stop,file-pr,babysit-pr,leaving-pr-comments,council,review-loop}/` | `tstack/skills/<name>/` (`review-loop` adapted from `sol-loop`) |
 | `skills/t3-workflows/` | `pingdotgg/t3code/skills/t3-workflows/` |
 | `agents/comment-sicko.md` | `pstack/agents/comment-sicko.md` |
@@ -74,6 +74,11 @@ commit here.
   "Running a seat" rule that arena, swarm, and the adapters point at.
 - `full-send`'s condensed autopilot section keeps upstream's rule that a
   disabled or soft-failed check always comes out.
+- `reframe` and `no-prose` are ported from pstack at `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`
+  (#1324, #1326, #1422). `no-prose` runs each ablation replicate as a durable
+  T3 thread (`delegate_task` with `isolation: "worktree"`), audits it with
+  `t3_thread_read`, picks runner and judge seats from `docs/models.md`, and
+  points at `playbooks/eval.md`, which carries #1422's eval controls.
 - Not brought over: the rest of `poteto-mode` (`references/bugbot-triage.md`,
   `scripts/watch-pr`, `bootstrap.ts`), `poteto-help`, `setup-pstack`, `automate-me`, `figure-it-out`,
   `ketchup-video`, `make-bot-ui`, `typescript-best-practices`, `poteto-agent`,
