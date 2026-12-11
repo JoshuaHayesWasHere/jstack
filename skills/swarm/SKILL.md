@@ -7,7 +7,7 @@ metadata:
   group-order: "5"
 ---
 
-For Cursor tools or paths, read the [harness map](../../docs/harness/README.md) once per session.
+For Cursor tools or paths, read the `~/repos/jstack/docs/harness/README.md` once per session.
 
 # Swarm
 

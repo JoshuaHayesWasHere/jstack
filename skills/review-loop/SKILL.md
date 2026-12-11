@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Run a scored review for "review loop" or "<model> loop [review]". Exclude ordinary reviews and programming loops.
+description: Run a scored review for "review loop" or a named model loop such as "neon loop review". Exclude ordinary reviews and programming loops.
 metadata:
   group: Review
   group-order: "7"
@@ -69,7 +69,7 @@ Resolve the reviewer seat in this order:
    Call `orchestrator_capabilities` in T3 (or match the harness's provider) to
    pick the latest model in that family. Use the effort from the `review-loop
    reviewer` seat (default `high`) unless the user named an effort, respecting
-   any model cap in `~/repos/jstack/docs/models.md`.
+   the caps in `~/repos/jstack/docs/models.md` and any lower provider limit.
 2. Otherwise, use the `review-loop reviewer` line in
    `~/repos/jstack/docs/models.md` (routed by steps 1 and 2 of "Running a
    seat" in that file).

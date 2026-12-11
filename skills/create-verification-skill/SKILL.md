@@ -7,7 +7,7 @@ metadata:
   group-order: "6"
 ---
 
-For Cursor tools or paths, read the [harness map](../../docs/harness/README.md) once per session.
+For Cursor tools or paths, read the `~/repos/jstack/docs/harness/README.md` once per session.
 
 # Create a verification skill
 

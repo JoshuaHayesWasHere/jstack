@@ -10,6 +10,8 @@ instances: `claude` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 
 ## Running a seat
 
+Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising it for a difficult task.
+
 1. If the seat's provider is the harness you are running in (`claude/` in
    Claude Code, `codex/` in Codex, `cursor/` in Cursor, `antigravity/` in
    Antigravity), spawn a native

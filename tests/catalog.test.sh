@@ -45,12 +45,20 @@ for (const path of skills) {
     const header = read(path).match(/^---\n([\s\S]*?)\n---\n/)?.[1]
     assert(header, `Missing frontmatter in ${path}`)
     assert.deepEqual(header.match(/^name:.*$/gm), [`name: ${name}`], path)
-    assert.equal(header.match(/^description:.*$/gm)?.length, 1, path)
-    assert.match(header, /^description: .*\w/m, path)
+    assert.match(name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, path)
+    assert(name.length <= 64, path)
+    const descriptions = header.match(/^description:.*$/gm)
+    assert.equal(descriptions?.length, 1, path)
+    const description = descriptions[0].slice('description:'.length).trim()
+    assert(/\w/.test(description) && !/[<>]/.test(description), `Invalid skill description in ${path}`)
 }
 
 for (const path of globSync(['*.md', 'docs/**/*.md', 'skills/*/SKILL.md', 'playbooks/*.md', 'agents/*.md'])) {
     for (const [, target] of read(path).matchAll(/\]\(([^\s():#]+\.md)(?:#[^)]*)?\)/g)) {
+        if (skills.includes(path)) {
+            assert(resolve(dirname(path), target).startsWith(resolve("skills") + "/"),
+                `${path} links outside installed skills: ${target}`)
+        }
         assert(existsSync(resolve(dirname(path), target)), `${path} links to missing ${target}`)
     }
 }
