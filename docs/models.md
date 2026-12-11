@@ -10,6 +10,8 @@ instances: `claude` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 
 ## Running a seat
 
+Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising it for a difficult task.
+
 1. If the seat's provider is the harness you are running in (`claude/` in
    Claude Code, `codex/` in Codex, `cursor/` in Cursor, `antigravity/` in
    Antigravity), spawn a native
@@ -20,10 +22,7 @@ instances: `claude` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 2. Otherwise, in T3 Code, call `orchestrator_capabilities` once, then
    `delegate_task` with that provider instance, model, and effort.
 3. Outside T3 Code, run the seat on the session model and say so.
-4. If a model or effort is rejected, use the nearest valid one of the same
-   family, or drop the seat, and say so. A panel keeps at least two seats.
-
-No role runs above `xhigh`. Gemini 4 Carbon tops out at `high`.
+4. In T3, report a rejected or unavailable seat. Get approval before changing its model, provider or effort.
 
 ```
 # defaults: 3

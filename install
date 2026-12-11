@@ -2,9 +2,14 @@
 # Usage: ./install [--dry-run]
 set -euo pipefail
 
-repo=$(cd "$(dirname "$0")" && pwd -P)
 dry=0
-[ "${1:-}" = "--dry-run" ] && dry=1
+if [[ $# == 1 && $1 == --dry-run ]]; then
+    dry=1
+elif [[ $# != 0 ]]; then
+    echo 'Usage: ./install [--dry-run]' >&2
+    exit 2
+fi
+repo=$(cd "$(dirname "$0")" && pwd -P)
 
 skill_dirs=("$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.gemini/config/skills")
 agent_dirs=("$HOME/.claude/agents" "$HOME/.cursor/agents")

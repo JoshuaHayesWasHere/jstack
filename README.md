@@ -39,10 +39,11 @@ relative path. jstack has three layers:
 | [Write](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#write) | `technical-writing`, `unslop`, `bro` |
 | [Learn](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#learn) | `reflect`, `correct` |
 
-Each `SKILL.md` names its group in `metadata.group` and `metadata.group-order`,
-and T3 Code's `/` menu shows one heading per group in that order: Modes, the
-groups above, then Principles. `tests/skill-groups.test.sh` checks the
-frontmatter against this table.
+T3 Code groups the slash menu by skill metadata. Run the repository checks with Node 24, Bash and jq.
+
+```sh
+for suite in tests/*.test.sh; do bash "$suite" || exit 1; done
+```
 
 ## Models and harnesses
 

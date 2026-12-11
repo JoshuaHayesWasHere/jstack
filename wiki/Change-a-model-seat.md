@@ -14,4 +14,4 @@ Use this guide to change which model a skill uses for a role, such as an arena r
 4. To fall back to the skill's default, delete the line.
 5. Commit and push. The next session (and durable workflow runs that read `docs/models.md`) picks up the new value on its next run.
 
-For every role and its default, see [[Models and seats]].
+For the callers of each role, see [[Models and seats]].

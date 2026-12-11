@@ -7,6 +7,7 @@ repo="$work/repo"
 mkdir -p "$repo"
 tar -C "$(dirname "$0")/.." --exclude=.git --exclude=./settings.json -cf - . | tar -C "$repo" -xf -
 export HOME="$work/home"
+export CODEX_HOME="$HOME/.codex"
 mkdir -p "$HOME/.codex" "$HOME/.cursor" "$HOME/.gemini/config"
 touch "$HOME/.codex/config.toml"
 echo '{"version": 1, "hooks": {"stop": [{"command": "mine"}]}}' >"$HOME/.cursor/hooks.json"
@@ -22,6 +23,15 @@ install() { "$repo/install" "$@" 2>&1; }
 only_would() { ! grep -v '^would: ' <<<"$1" | grep -q .; }
 hook_count() { jq "[.. | objects | select(.command? // \"\" | test(\"/hooks/no-em-dash \"))] | length" "$1"; }
 has_codex() { command -v codex >/dev/null; }
+
+cp -a "$HOME" "$work/before"
+check "reject a mistyped dry run" not install --dry-rnu
+check "reject positional arguments" not install extra
+check "reject empty arguments" not install ""
+check "reject trailing arguments" not install --dry-run extra
+check "reject repeated flags" not install --dry-run --dry-run
+check "invalid arguments leave HOME alone" diff -qr "$work/before" "$HOME"
+check "invalid arguments create no settings" not test -e "$repo/settings.json"
 
 out=$(install --dry-run)
 check "a dry run only says what it would do" only_would "$out"

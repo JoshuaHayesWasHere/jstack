@@ -7,8 +7,6 @@ metadata:
   group-order: "5"
 ---
 
-Before you follow this skill, read `~/repos/jstack/docs/harness/README.md` once per session. It maps pstack names to this install and points to the adapter for your harness.
-
 # Arena
 
 Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
@@ -19,18 +17,18 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/repos/jstack/docs/models.md`. Run each seat as "Running a seat" in that file says, with the same brief and output location for every seat. If a seat's model is rejected or unavailable, use the nearest valid model of the same family or drop the seat, keep at least two runners, and say so. A family is the model's vendor line: Fable, other Claude models, Gemini, GPT. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per `~/repos/jstack/docs/subagents.md`.
+3. Pick the runners from the `arena runners` line in `~/repos/jstack/docs/models.md`. Run each seat as "Running a seat" in that file says, with the same brief and separate outputs. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per `~/repos/jstack/docs/subagents.md`.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
 
-Spawn all N subagents in one message with `run_in_background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
+Start the runners in parallel. Give each runner the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
 
-If a candidate produces no output, proceed with N-1 and note the dropout.
+Report dropouts. Compare only when at least two runners produced artifacts.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/repos/jstack/docs/models.md`, run as in Phase A step 3. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `inherit-parent` entry never judges. If you do not know the parent's model, use the first entry and say that the vendor check did not run. If a seat is rejected or unavailable, use the next entry from another vendor, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/repos/jstack/docs/models.md`, run as in Phase A step 3. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `inherit-parent` entry never judges. If you do not know the parent's model, use the first entry and say that the vendor check did not run. If the judge is unavailable, report the gap. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 

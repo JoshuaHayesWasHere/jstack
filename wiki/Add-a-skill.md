@@ -19,17 +19,9 @@ Use this guide to add your own skill to jstack so every agent gets it.
 	```
 
 	- Set `group` and `group-order` to the skill's group and that group's place in the README's skill table, counting Modes as 1. T3 Code's `/` menu lists the skill under that heading.
-	- To make the skill run only when you type `/my-skill`, add `disable-model-invocation: true`.
+	- In Claude Code, to make the skill run only when you type `/my-skill`, add `disable-model-invocation: true`.
 	- To get help writing it, ask the agent for the [authoring a skill](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/authoring-a-skill.md) playbook. It uses `anthropic-skills:skill-creator` in Claude Code, `skill-creator` in Codex, `create-skill` in Cursor, and `agy-customizations` in Antigravity.
 
-3. Link the skill into every harness:
+3. Add the skill to [[Skills]] and the README table. Run the catalog and group tests before opening a PR.
 
-	```sh
-	~/repos/jstack/install
-	```
-
-	The installer prints `linked` twice, once for `~/.claude/skills/my-skill` and once for `~/.agents/skills/my-skill`.
-
-4. Start a new agent session and check that the skill loads.
-
-5. Add the skill to its group on the [[Skills]] page in the wiki and in the README's skill table. Run `tests/skill-groups.test.sh` to check that its frontmatter matches the table. Then commit and push.
+4. After merge, run `./install` from the main checkout. Check that a fresh session can load the skill in each harness.

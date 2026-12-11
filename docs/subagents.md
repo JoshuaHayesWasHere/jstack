@@ -49,9 +49,7 @@ Fable 5.2 runs outside a panel only when the user named it for this task, or
 when two Opus 5.5 `xhigh` runs of the same brief failed their check. Say which.
 Difficulty alone never qualifies.
 
-If a tool rejects a model or effort, never pass it again. Fall back to the
-role's line, then the calling skill's fallback, then the closest valid model
-of the same family, then omit `model`. Say so.
+For unavailable seats follow [Running a seat](models.md#running-a-seat).
 
 ## Ownership
 

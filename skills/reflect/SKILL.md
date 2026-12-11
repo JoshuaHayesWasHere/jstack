@@ -7,7 +7,7 @@ metadata:
   group-order: "10"
 ---
 
-Before you follow this skill, read `~/repos/jstack/docs/harness/README.md` once per session. It maps pstack names to this install and points to the adapter for your harness.
+For Cursor tools or paths, read the `~/repos/jstack/docs/harness/README.md` once per session.
 
 # Reflect
 

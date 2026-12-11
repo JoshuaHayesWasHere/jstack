@@ -21,6 +21,6 @@ Use this guide to bring changes from pstack, tstack, and t3code into jstack.
 3. For each changed file that jstack also has, read the upstream diff. Port the change by hand. Keep the local changes that `UPSTREAM.md` lists.
 4. If a skill was added upstream and you want it, copy it in. Add it to its group on the [[Skills]] page in the wiki and in the README's skill table, and give its frontmatter the group's `metadata.group` and `metadata.group-order` (see [[Add a skill]]).
 5. Record the new commits in `UPSTREAM.md`.
-6. Run `~/repos/jstack/install`, then commit and push.
+6. Run the checks. After merge, install from the main checkout.
 
-Do not copy files over the jstack versions. Most pstack skills carry a jstack pointer line, and several carry adapted model and path rules.
+Keep local harness translations and model routing when you port changes.

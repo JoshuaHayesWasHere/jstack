@@ -26,8 +26,9 @@ commit here.
 
 ## Local changes
 
-- Every pstack skill gets one line after its frontmatter pointing at
-  `docs/harness/README.md`, in place of the Claude Code harness's line.
+- The T3 workflow API examples live in `skills/t3-workflows/references/authoring.md`.
+
+- Keep the harness map link only where a standalone skill needs Cursor translations.
 - Every skill's frontmatter gets `metadata.group` and `metadata.group-order`,
   its group from the README's skill table, for T3 Code's `/` menu.
 - `docs/harness/claude-code.md` maps to this install: paths, no `pstack:`

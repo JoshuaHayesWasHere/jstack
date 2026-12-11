@@ -8,21 +8,7 @@ metadata:
 
 # Full Stop
 
-Do the same work as `full-send`, but stop with the PR ready for the user to merge.
-Never merge it.
-
-Read [full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
-review, and babysitting steps. An explicit "full stop" request authorizes that
-work without a separate "full send" request. That includes full-send's
-testing permission. A "full stop" request is the permission for the test
-methods Proof needs, even when a project file says to ask first, for
-example before computer use. Use those methods directly. Its merge
-permission does not apply. The overrides below take precedence.
-
-full-send's first instruction, reading `~/repos/jstack/docs/rules.md` in
-full, applies here too. Run its playbook step as written. Wherever full-send
-says merged, read ready: done is every PR verified, green, and ready for the
-user, never merged.
+Follow [full-send](../full-send/SKILL.md), including its testing permission, rules, playbook, review and PR monitoring. Stop at the readiness check for every PR. Never merge.
 
 In T3 Code with durable Workflows enabled, `direct-workflow` (`mode: "review"`)
 runs the same durable pipeline and pauses at a **Needs you** approval gate
