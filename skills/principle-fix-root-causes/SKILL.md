@@ -7,8 +7,6 @@ metadata:
   group-order: "11"
 ---
 
-Before you follow this skill, read `~/repos/jstack/docs/harness/README.md` once per session. It maps pstack names to this install and points to the adapter for your harness.
-
 # Fix Root Causes
 
 Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.

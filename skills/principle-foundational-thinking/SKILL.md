@@ -7,8 +7,6 @@ metadata:
   group-order: "11"
 ---
 
-Before you follow this skill, read `~/repos/jstack/docs/harness/README.md` once per session. It maps pstack names to this install and points to the adapter for your harness.
-
 # Foundational Thinking
 
 Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.

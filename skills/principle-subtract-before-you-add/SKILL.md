@@ -7,8 +7,6 @@ metadata:
   group-order: "11"
 ---
 
-Before you follow this skill, read `~/repos/jstack/docs/harness/README.md` once per session. It maps pstack names to this install and points to the adapter for your harness.
-
 # Subtract Before You Add
 
 When evolving a system, remove complexity first, then build. Default to subtraction.

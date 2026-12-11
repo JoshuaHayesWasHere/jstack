@@ -30,7 +30,7 @@ A route you promote from a prototype becomes a "full stop" or "full send" run on
 
 ## Organized the way you think
 
-The skills are grouped by the stage of work they serve: researching, prototyping, building, utility, agent driven, and verification and validation. The groups exist in the docs only. On disk, every skill sits at the same level, because skills open each other by relative path.
+T3 Code groups skills in its slash menu using the metadata in each skill. See [[Skills]]. On disk, every skill sits at the same level, because skills open each other by relative path.
 
 ## Related pages
 

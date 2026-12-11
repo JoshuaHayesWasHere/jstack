@@ -1,7 +1,6 @@
 # jstack harness map
 
-Read this file once per session before you follow a skill from pstack. It maps
-pstack names to this install. Then read the file for your harness:
+For Cursor tools and paths in pstack skills, use the mappings below and the adapter for your harness.
 
 - Claude Code: [claude-code.md](claude-code.md)
 - Codex: [codex.md](codex.md)

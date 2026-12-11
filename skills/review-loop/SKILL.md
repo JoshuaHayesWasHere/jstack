@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Use when the user asks for a "review loop", "<model> loop", or "<model> loop review" (such as "neon loop", "sol loop", "opus loop", "fable loop", or "sol loop review"). Defaults to Neon. Do not trigger on generic mentions of loops (for loop, event loop, feedback loop, /loop) or ordinary review requests that do not ask for a review loop or name a model loop.
+description: Run a scored review for "review loop" or "<model> loop [review]". Exclude ordinary reviews and programming loops.
 metadata:
   group: Review
   group-order: "7"
@@ -8,14 +8,7 @@ metadata:
 
 # review-loop
 
-This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use a second model (Gemini 4
-Neon by default, whichever model the user names in `<model> loop` or
-`<model> loop review`, or the `review-loop reviewer` seat in `docs/models.md`)
-to review your code in a loop.
-
-Make the most minimal possible changes to appease the reviewer. Be careful
-of scope creep and don't be scared to push back.
+Use one independent reviewer. Fix verified issues within scope and challenge unsupported findings.
 
 ## Stopping rule and baseline score
 

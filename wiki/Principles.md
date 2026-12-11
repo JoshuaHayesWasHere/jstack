@@ -1,6 +1,6 @@
 Principles are short rules that the modes apply and cite. Each one is a skill at `skills/principle-<title>/SKILL.md`. A mode names each principle that shaped a decision in its reply.
 
-The index below comes from `docs/rules.md`. To count the principle skills, run `ls -d ~/repos/jstack/skills/principle-* | wc -l`. The count at this commit is 24.
+The modes use the triggers in `docs/rules.md`. Each link below opens the full rule.
 
 ## Core
 

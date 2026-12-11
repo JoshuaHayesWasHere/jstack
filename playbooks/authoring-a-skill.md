@@ -2,8 +2,8 @@
 
 **You own the skill's voice.**
 
-1. Use the harness's skill-authoring skill: `anthropic-skills:skill-creator` in Claude Code, `skill-creator` in Codex, `create-skill` in Cursor, `agy-customizations` in Antigravity. In jstack, a new skill goes in `~/repos/jstack/skills/<name>/`, then run `~/repos/jstack/install`.
-2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
+1. Use the harness's skill-authoring skill: `anthropic-skills:skill-creator` in Claude Code, `skill-creator` in Codex, `create-skill` in Cursor, `agy-customizations` in Antigravity.
+2. In jstack run `bash tests/catalog.test.sh` and `bash tests/skill-groups.test.sh`. Elsewhere validate frontmatter and references with the project’s tools.
 3. Test cases if structural. Skip if subjective.
 4. Run **Opening a PR**.
 

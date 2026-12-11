@@ -11,8 +11,9 @@ const read = path => readFileSync(path, 'utf8')
 const seats = read('docs/models.md').split('\n```\n')[1].split('\n')
 const roles = new Set()
 for (const row of seats.filter(line => line && !line.startsWith('#'))) {
-    const [role, values] = row.split(': ')
-    assert(values && !roles.has(role), `Invalid or duplicate role: ${row}`)
+    const [role, values, extra] = row.split(': ')
+    assert(extra === undefined && values && !roles.has(role), `Invalid or duplicate role: ${row}`)
+    assert(read("wiki/Models-and-seats.md").includes("| `" + role + "` |"), `Document callers for ${role}`)
     roles.add(role)
     for (const seat of values.split(', ')) {
         if (seat === 'inherit-parent') continue
@@ -24,6 +25,10 @@ for (const row of seats.filter(line => line && !line.startsWith('#'))) {
 const skills = globSync('skills/*/SKILL.md').sort()
 assert.deepEqual(globSync('skills/**/SKILL.md').sort(), skills, 'Keep skill folders flat')
 const index = read('wiki/Skills.md') + read('wiki/Principles.md')
+const triggers = [...read('docs/rules.md').split('## Principles')[1].split('## Playbooks')[0].matchAll(/^- \*\*([\w ,\-]+)\.\*\*/gm)]
+    .map(([, title]) => 'skills/principle-' + title.toLowerCase().replaceAll(',', '').replaceAll(' ', '-') + '/SKILL.md')
+assert.deepEqual(triggers.sort(), skills.filter(path => path.startsWith('skills/principle-')), 'Sync principle triggers')
+
 const links = [...index.matchAll(/\[\x60([^\x60]+)\x60\]\(https:\/\/github.com\/[^)]+\/skills\/([^/]+)\/SKILL.md\)/g)]
 const listed = links.map(([, label, name]) => {
     assert.equal(label, name, `Fix wiki link for ${label}`)
