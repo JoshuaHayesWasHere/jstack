@@ -13,7 +13,7 @@ The chart shows how a system moves between states, in the words of the person wh
 
 ## Run
 
-Write the spec and config in a scratch folder outside the repo. Run this skill’s `scripts/statechart SPEC.tla`. Invoke it without arguments for the supported options. The first run installs TLC and Java with mise and needs the network.
+Write the spec and config in a scratch folder outside the repo. Run this skill's `scripts/statechart SPEC.tla`. Invoke it without arguments for the supported options. The first run installs TLC and Java with mise and needs the network.
 
 ## Write the spec
 

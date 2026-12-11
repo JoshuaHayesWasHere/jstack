@@ -7,4 +7,4 @@ metadata:
   group-order: "11"
 ---
 
-When workarounds accumulate, ask what shape today’s requirements would suggest from scratch. Compare that design with a local fix, including migration cost and compatibility. Change the boundary only if the evidence warrants it.
+When workarounds accumulate, ask what shape today's requirements would suggest from scratch. Compare that design with a local fix, including migration cost and compatibility. Change the boundary only if the evidence warrants it.

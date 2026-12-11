@@ -122,7 +122,7 @@ Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Run this skill’s `scripts/approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]` with the reviewed and current revision IDs, numeric score and open counts. Exit 0 clears the review gate only. Exit 1 requires another round or escalation. Exit 2 means invalid input. Resolve any contradictory verdict or remaining concern before shipping.
+Run this skill's `scripts/approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]` with the reviewed and current revision IDs, numeric score and open counts. Exit 0 clears the review gate only. Exit 1 requires another round or escalation. Exit 2 means invalid input. Resolve any contradictory verdict or remaining concern before shipping.
 
 Escalate when an item
 stays disputed after two replies, two consecutive rounds make no progress, or

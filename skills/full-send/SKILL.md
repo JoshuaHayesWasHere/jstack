@@ -8,7 +8,7 @@ metadata:
 
 # Full Send
 
-Only an explicit full-send request authorizes merging this task’s PRs after the merge gate passes. Keep the user informed of consequential decisions.
+Only an explicit full-send request authorizes merging this task's PRs after the merge gate passes. Keep the user informed of consequential decisions.
 
 Before step 1, read `~/repos/jstack/docs/rules.md` in full. Its rules,
 principles, playbooks, and subagent rules apply to every step here. Where it

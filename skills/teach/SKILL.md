@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "Explain a change or subsystem at the reader’s level. Use how for a narrow code trace."
+description: "Explain a change or subsystem at the reader's level. Use how for a narrow code trace."
 disable-model-invocation: true
 metadata:
   group: Understand

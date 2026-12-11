@@ -19,7 +19,7 @@ The modes use the triggers in `docs/rules.md`. Each link below opens the full ru
 
 ## Architecture
 
-| Principle | Applies when, and the rule |
+| Principle | When to use it |
 | --- | --- |
 | [`principle-model-the-domain`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-model-the-domain/SKILL.md) | Stateful logic, or code that branches a lot or repeats a shape assumption across files. |
 | [`principle-boundary-discipline`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-boundary-discipline/SKILL.md) | Wiring validation, error handling, or framework adapters. |
@@ -30,7 +30,7 @@ The modes use the triggers in `docs/rules.md`. Each link below opens the full ru
 
 ## Verification
 
-| Principle | Applies when, and the rule |
+| Principle | When to use it |
 | --- | --- |
 | [`principle-prove-it-works`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-prove-it-works/SKILL.md) | After a task, before declaring done. |
 | [`principle-fix-root-causes`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-fix-root-causes/SKILL.md) | Debugging. |
@@ -40,13 +40,13 @@ The modes use the triggers in `docs/rules.md`. Each link below opens the full ru
 
 ## Delegation
 
-| Principle | Applies when, and the rule |
+| Principle | When to use it |
 | --- | --- |
 | [`principle-guard-the-context-window`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-guard-the-context-window/SKILL.md) | Large outputs, long files, repeated reads, fan-out planning. |
 | [`principle-never-block-on-the-human`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-never-block-on-the-human/SKILL.md) | Tempted to ask "should I do X?" on reversible work. |
 
 ## Meta
 
-| Principle | Applies when, and the rule |
+| Principle | When to use it |
 | --- | --- |
 | [`principle-encode-lessons-in-structure`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/principle-encode-lessons-in-structure/SKILL.md) | You catch yourself writing the same instruction a second time. |

@@ -42,7 +42,7 @@ Report ties. Keep the simpler candidate when evidence cannot separate them. Impo
 
 ## Phase F: Verify
 
-Verify the result against the original criteria and the user’s task. Resolve failures before recommending it.
+Verify the result against the original criteria and the user's task. Resolve failures before recommending it.
 
 ## Outputs
 
