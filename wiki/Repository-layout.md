@@ -38,7 +38,7 @@ Cursor reads both `~/.claude/skills` and `~/.agents/skills`.
 ## Installer behavior
 
 - It copies `settings.example.json` to `settings.json` when `settings.json` is missing.
-- It removes dead links in the skill and agent folders before it links.
-- It never replaces a real file or folder. It prints `conflict` and skips that path.
-- `--dry-run` prints the changes without making them. A second run prints nothing.
+- It removes its own dead links in the skill and agent folders before it links. Its own links are the ones it writes: `<folder>/<name>` to `skills/<name>` or `agents/<name>` in this checkout.
+- It never replaces a real file or folder, or a broken link in a skill or agent folder that is not its own. It prints `conflict` and skips that path.
+- `--dry-run` prints the changes without making them. A second run reports any remaining conflicts and otherwise prints nothing.
 - It rewrites only the hook entries it owns, and trusts its own Codex hooks, since Codex skips an untrusted hook without a word.

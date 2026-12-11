@@ -18,11 +18,22 @@ profiles=("$HOME/.claude_prime")
 run() { [ "$dry" -eq 1 ] || "$@"; }
 say() { if [ "$dry" -eq 1 ]; then echo "would: $*"; else echo "$*"; fi; }
 
-link() { # link <source> <destination>
-    local src=$1 dst=$2
+ours() {
+    local name=${1##*/} target
+    [[ $2 == skills || $name == *.md ]] || return 1
+    IFS= read -r -d '' target < <(readlink -z -- "$1") || return 1
+    [[ $target == "$repo/$2/$name" ]]
+}
+
+link() {
+    local src=$1 dst=$2 kind=${3-}
     if [ -L "$dst" ] && [ "$(readlink -f "$dst")" = "$(readlink -f "$src")" ]; then return; fi
     if [ -e "$dst" ] && [ ! -L "$dst" ]; then
         echo "conflict: $dst exists and is not a link (skipped)" >&2
+        return
+    fi
+    if [ -n "$kind" ] && [ -L "$dst" ] && [ ! -e "$dst" ] && ! ours "$dst" "$kind"; then
+        echo "conflict: $dst is a broken link that is not jstack's (skipped)" >&2
         return
     fi
     run mkdir -p "$(dirname "$dst")"
@@ -30,12 +41,12 @@ link() { # link <source> <destination>
     say "linked  $dst"
 }
 
-prune() { # remove dead links in <dir>
-    local dir=$1
+prune() {
+    local dir=$1 kind=$2
     [ -d "$dir" ] || return 0
     for l in "$dir"/*; do
         [ -L "$l" ] || continue
-        if [ ! -e "$l" ]; then run rm "$l"; say "pruned  $l (dead)"; fi
+        if [ ! -e "$l" ] && ours "$l" "$kind"; then run rm "$l"; say "pruned  $l (dead)"; fi
     done
 }
 
@@ -53,17 +64,17 @@ for p in "${profiles[@]}"; do
 done
 
 for d in "${skill_dirs[@]}"; do
-    prune "$d"
+    prune "$d" skills
     for s in "$repo"/skills/*/; do
         s=${s%/}
-        link "$s" "$d/$(basename "$s")"
+        link "$s" "$d/$(basename "$s")" skills
     done
 done
 
 for d in "${agent_dirs[@]}"; do
-    prune "$d"
+    prune "$d" agents
     for a in "$repo"/agents/*.md; do
-        link "$a" "$d/$(basename "$a")"
+        link "$a" "$d/$(basename "$a")" agents
     done
 done
 
