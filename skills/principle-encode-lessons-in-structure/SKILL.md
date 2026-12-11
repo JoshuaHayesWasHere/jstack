@@ -1,14 +1,10 @@
 ---
 name: principle-encode-lessons-in-structure
-description: "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text."
+description: "You catch yourself writing the same instruction a second time."
 disable-model-invocation: true
 metadata:
   group: Principles
   group-order: "11"
 ---
 
-# Encode Lessons in Structure
-
-If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.
-
-**Corollary:** If the fix is structural, only use the structural fix. The instruction is the symptom.
+When a correction repeats, make the bad state impossible or make the check fail on a real past example. Remove the reminder once the check catches it. Keep one short example only if judgment remains.

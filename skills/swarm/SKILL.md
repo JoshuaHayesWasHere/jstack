@@ -11,14 +11,7 @@ For Cursor tools or paths, read the `~/repos/jstack/docs/harness/README.md` once
 
 # Swarm
 
-## Start
-
-Open a todolist with one entry per phase before launching anything.
-
-1. Frame
-2. Fan out
-3. Aggregate
-4. Report
+Check authorization for the size and cost of the batch before launching.
 
 ## Phase A: Frame
 
@@ -29,9 +22,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
-
-When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
+Use the active harness adapter for concurrency, isolation and the requested base. Keep writable outputs separate.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 

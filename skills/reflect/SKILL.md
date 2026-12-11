@@ -19,4 +19,4 @@ Keep a finding only if it will still hold in six months, would change what a fut
 
 Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
 
-Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
+Resolve the active skill to its source. Show the proposed change and destination before editing. For a shared jstack skill, edit its source only after approval. For a managed plugin, use a supported override rather than modifying its cache. Create a harness-specific copy only on request. Never open a PR or push.

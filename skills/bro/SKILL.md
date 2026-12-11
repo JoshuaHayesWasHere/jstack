@@ -1,10 +1,10 @@
 ---
 name: bro
-description: Restate the last message in plain human language, with no jargon.
+description: "Restate the previous answer in plain language."
 disable-model-invocation: true
 metadata:
   group: Write
   group-order: "9"
 ---
 
-Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.
+Give the short version in everyday words. Keep decisions, numbers and caveats that change the answer.

@@ -28,8 +28,6 @@ First, read recent commits, reverts, review comments, agent instruction files, a
 
 Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
 
-## Keep the rule table
-
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+Put the fix where the mistake happens. Include the replacement in the diagnostic. Keep a rule in the root instructions only if a contributor needs it before choosing a task and the repository cannot enforce it.
 
 **Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.

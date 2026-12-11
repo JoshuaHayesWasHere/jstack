@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Trigger this if the user says 'prototype' or '/prototype'. Explores a vague or open request on throwaway branches, tries several routes, and reports back with evidence and a recommendation. Never opens a PR.
+description: Trigger this if the user says 'prototype' or '/prototype'. Explores a vague or open request on throwaway branches, tests the question, and reports back with evidence and a recommendation. Never opens a PR.
 metadata:
   group: Modes
   group-order: "1"
@@ -9,7 +9,7 @@ metadata:
 # Prototype
 
 The user wants to learn something by building, not to ship. Take a vague
-request, try several real routes on your own branches, and come back with
+request, test the relevant hypotheses on your own branches, and come back with
 what each route taught and a recommendation. The work is likely throwaway, a
 source of parts, or the start of the real build. The user decides which.
 
@@ -54,16 +54,8 @@ Never, in this mode:
    output is a plan for a large change. A vague request often chains them,
    such as investigation, then prototype, then a plan. Copy the steps into
    your todo list.
-3. **Plan at least two genuinely different routes** (the
-   **principle-exhaust-the-design-space** skill). Different means a different
-   mechanism, data shape, or architecture, not a parameter tweak. Include one
-   route the user didn't ask for when you see one worth trying.
-4. **Run the routes in parallel.** One worktree and one `proto/<slug>/<route>`
-   branch per route, off the branch the user is on (the
-   **principle-separate-before-serializing-shared-state** skill). Give each
-   route to its own subagent per `docs/subagents.md`, or use **arena** when
-   the routes are the same task on different models. Supervise. Read every
-   diff yourself.
+3. Identify the question a direct observation can settle. Compare distinct routes only for competing hypotheses or design choices.
+4. Isolate changes on throwaway `proto/<slug>/<route>` branches. Keep parallel routes in separate worktrees. Check authorization before delegation and inspect each diff.
 5. **Observe each route on the real surface.** Run it, drive it, log it,
    screenshot it, measure it. When the route has motion, interaction, or
    timing a still image can't show, also record a short video if the

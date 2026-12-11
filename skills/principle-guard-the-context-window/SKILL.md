@@ -1,15 +1,10 @@
 ---
 name: principle-guard-the-context-window
-description: "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads."
+description: "Large outputs, long files, repeated reads, fan-out planning."
 disable-model-invocation: true
 metadata:
   group: Principles
   group-order: "11"
 ---
 
-# Guard the Context Window
-
-**Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
-
-**Pattern:**
-- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+Start with a targeted search and read enough surrounding code to test the hypothesis. Keep large outputs in artifacts. Pass the path, decisive excerpt and remaining uncertainty to the next reader.

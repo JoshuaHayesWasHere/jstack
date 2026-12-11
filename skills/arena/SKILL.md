@@ -1,6 +1,6 @@
 ---
 name: arena
-description: "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape."
+description: Compare independent candidates on the same task when the user requests an arena.
 disable-model-invocation: true
 metadata:
   group: Hypothesize
@@ -9,15 +9,15 @@ metadata:
 
 # Arena
 
-Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
+Confirm permission before fan-out. For instruction comparisons hold the model, effort, inputs and tools fixed. Randomize anonymous labels and blind the judge to candidate identity.
 
 ## Phase A: Frame
 
-Every candidate gets the same prompt, so the prompt is the contract.
+Give candidates the same task and grounding. Vary only the factor under study.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/repos/jstack/docs/models.md`. Run each seat as "Running a seat" in that file says, with the same brief and separate outputs. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per `~/repos/jstack/docs/subagents.md`.
+3. For instruction trials repeat one model. Otherwise pick the runners from the `arena runners` line in `~/repos/jstack/docs/models.md`. Run each seat as "Running a seat" in that file says, with the same brief and separate outputs. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per `~/repos/jstack/docs/subagents.md`.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
@@ -28,24 +28,22 @@ Report dropouts. Compare only when at least two runners produced artifacts.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/repos/jstack/docs/models.md`, run as in Phase A step 3. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `inherit-parent` entry never judges. If you do not know the parent's model, use the first entry and say that the vendor check did not run. If the judge is unavailable, report the gap. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/repos/jstack/docs/models.md`, run as in Phase A step 3. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `inherit-parent` entry never judges. If you do not know the parent's model, use the first entry and say that the vendor check did not run. If the judge is unavailable, report the gap. Withhold rationales, identities and branch metadata. The judge scores each anonymized artifact on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 
 Read every candidate end to end before picking. Score each against the rubric criterion by criterion, not on holistic feel, and compare with the cross-judge when Phase C ran one. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. Read both rationales before deciding.
 
-Pick the base a future maintainer can extend most easily without breaking invariants. When two feel tied, prefer the cleaner boundary or smaller API, per the Laziness Protocol.
+Pick the base a future maintainer can extend most easily without breaking invariants. When two feel tied, prefer the cleaner boundary or smaller API, per subtract-before-you-add.
 
-## Phase E: Graft
+## Phase E: Combine only proven improvements
 
-Walk each losing candidate once more for what is worth porting into the base, usually one or two things per candidate, not most of it. Fold each graft in by hand, per the **redesign-from-first-principles** principle skill, so the result stays coherent under one mental model. Don't paste mechanically.
-
-If the candidates converge on one shape, that is strong agreement. Note it and ship the consensus shape. No graft is needed. If they wildly diverge, Phase A was under-specified. Reframe and re-run rather than averaging the divergence.
+Report ties. Keep the simpler candidate when evidence cannot separate them. Import a change only if it improves a named criterion and passes the same checks.
 
 ## Phase F: Verify
 
-Verify the synthesized artifact like any other output, per the **prove-it-works** principle skill. If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it.
+Verify the result against the original criteria and the user’s task. Resolve failures before recommending it.
 
 ## Outputs
 
-One synthesized artifact, with a short synthesis note alongside naming the base and why, the cross-judge's verdict or that Phase C skipped the judge, each graft with its source candidate, what was rejected and why, any convergence or dropouts, and the verification result.
+One synthesized artifact, with a short synthesis note alongside naming the base and why, the cross-judge's verdict or that Phase C skipped the judge, any changes taken from other candidates, what was rejected and why, any convergence or dropouts, and the verification result.

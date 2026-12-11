@@ -6,6 +6,8 @@ metadata:
   group-order: "8"
 ---
 
+Drafting a comment does not authorize posting it. Confirm the request covers publication before sending.
+
 # Leaving PR Comments
 
 Prefix every agent-authored comment left on the user's behalf with this GitHub

@@ -42,8 +42,9 @@ assert.deepEqual([...new Set(playbooks)].sort(), globSync('playbooks/*.md').sort
 
 for (const path of skills) {
     const name = path.split('/')[1]
-    const header = read(path).match(/^---\n([\s\S]*?)\n---\n/)?.[1]
+    const [, header, body] = read(path).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? []
     assert(header, `Missing frontmatter in ${path}`)
+    assert(body.replace(/^#.*$/gm, "").trim(), `Missing skill instructions in ${path}`)
     assert.deepEqual(header.match(/^name:.*$/gm), [`name: ${name}`], path)
     assert.match(name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, path)
     assert(name.length <= 64, path)

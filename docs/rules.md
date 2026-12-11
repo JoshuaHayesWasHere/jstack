@@ -28,9 +28,9 @@ principles whose `principle-*` SKILL.md you read this session.
 
 The rest follow the skill groups in the README, in work order.
 
-- **Design.** Code: name the data shape first. Across a function boundary:
+- **Design.** Code: name the data shape first. When ownership or a caller contract is unclear:
   **architect**.
-- **Hypothesize.** Fan-out: **swarm**. Bakeoff: **arena**.
+- **Hypothesize.** Check permission and cost before fan-out with **swarm**. Bakeoff: **arena**.
 - **Prove.** Driving a UI, CLI, or app to prove a change: the project's
   `verify-*` skill when it has one (**create-verification-skill** makes one),
   otherwise the browser, computer-use, or shell tools the harness has. A
@@ -50,15 +50,15 @@ Read the leaf skill in full for any principle you apply. Each leaf is
 **Core**
 
 - **Laziness Protocol.** Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading.
-- **Foundational Thinking.** Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
-- **Redesign from First Principles.** Integrating a new requirement into an existing design.
+- **Foundational Thinking.** Choosing a representation or identifying shared state.
+- **Redesign from First Principles.** Repeated workarounds for the same design limitation.
 - **Attack the Premise.** Two or more fixes that share one premise have failed the same gate.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite.
 - **Minimize Reader Load.** Reviewing or shaping code that's hard to trace.
 - **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries.
 - **Experience First.** Product, UX, or feature-scope tradeoffs.
 - **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent.
-- **Build the Lever.** Any non-trivial work.
+- **Build the Lever.** A repeated, risky or blocked operation.
 
 **Architecture**
 

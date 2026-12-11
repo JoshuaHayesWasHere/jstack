@@ -15,7 +15,7 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 5. No vague attributions ("experts believe"). Name the source or delete.
-7. No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
+7. Replace vague praise with a specific actor, action and consequence.
 8. Say "is" or "has", not "serves as", "stands as", "boasts", "features".
 9. No "not just X, but Y". State the point.
 10. Don't force ideas into threes.
@@ -31,9 +31,9 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 20. No chatbot phrases ("I hope this helps!", "Let me know if...").
 22. No praise or agreement openers. Respond directly.
 23. Cut filler. "In order to" becomes "to". Delete "it is important to note that".
-24. One hedge at most: "may".
+24. Distinguish observations, inferences and unknowns. Preserve independent uncertainties.
 25. No generic conclusions. State specific plans or facts.
-26. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
+26. Keep quotations and exact names from the source, code or interface intact.
 27. Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
 28. One idea per sentence. Split a sentence the reader has to reread.
 29. Active voice. Name the actor unless it is unknown or doesn't matter.

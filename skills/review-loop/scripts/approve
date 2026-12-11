@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+if [[ $# -lt 6 || $# -gt 7 || -z $1 || -z $2 || ! $3 =~ ^(APPROVE|CHANGES)$ ||
+      ! $4 =~ ^([1-9]|10)$ || ! $5 =~ ^[0-9]+$ || ! $6 =~ ^[0-9]+$ || ! ${7-10} =~ ^(9|10)$ ]]; then
+    echo 'Usage: approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]' >&2
+    exit 2
+fi
+[[ $1 == "$2" && $3 == APPROVE && $5 == 0 && $6 == 0 && $4 -ge ${7-10} ]]
