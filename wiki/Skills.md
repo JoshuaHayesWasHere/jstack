@@ -43,7 +43,7 @@ Find out what is going on. None of these change code.
 | --- | --- | --- | --- |
 | [`how`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/how/SKILL.md) | Typed | Explains how a subsystem works, where code lives, and which layer owns it. | pstack |
 | [`why`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/why/SKILL.md) | Typed | Explains why code is the way it is, from the commits and PR discussions. Marks its own guesses. | pstack |
-| [`teach`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/teach/SKILL.md) | Typed | Runs `how` and `why`, then explains the work plainly, one diagram at a time. | pstack |
+| [`teach`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/teach/SKILL.md) | Typed | Explains the work at the reader's level with a concrete example and sources. | pstack |
 | [`recall`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/recall/SKILL.md) | Typed | Rebuilds your recent context on a topic from your chat history and live state. | pstack |
 | [`ketchup`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/ketchup/SKILL.md) | Typed | Catches you up on what changed in the chat since your last message. Lists every item that waits on you. | pstack |
 
@@ -53,7 +53,7 @@ Pin down what is broken.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`tdd`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/tdd/SKILL.md) | Typed | Writes the failing test first, then the fix, when the bug has a cheap local test. | pstack |
+| [`tdd`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/tdd/SKILL.md) | Typed | Reproduces the failure before editing and runs the same check after the fix. | pstack |
 
 ## Design
 
@@ -63,7 +63,7 @@ Decide what to build before you build it.
 | --- | --- | --- | --- |
 | [`sharpen`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/sharpen/SKILL.md) | Typed | Rewrites your prompt to ask for more depth: what an expert would also do, the material they would start from, and how to check the result. It does not do the task. | pstack |
 | [`in-your-own-words`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/in-your-own-words/SKILL.md) | Typed | Restates your goal and the problem behind it before any work starts. | pstack |
-| [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Settles types, signatures, and module shape before code crosses a function boundary. Stays involved while the code is written. | pstack |
+| [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Sketches ownership and interfaces where a design choice affects callers. | pstack |
 | [`statechart`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/statechart/SKILL.md) | Typed | Checks a TLA+ model of a system that moves between states and draws it as a Mermaid statechart. Shows the shortest path to each state that breaks a rule. | pstack |
 
 ## Hypothesize
@@ -73,7 +73,7 @@ Try several approaches at once and compare them.
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
 | [`swarm`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/swarm/SKILL.md) | Typed | Starts N parallel workers on separate slices, then returns one report. | pstack |
-| [`arena`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/arena/SKILL.md) | Typed | Starts N parallel attempts at one task, picks the best as a base, and copies in the best parts of the others. | pstack |
+| [`arena`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/arena/SKILL.md) | Typed | Compares independent candidates against a common rubric and reports ties. | pstack |
 
 `swarm` and `arena` choose their models from `docs/models.md`. See [[Models and seats]].
 
@@ -83,7 +83,7 @@ Show that the change works, with evidence you can rerun.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`blast-radius`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/blast-radius/SKILL.md) | Typed | Finds what a small change could break outside the diff. Proves the one fact that makes it safe by running code. | pstack |
+| [`blast-radius`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/blast-radius/SKILL.md) | Typed | Traces affected callers and tries to disprove a safety assumption. | pstack |
 | [`benchmark-checklist`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/benchmark-checklist/SKILL.md) | Typed | Checks a measured number before anyone reports it or acts on it. | pstack |
 | [`create-verification-skill`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/create-verification-skill/SKILL.md) | Typed | Writes a project skill that drives your app the way a user does, so agents can prove changes. | pstack |
 | [`maintain-verification-skill`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/maintain-verification-skill/SKILL.md) | Typed | Brings that project skill back in line with the app. Opens at most one PR of proven corrections. | pstack |
@@ -97,7 +97,7 @@ Get a second opinion before the change ships.
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
 | [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md) | Phrase: "review loop", "`<model>` loop", or "`<model>` loop review" (such as "neon loop", "sol loop", "sol loop review", "opus loop", "fable loop") | Gets review from the named model (defaulting to Gemini 4 Neon, or the `review-loop reviewer` seat) in a deterministic score-driven loop until `APPROVE` and the target score (default 10/10) with zero blockers or shoulds. Escalates on genuine dispute or stall. | tstack |
-| [`council`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/council/SKILL.md) | Phrase: "council" | Gets review from the three models on the `council` line in `docs/models.md`. Loops until all three agree. | tstack |
+| [`council`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/council/SKILL.md) | Phrase: "council" | Collects independent reviews and reports disagreements. Rechecks fixes when changes are authorized. | tstack |
 | [`interrogate`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/interrogate/SKILL.md) | Typed | Has models from different vendors try to break a diff. Keeps only the findings a run proves. | pstack |
 | [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) | Typed | Starts the `comment-sicko` agent to strip comments from a diff, then fixes the findings you accept. | pstack |
 
@@ -133,5 +133,5 @@ Make agents do better next time.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`reflect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reflect/SKILL.md) | Typed | Reads the current chat for lessons and turns each one into an edit to an existing skill. | pstack |
+| [`reflect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reflect/SKILL.md) | Typed | Proposes updates to the active source and waits for approval. | pstack |
 | [`correct`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/correct/SKILL.md) | Typed | Finds mistakes that agents keep repeating in a repository and makes each one impossible. Tries architecture, then types, then a lint, then a test, and writes docs last. | pstack |

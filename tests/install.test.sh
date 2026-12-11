@@ -65,6 +65,47 @@ check "and is left as it was" grep -q '^{not json$' "$HOME/.cursor/hooks.json"
 echo '{"version": 1, "hooks": {"stop": [{"command": "mine"}]}}' >"$HOME/.cursor/hooks.json"
 install >/dev/null
 
+alt="$work/alt"
+cp -a "$HOME" "$alt"
+mkdir -p "$work/elsewhere"
+in_alt() { HOME="$alt" CODEX_HOME="$alt/.codex" "$repo/install" "$@" 2>&1; }
+dirs=(.claude/skills .agents/skills .gemini/config/skills .claude/agents .cursor/agents)
+for rel in "${dirs[@]}"; do
+    d="$alt/$rel" kind=${rel##*/} name=full-send stale=gone
+    if [[ $kind == agents ]]; then name=comment-sicko.md stale=gone.md; fi
+    ln -s "$repo/$kind/$stale" "$d/$stale"
+    ln -s /nowhere/foreign "$d/foreign"
+    ln -s ../gone-relative "$d/relative"
+    ln -s "$repo-sibling/$kind/sibling" "$d/sibling"
+    ln -s "$repo/$kind/gone-alias" "$d/alias"
+    ln -s "$repo/$kind/newline"$'\n' "$d/newline"
+    ln -s "$work/elsewhere" "$d/live"
+    ln -sfn "/nowhere/$name" "$d/$name"
+done
+cp -a "$alt" "$work/alt-before"
+out=$(in_alt --dry-run)
+same_links() { for rel in "${dirs[@]}"; do diff -qr --no-dereference "$1/$rel" "$2/$rel" || return 1; done; }
+check "a dry run over foreign links changes nothing" same_links "$work/alt-before" "$alt"
+first=$(in_alt)
+for rel in "${dirs[@]}"; do
+    d="$alt/$rel" kind=${rel##*/} name=full-send stale=gone
+    if [[ $kind == agents ]]; then name=comment-sicko.md stale=gone.md; fi
+    check "$rel: previews stale removal" grep -Fq "would: pruned  $d/$stale " <<<"$out"
+    check "$rel: previews the conflict" grep -Fq "conflict: $d/$name " <<<"$out"
+    check "$rel: never previews linking over the conflict" not grep -Fq "would: linked  $d/$name" <<<"$out"
+    check "$rel: a stale jstack link is pruned" not test -L "$d/$stale"
+    for l in foreign relative sibling alias live newline; do
+        check "$rel: a foreign $l link survives" diff --no-dereference "$work/alt-before/$rel/$l" "$d/$l"
+    done
+    check "$rel: a broken foreign link with a jstack name is kept" test "$(readlink "$d/$name")" = "/nowhere/$name"
+    check "$rel: and reported" grep -q "^conflict: $d/$name " <<<"$first"
+done
+check "a repeat run only repeats the conflicts" test -z "$(in_alt | grep -v '^conflict: ')"
+ln -sfn "$work/elsewhere" "$alt/.claude/skills/full-send"
+in_alt >/dev/null
+check "a live link with a jstack name is still replaced" \
+    test "$(readlink "$alt/.claude/skills/full-send")" = "$repo/skills/full-send"
+
 if has_codex; then
     sed -i '0,/trusted_hash = "[^"]*"/s//trusted_hash = "sha256:0"/' "$HOME/.codex/config.toml"
     check "a dry run says it would renew a stale trust" only_would "$(install --dry-run)"

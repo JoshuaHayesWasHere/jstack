@@ -25,18 +25,17 @@ server restarts.
      or `auto-merge`; otherwise `"review"` (pauses at **Workflows -> Needs you**
      before merging).
    - `minReviewScore`: omit for the default **10/10** score-driven review gate,
-     or pass `9` or `8` if the user explicitly named a lower bar.
+     or pass `9` if the user explicitly named a lower bar.
    - `attachments`: absolute paths of any local screenshots or files attached
      in this thread.
    - `baseRef`: omit for `origin/main`, or pass an explicit branch if stacked
      on unmerged work.
-2. Pick a short deterministic idempotency key (for example
-   `direct-<slug>-<YYYYMMDD-HHMM>`).
+2. Set `request_id` once per authorized request. Persist it before dispatch. Reuse it on retries, even across restarts. A new request gets a new key, including when its wording is identical. Prefer the calling system's stable request ID. Check the existing run before retrying an uncertain dispatch.
 3. Start the durable run through the `t3` CLI:
    ```sh
    t3 workflow start direct-task \
      --input '<json>' \
-     --key '<idempotency-key>'
+     --key "direct-${request_id:?set the stable request ID}"
    ```
    If the command fails (Workflows off or `direct-task` not installed on this
    machine), say so in one line and fall back to the in-thread `full-send`

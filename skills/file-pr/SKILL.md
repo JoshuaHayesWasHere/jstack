@@ -55,19 +55,11 @@ Scale the description to the change.
 
 In this order:
 
-1. **Hero image.** A UI change opens with a screenshot of the result. The
+1. **Hero image.** With publication permission, a UI change opens with a screenshot of the result. The
    alt text says what the image shows.
 2. **Problem.** One paragraph, told as a concrete situation from the user's
    original prompt: who hit it, what happened, the real numbers. Do not lead
-   with an implementation inventory:
-
-   BAD
-
-   > ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). New threads inherit only the project from context; branch, worktree, and env mode always come from the configured defaults. Deleted buildContextualThreadOptions, startNewThreadInProjectFromContext, and the v1 sidebar's seed-context machinery.
-
-   GOOD
-
-   > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
+   with an implementation inventory.
 
 3. **Solution.** One paragraph on what is different now, from the user's
    side.
@@ -89,21 +81,7 @@ In this order:
    everything the change touches.
 9. **Footer.** See below.
 
-## Evidence
-
-- A visual change gets a before and after table.
-- Motion or interaction gets a GIF inline and the mp4 as a link below it:
-  `Recording as mp4: <url>`.
-- Capture from the real app at the final head. If a later push changes what
-  the evidence shows, capture it again and update the description.
-- Upload images and videos to hosting that GitHub can reach. Never commit
-  them to the repo. A secret gist works, and `gh gist create` makes one by
-  default. Create it with a README, clone the gist, add the files, commit,
-  and push. Link each file at
-  `https://gist.githubusercontent.com/<user>/<id>/raw/<sha>/<file>`, pinned to
-  that commit.
-- When the harness's preview window cannot be captured, use headless
-  Playwright with saved storage state.
+For visual changes only, follow [media evidence](references/media.md).
 
 ## Footer
 

@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+description: Use for an explicit full stop request to prepare a reviewed PR and leave it unmerged.
 metadata:
   group: Modes
   group-order: "1"
@@ -8,30 +8,7 @@ metadata:
 
 # Full Stop
 
-Follow [full-send](../full-send/SKILL.md), including its testing permission, rules, playbook, review and PR monitoring. Stop at the readiness check for every PR. Never merge.
-
-In T3 Code with durable Workflows enabled, `direct-workflow` (`mode: "review"`)
-runs the same durable pipeline and pauses at a **Needs you** approval gate
-without merging. Use it for standalone code changes when appropriate; otherwise
-run the in-thread steps below.
-
-## Several PRs
-
-Follow full-send's "Several PRs", with these changes:
-
-- Owner briefs grant push and PR rights for their PR, never merge.
-- Owners stop at code-ready, as in full-send. You hold each PR from there
-  and stop it at verified and green at its current head. After the handoff,
-  nobody pushes without the user's go.
-- Stack a PR only when it builds on another PR. Base it on that PR's branch
-  instead of the default branch. Each stacked PR rebases onto its parent's
-  branch, and the stack root rebases onto the default branch. For a stacked
-  PR, "up to date" in the merge gate means up to date with its parent's
-  branch.
-- A new head on a lower PR restacks the PRs above it. An unchanged
-  `git patch-id` keeps only the review verdict on that PR's own diff. Rerun
-  its behavior checks whenever its parent changed behavior.
-- Report each PR with its verdict, in place of what merged.
+Never merge or authorize merging. This restriction overrides every shared step.
 
 ## No merging
 
@@ -42,6 +19,8 @@ to the default branch, bypass branch protection, or delegate those actions.
 Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
 cannot prevent automatic merging, report the blocker before proceeding.
+
+Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and monitoring only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes, rebase onto each parent and reverify affected behavior after restacking.
 
 ## Stop at the gate
 

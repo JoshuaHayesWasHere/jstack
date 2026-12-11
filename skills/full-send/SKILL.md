@@ -8,13 +8,7 @@ metadata:
 
 # Full Send
 
-If the user triggered this, it's because they are not watching this thread, and
-they want you to complete the work end-to-end autonomously. Your updates and
-your final message go unread until long after you stop. You own the work from
-its current state to a merged PR.
-
-If the user did not explicitly request "full send" in some clear way, do not
-assume full autonomy. If they did, everything below applies.
+Only an explicit full-send request authorizes merging this task's PRs after the merge gate passes. Keep the user informed of consequential decisions.
 
 Before step 1, read `~/repos/jstack/docs/rules.md` in full. Its rules,
 principles, playbooks, and subagent rules apply to every step here. Where it
@@ -86,11 +80,7 @@ one appears.
    each decision you made for the user, and the principles that shaped them.
    Use the playbook's **Reply** shape for the body.
 
-Stay active from step 1 to step 8. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`. If you stop before the merge, call
-`unwatch_pull_request` first.
+Use one watcher while checks or reviews are pending. In T3 Code call `watch_pull_request` and end the turn. Resume on the next update. Unwatch before handing back.
 
 ## Unattended runs
 
@@ -114,35 +104,7 @@ Full send is unattended by definition. Hold these for the whole run:
 - **Keep a trail** with **show-me-your-work**: a row per iteration for what
   changed and whether the predicate moved.
 
-## Several PRs
-
-When the work splits into independent PRs:
-
-- **One owner per PR.** Spawn a subagent per PR that builds it, opens it with
-  `file-pr`, proves it, and stops at code-ready. Its brief grants push and PR
-  rights for that PR only, never merge. Owners run in parallel off the default
-  branch, never stacked.
-- **You hold each PR from code-ready on.** Babysit it with `babysit-pr`, one
-  watcher per PR, held by you (a delegated child never watches a PR). Give
-  each fix round to a fresh owner with the same push and PR grant. You merge,
-  and only after the steps below clear it.
-- **Verify before merge with agents that never wrote the code.** Once a PR is
-  code-ready, fan out independent verifiers with **swarm**: rerun the gates,
-  prove the load-bearing behavior live, audit the diff. Run a full swarm once.
-  A rebase, conflict fix, or minor fix gets a single verifier at the new head.
-  A wording-only change gets none.
-- **Block only for what you can show**: a failing run at the head, a bug a
-  user would hit, or a doc line the PR made wrong. A problem the base already
-  has goes in a follow-up.
-- **Merge only what you verified**, on the base it lands on. Right before
-  merging, fetch the default branch and rebase when its changes can affect
-  the patch. Green CI alone never authorizes a merge.
-- **Anything that loosens a gate** (a raised budget, an allowlist entry)
-  needs a verifier's proof first. A disabled or soft-failed check always comes
-  out, because it stops guarding every case. Never bypass an approval the
-  forge enforces.
-- **Audit the owners on a timer** until no delegated work is left. Judge each
-  by its side effects, not its status text. Replace a stuck owner at once.
+For multiple PRs, also follow [coordination and verification](references/multiple.md).
 
 ## Proof
 

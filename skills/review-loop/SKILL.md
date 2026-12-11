@@ -12,26 +12,12 @@ Use one independent reviewer. Fix verified issues within scope and challenge uns
 
 ## Stopping rule and baseline score
 
-Do not cap the loop at 3 rounds. Convergence is driven by the reviewer's
-1-10 score, verdict, and finding ledger:
+Use the scoring rubric in the reviewer brief below.
 
-- **10/10 (`APPROVE`)**: 0 blockers, 0 shoulds, 0 actionable in-scope issues
-  left. Smallest clean change, solid tests and proof, matches intent and repo
-  rules. Nits outside the intent (other paths, rare cases, small perf, extra
-  compat, or subjective style preferences) do not withhold 10/10.
-- **9/10 (`APPROVE`)**: 0 blockers, 0 shoulds, only concrete in-scope polish
-  nits remain.
-- **7-8/10 (`CHANGES`)**: 0 blockers, 1+ `should` findings (a real bug callers
-  will hit, missing test for intended behavior, or convention mismatch).
-- **1-6/10 (`CHANGES`)**: 1+ `blocker` findings (intended case wrong, broken
-  build or tests, data loss, security or auth bug, or regression).
-
-Target score defaults to **10/10** unless the user names a lower bar (such as
-`9/10` or `8/10`).
+Target score defaults to **10/10**. Use 9 only when the user accepts minor polish. Record the reviewed revision before dispatch. For uncommitted work use a digest of the complete scoped diff including new files.
 
 - Round 1 is full. Later rounds check only changed code and open findings.
-- Keep looping while the score rises or open findings drop, until `VERDICT:
-  APPROVE`, `SCORE >= target`, `blockers == 0`, and `shoulds == 0`.
+- Recheck the approval gate in step 5 after each round.
 - Stop and escalate to the user on a genuine deadlock: the same finding ID
   stays disputed across two replies, two consecutive rounds make no score or
   finding progress, or a safety ceiling of 10 rounds is reached. A ceiling is
@@ -136,8 +122,9 @@ Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: `VERDICT: APPROVE` and `SCORE >= target` (default 10/10) on the current
-behavior diff, no blocker or should open, no concern of your own. Stuck: an item
+Run this skill's `scripts/approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]` with the reviewed and current revision IDs, numeric score and open counts. Exit 0 clears the review gate only. Exit 1 requires another round or escalation. Exit 2 means invalid input. Resolve any contradictory verdict or remaining concern before shipping.
+
+Escalate when an item
 stays disputed after two replies, two consecutive rounds make no progress, or
 the 10-round safety ceiling is reached. Show both sides and the score trajectory
 in 2-3 lines each. The user decides. Reaching a ceiling is not approval.
