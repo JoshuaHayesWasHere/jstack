@@ -14,9 +14,8 @@ Bring in three delegates to help with the user's request, usually for review
 or feedback. If the user's instructions name council members, use those.
 Otherwise use the models and efforts on the `council` line in
 `~/repos/jstack/docs/models.md` (routed by steps 1 and 2 of "Running a seat" in
-that file). If that file is missing, pick three strong models across available
-providers at high reasoning effort, for example Claude Opus, GPT Sol, and
-Gemini Pro.
+that file). If that file is missing, use Claude Opus 5.5, Gemini 4 Neon, and
+Claude Fable 5.2 at high effort.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use

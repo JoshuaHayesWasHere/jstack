@@ -26,6 +26,7 @@ server restarts.
      before merging).
    - `minReviewScore`: omit for the default **10/10** score-driven review gate,
      or pass `9` if the user explicitly named a lower bar.
+   - `builder` and `reviewer`: omit unless the user explicitly overrides the coding or review model or effort. Resolve the requested selection with `orchestrator_capabilities` and pass `{ instanceId, model, options: [{ id, value }] }` for that role.
    - `attachments`: absolute paths of any local screenshots or files attached
      in this thread.
    - `baseRef`: omit for `origin/main`, or pass an explicit branch if stacked

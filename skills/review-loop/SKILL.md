@@ -60,7 +60,7 @@ Resolve the reviewer seat in this order:
    `~/repos/jstack/docs/models.md` (routed by steps 1 and 2 of "Running a
    seat" in that file).
 3. If that line is missing, call `orchestrator_capabilities` in T3 and pick
-   the latest Gemini 4 Neon at `high`.
+   Claude Opus 5.5 at `high`.
 
 Do not hardcode an ID. Record provider, model, and effort only if exposed.
 In T3, use `delegate_task` every round (`role: "review"`, `mode: "async"`)

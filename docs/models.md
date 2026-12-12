@@ -27,17 +27,17 @@ Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising 
 ```
 # defaults: 3
 # budget: standard (high)
-feature, refactoring: claude/claude-opus-5-5 medium
-bug-fix: claude/claude-opus-5-5 medium
-perf-issue: claude/claude-opus-5-5 high
-hillclimb: claude/claude-opus-5-5 high
+feature, refactoring: codex/gpt-6.3-astra medium
+bug-fix: codex/gpt-6.3-astra medium
+perf-issue: codex/gpt-6.3-astra medium
+hillclimb: codex/gpt-6.3-astra medium
 judgment and prose: antigravity/gemini-4-neon medium
-arena runners: claude/claude-opus-5-5 high, codex/gpt-6.2-sol medium, antigravity/gemini-4-carbon medium
+arena runners: codex/gpt-6.3-astra medium, codex/gpt-6.3-astra medium, codex/gpt-6.3-astra medium
 arena cross-judge pool: antigravity/gemini-4-neon medium, codex/gpt-6.2-sol medium, claude/claude-opus-5-5 medium
-swarm workers: antigravity/gemini-4-neon medium
+swarm workers: codex/gpt-6.3-astra medium
 interrogate reviewers: claude/claude-sonnet-5-5 high, antigravity/gemini-4-carbon medium, antigravity/gemini-4-neon medium
-council: antigravity/gemini-4-neon high, codex/gpt-6.2-sol high, antigravity/gemini-4-carbon medium
-review-loop reviewer: antigravity/gemini-4-neon high
+council: claude/claude-opus-5-5 high, antigravity/gemini-4-neon high, claude/claude-fable-5-2 high
+review-loop reviewer: claude/claude-opus-5-5 high
 ```
 
 The cross-judge pool lists a non-Claude seat first, because Arena's judge

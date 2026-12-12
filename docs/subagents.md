@@ -40,10 +40,13 @@ agent that wrote your brief.
 
 ## Match the model to the job
 
-Start from the role's line, keep its model, and set the effort the job needs.
-Raise one step, up to `xhigh`, for the hardest or subtlest work. Lower one
+For coding, fixes, and verification, keep the configured model and effort
+unless the user specifies otherwise. Verification uses the `swarm workers` model.
+
+For other roles, keep the configured model. Raise effort one step, up to
+`xhigh`, for the hardest or subtlest work. Lower one
 step for judgment, and two or more for routine work. No role runs above
-`xhigh`. Verification always runs on the `swarm workers` model.
+`xhigh`.
 
 Fable 5.2 runs outside a panel only when the user named it for this task, or
 when two Opus 5.5 `xhigh` runs of the same brief failed their check. Say which.
