@@ -19,9 +19,9 @@ jstack is a public repository, so machine-local config and project-specific rule
 
 | Workflow | Trigger | What it runs |
 | --- | --- | --- |
-| `issue-to-pr` | New issue with an opt-in label (or manual start) | Account rotation + failover, isolated worktree, draft PR, `no-comments`, score-driven `review-loop` (to 10/10), serialized `verify`, **Needs you** ship gate, zero-token CI wait, merge. |
+| `issue-to-pr` | New issue with an opt-in label (or manual start) | Account rotation + failover, isolated worktree, push branch, `no-comments`, `review-loop` (9/10 by default, 10/10 on request, `APPROVE`, zero blockers and zero shoulds), serialized `verify`, open ready PR, **Needs you** ship gate, zero-token CI wait, merge. |
 | `direct-task` | [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) skill, `t3 workflow start`, or external MCP `t3_workflow` | Same pipeline for direct chat requests without an issue (`mode: "review"` pauses at **Needs you**; `mode: "ship"` auto-merges once checks pass). |
-| `pr-babysit` | Non-draft PR opened (manually or outside `issue-to-pr` / `direct-task`) | Zero-token `pullRequests.wait` loop, bounded auto-fixes on CI failure or conflicts, and **Needs you** escalation. Draft PRs opened by `issue-to-pr` or `direct-task` are skipped on open because those parent workflows own their own CI wait and merge after marking the PR ready. |
+| `pr-babysit` | Non-draft PR opened (manually or outside `issue-to-pr` / `direct-task`) | Zero-token `pullRequests.wait` loop, bounded fixes for CI failures only, and **Needs you** escalation. Only one workflow owns CI for each PR. |
 | `arena` | Manual start | Parallel multi-model worktree fan-out (`Effect.all`), cross-vendor judge scorecard, **Needs you** winner pick, and grafting. |
 | `worktree-hygiene` | Weekly schedule | Runs `scripts/worktree-audit.sh` and surfaces stale worktrees only when cleanup is needed. |
 

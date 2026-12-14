@@ -68,13 +68,12 @@ one appears.
    **Opening a PR** step. Fix the case that happened, not every case that
    could. Run **no-comments** on the diff before review.
 3. **Prove it.** Get proof for every change you made. See "Proof".
-4. **Get feedback.** Use the `review-loop` skill to verify changes. For a
-   contested design, also run `interrogate`.
-5. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Your proof goes in its Verification section. Name the
-   playbook you followed there.
-6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
+4. **Get feedback.** Rebase onto the latest base and push. For a contested
+   design, run `interrogate`. Finish `review-loop` and verification on the
+   pushed branch before opening any PR.
+5. **File the PR** with `file-pr`. Explain why it is needed and what it does.
+6. **Babysit the PR** with `babysit-pr`. Fix only CI failures and prove each
+   fix before pushing. Report review findings to the user for follow-up.
 7. **Merge** when the merge gate passes.
 8. **Report** in your final message: the PR link, the merge commit, your proof,
    each decision you made for the user, and the principles that shaped them.
@@ -129,8 +128,7 @@ Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
-- Review bots have finished, and each finding is fixed or dismissed with a
-  written reason.
+- Required bot reviews have finished and no blocking feedback remains.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.

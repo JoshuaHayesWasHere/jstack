@@ -37,8 +37,9 @@ The rest follow the skill groups in the README, in work order.
   number you measured: **benchmark-checklist**.
 - **Review.** Before review: **no-comments**. Contested design:
   **interrogate**.
-- **Ship.** PR status: **babysit-pr**. Bot review comments: judge each on its
-  merits. Long or unattended work: **show-me-your-work**.
+- **Ship.** PR status: **babysit-pr**. Finish review on the pushed branch
+  before filing. After opening, fix only CI failures and report review feedback
+  to the user. Long or unattended work: **show-me-your-work**.
 - **Write.** Prose, your reply included: **unslop**. Docs and commit
   messages: **technical-writing**. PR descriptions: **file-pr**.
 

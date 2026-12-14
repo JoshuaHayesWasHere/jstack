@@ -38,9 +38,8 @@ commit here.
   `docs/subagents.md` are jstack's own. `docs/subagents.md` adapts the
   Subagents section of `poteto-mode`.
 - `file-pr` holds the PR description standard for every repo, modeled on T3
-  Code maintainer PRs: title, hero image, problem, solution, what changed,
-  evidence and where to host it, verification, notes, not verified, and the
-  footer. It applies `unslop` and `bro` by path. `full-send`, `full-stop`,
+  Code maintainer PRs. Explain the problem and change. Keep review fixes in
+  commit messages. It applies `unslop` and `bro` by path. `full-send`, `full-stop`,
   `babysit-pr`, `review-loop`, `technical-writing`, and `docs/rules.md` point at
   it instead of restating parts of it.
 - Em dashes are replaced in `create-verification-skill` and
@@ -57,8 +56,8 @@ commit here.
 - `skills/t3-workflows/` is ported from `pingdotgg/t3code` with `metadata.group:
   Ship` added and em dashes replaced.
 - `review-loop` replaces its fixed 3-round budget with a deterministic 1-10
-  score and `APPROVE` convergence gate (default 10/10, escalating on genuine
-  dispute or stall), mirrored in `file-pr`'s review-loop footer.
+  score and `APPROVE` convergence gate (9/10 by default, 10/10 on request, zero blockers
+  and zero shoulds). Review finishes on the pushed branch before filing.
 - Playbooks: Cursor names replaced (`/loop`, the control skill, model slugs,
   transcript paths, `create-skill`, `figure-it-out`), and mode handoffs added.
 - `arena`, `swarm`, `interrogate` (through arena), `council`, and `review-loop`

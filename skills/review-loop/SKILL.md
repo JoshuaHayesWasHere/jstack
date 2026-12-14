@@ -14,7 +14,7 @@ Use one independent reviewer. Fix verified issues within scope and challenge uns
 
 Use the scoring rubric in the reviewer brief below.
 
-Target score defaults to **10/10**. Use 9 only when the user accepts minor polish. Record the reviewed revision before dispatch. For uncommitted work use a digest of the complete scoped diff including new files.
+Target score defaults to **9/10**. Require **10/10** only when requested. Both require `APPROVE`, zero blockers and zero shoulds. Record the reviewed revision before dispatch. For uncommitted work use a digest of the complete scoped diff including new files.
 
 - Round 1 is full. Later rounds check only changed code and open findings.
 - Recheck the approval gate in step 5 after each round.
@@ -32,15 +32,16 @@ Run `git status --short`. Do not stash, discard, or include unrelated
 changes. Limit review to the change paths if they separate cleanly.
 Otherwise stop and ask.
 
-Find the base after `git fetch origin`:
+Check for an open PR first. If one exists, do not start a loop. Only CI
+failures can prompt edits there. When preparing a PR, commit and push the
+scoped changes before each round.
 
-- PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
-  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `git merge-base HEAD origin/<baseRefName>`.
-- Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
-  the user names, or `HEAD` for uncommitted changes only.
+After `git fetch origin`, use `git merge-base HEAD origin/<base-branch>`
+(default branch unless stacked). Without a remote use a base the user names,
+or `HEAD` for uncommitted changes only.
 
-The change is base to working tree in those paths, with untracked files.
+Review the pushed head against the base. For local review include working
+tree changes and untracked files in scope.
 Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
@@ -82,7 +83,7 @@ Round 1 brief (T3 children get no history):
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
-See: git diff <base> [-- <paths>]; git status --short (read untracked).
+See: git diff <base> <pushed-head> [-- <paths>]. For local review omit the head and read untracked files.
 Read surrounding code. Find bugs, broken callers, mismatch with intent.
 Skip style unless it hides a bug. Hold to the smallest change. Flag code,
 tests, or guards the intent does not need. Other paths, rare cases, small
@@ -129,10 +130,9 @@ stays disputed after two replies, two consecutive rounds make no progress, or
 the 10-round safety ceiling is reached. Show both sides and the score trajectory
 in 2-3 lines each. The user decides. Reaching a ceiling is not approval.
 
-Do not push during the loop unless running inside a durable workflow that
-reviews the PR branch. Push after agreement only if the user asked to push,
-ship, or update the PR. If you push to a PR, add the review-loop line (with
-score progression) from the footer in `file-pr`.
+For a PR, confirm approval covers the pushed head before filing. Explain
+what each review fix changed and why in its commit message. Keep the ledger
+and report in chat. For local-only review, leave the change unpushed.
 
 Report: rounds, model, score trajectory, what the reviewer changed, diff size
 before/after, fixed and declined findings with reasons, usage if exposed (else

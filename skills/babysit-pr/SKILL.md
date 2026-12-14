@@ -87,31 +87,18 @@ used up, the REST limit is separate and usually still has room. Use
 
 ## Reviews
 
-Use checks for the current head. Reconcile older open findings against the new diff. Record the fix or evidence for dismissal. Verify every bot
-finding against the source before changing code. Fix real findings and CI
-failures, distinguish repository failures from infrastructure flakes, and reply
-with a written reason when dismissing false positives.
+Check the current head. Only edit for CI failures. Distinguish failures
+in the change from infrastructure flakes. Verify each fix before pushing
+and refresh any affected evidence. Keep the PR body focused on why the
+change is needed and what it does.
 
-If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
-reply to a Macroscope finding. Its findings cite them.
+Do not start review rounds or turn human or bot feedback into edits, even
+when a bot reports through a check. Verify feedback against the source and
+report it to the user for follow-up. Flag anything blocking the merge.
+Use `leaving-pr-comments` for authorized replies. Read any
+`.macroscope/check-run-agents/*.md` rules before replying to Macroscope.
 
-CodeRabbit is advisory. Treat its findings like any other finding, but never
-wait for it and never hold a merge for it.
-
-If a review bot leaves feedback you believe is not worth addressing, reply with
-a written reason and resolve the comment. Use the `leaving-pr-comments` skill
-for every comment posted on the user's behalf.
-
-After a push that fixes a finding or changes behavior, update the PR
-description the way `file-pr` says: add the fix to Verification with its SHA
-and test, and capture the evidence again at the new head.
-
-Keep the PR at the size the user's goal needs. Review loops tend to grow a
-PR one cheap-looking fix at a time. Fix real bugs in the intended case.
-Decline the rest with a written reason, and list them as follow-ups:
-unneeded tests, guards for edge cases that do not matter, extra integration
-or compatibility, and small performance costs. Prefer the fix that deletes or
-narrows code.
+CodeRabbit is advisory. Never wait for it or hold a merge for it.
 
 ## Base branch and merging
 

@@ -36,22 +36,8 @@ For a code review, ask each delegate for a score out of 10.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
-When authorized to update a pull request, put the results in the PR description.
-Put this section before the model and harness line at the end:
+Finish PR review rounds on the pushed branch before opening the PR. Report
+scores and findings in chat only. Write `no score` for a missing score.
+Once the PR opens, only CI failures can prompt edits.
 
-```markdown
-## Council review
-
-Rounds: 2
-
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
-| Gemini Pro | 7/10 | 9/10 |
-```
-
-If a delegate gives no score, write `no score`. Do not invent one.
-Update a PR description only when authorized. Otherwise report here.
-
-For review only, return the findings and unresolved disagreements. If the user authorized changes, fix confirmed defects and recheck those claims. Stop when the acceptance criteria hold. Escalate a remaining substantive disagreement with the evidence on each side.
+For review only, return the findings and unresolved disagreements. Before filing, if the user authorized changes, fix confirmed defects and recheck those claims. Stop when the acceptance criteria hold. Escalate a remaining substantive disagreement with the evidence on each side.

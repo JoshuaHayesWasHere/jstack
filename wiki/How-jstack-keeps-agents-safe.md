@@ -10,18 +10,18 @@ One rule has no exception. No agent may disable, skip, or soft-fail a check to g
 
 A mode often starts subagents to do parts of the work. Every subagent reads `docs/subagents.md` first. It may not push, open a PR, close a PR, or merge unless its brief grants that for a named branch or PR.
 
-When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds the change, opens the PR, and stops when the code is ready. The parent agent takes over from there. It holds the only watcher on the PR. It sends a separate set of agents, which did not write the code, to verify it. Only then does it merge. This split exists because the agent that wrote the code wants it to pass.
+When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds and pushes the change. The parent has independent agents verify the branch before the owner opens the PR. The parent holds the only watcher and merges after the checks pass.
 
 This flowchart shows one PR in a several-PR `full-send` run.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    brief("Parent briefs an owner: push and PR rights for one PR, never merge") --> build("Owner builds the change and opens the PR")
-    build --> ready("Owner stops at code-ready")
+    brief("Parent briefs an owner: push and PR rights for one PR, never merge") --> build("Owner builds and pushes the change")
+    build --> verify("Independent agents check the branch")
+    verify --> ready("Owner opens the reviewed PR")
     ready --> watch("Parent holds the only watcher on the PR")
-    watch --> verify("Verifiers that did not write the code check it")
-    verify --> merge("Parent merges")
+    watch --> merge("Parent merges")
 ```
 
 ## Questions go where you see them
