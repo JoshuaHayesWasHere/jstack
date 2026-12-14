@@ -25,9 +25,9 @@ Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md
 ## Stop at the gate
 
 Use full-send's merge gate as the readiness check. Replace its merge and
-final report steps with a handoff. Proof, review, and the PR description's
-evidence must cover the final diff. Recheck behavior changes and meaningful
-conflict fixes before handoff.
+final report steps with a handoff. Finish review on the pushed branch before
+opening the PR. After opening, edit only for CI failures. Recheck affected
+behavior and make sure proof covers the final diff before handoff.
 
 Fetch the target branch and check the live PR's head, base, checks, reviews,
 and mergeability. Confirm it is open, not a draft, and not set to merge

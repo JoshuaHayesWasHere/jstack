@@ -96,7 +96,7 @@ Get a second opinion before the change ships.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md) | Phrase: "review loop", "`<model>` loop", or "`<model>` loop review" (such as "neon loop", "sol loop", "sol loop review", "opus loop", "fable loop") | Gets review from the named model (defaulting to Gemini 4 Neon, or the `review-loop reviewer` seat) in a deterministic score-driven loop until `APPROVE` and the target score (default 10/10) with zero blockers or shoulds. Escalates on genuine dispute or stall. | tstack |
+| [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md) | Phrase: "review loop", "`<model>` loop", or "`<model>` loop review" (such as "neon loop", "sol loop", "sol loop review", "opus loop", "fable loop") | Gets review from the named model (defaulting to the `review-loop reviewer` seat) in a deterministic score-driven loop until `APPROVE` and the target score (9/10 by default, 10/10 on request) with zero blockers or shoulds. Escalates on genuine dispute or stall. | tstack |
 | [`council`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/council/SKILL.md) | Phrase: "council" | Collects independent reviews and reports disagreements. Rechecks fixes when changes are authorized. | tstack |
 | [`interrogate`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/interrogate/SKILL.md) | Typed | Has models from different vendors try to break a diff. Keeps only the findings a run proves. | pstack |
 | [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) | Typed | Starts the `comment-sicko` agent to strip comments from a diff, then fixes the findings you accept. | pstack |
@@ -109,8 +109,8 @@ Take the change to a pull request and through to merge.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md) | Phrase: "file a PR" | Opens a PR in jstack's standard shape for every repo: a title that says what the user gets, a screenshot first, the problem as a real situation, what changed, evidence from the real app, and what was and was not verified. Written through `unslop` and `bro`. See [[PR descriptions]]. | tstack |
-| [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md) | Phrase: "babysit" | Watches a PR through CI and review bots and fixes real findings. Uses one watcher per PR and defers to `pr-babysit` when an active durable workflow already owns the PR. | tstack |
+| [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md) | Phrase: "file a PR" | Opens a PR after branch review. Explains why the PR is needed and what it does. Written through `unslop` and `bro`. See [[PR descriptions]]. | tstack |
+| [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md) | Phrase: "babysit" | Watches a PR through CI and review bots and fixes only CI failures. Uses one watcher per PR and defers to `pr-babysit` when an active durable workflow already owns the PR. | tstack |
 | [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md) | Automatic | Formats any comment an agent posts on GitHub for you. | tstack |
 | [`show-me-your-work`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/show-me-your-work/SKILL.md) | Typed | Keeps a TSV log with one row per decision on long or unattended runs, so a reviewer can follow the choices. | pstack |
 | [`t3-workflows`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/t3-workflows/SKILL.md) | Typed | Authors, edits, runs, and debugs durable T3 Code workflows (`~/.t3/workflows/*.ts`). See [[Durable workflows]]. | t3code |

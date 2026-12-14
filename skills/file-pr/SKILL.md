@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: File a pull request that shows what changed for the user and proves it works. Use when the user asks to file, open, or create a PR.
+description: File a pull request that explains why the change is needed and what it does. Use when the user asks to file, open, or create a PR.
 metadata:
   group: Ship
   group-order: "8"
@@ -10,7 +10,10 @@ metadata:
 
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
-contents match the goal.
+contents match the goal. Push the branch and finish all review rounds and
+verification on that head before opening any PR, including a draft. This
+order also applies inside durable workflows. Once open, only CI failures
+can prompt edits. Report review feedback to the user for follow-up.
 
 This is how every PR description is written, in every repo. When the repo's
 PR template or contributing guide asks for more, such as a linked issue or a
@@ -21,7 +24,7 @@ repo.
 
 Read [unslop](../unslop/SKILL.md) and [bro](../bro/SKILL.md) before you
 draft. Apply both to the title and every line of the body. Problem and
-Solution get the strictest bro pass: one person telling another what went
+Change get the strictest bro pass: one person telling another what went
 wrong and what is different now, with no jargon. Before you submit, reread
 the whole body against unslop's list. Em dashes are out (unslop rule 13), and
 the `no-em-dash` hook blocks a `gh` or `git` command that sends one.
@@ -42,58 +45,26 @@ GOOD
 
 > ✅ feat(web): resolved review conversations fold into avatars on their diff line
 
-## Size
-
-Scale the description to the change.
-
-- **Small fix.** A few tight paragraphs with no headings: the problem, the
-  fix, a `Proof:` line, a `Not verified:` line, then the footer.
-- **Feature, or a change to more than one part of the product.** The full
-  form below, with headed sections.
-
 ## Body
 
-In this order:
+Explain only why the PR is needed and what it does. Use two short paragraphs,
+or the T3 Code template's headings when helpful:
 
-1. **Hero image.** With publication permission, a UI change opens with a screenshot of the result. The
-   alt text says what the image shows.
-2. **Problem.** One paragraph, told as a concrete situation from the user's
-   original prompt: who hit it, what happened, the real numbers. Do not lead
-   with an implementation inventory.
+- **Problem.** Who hit the problem and what happened?
+- **Change.** What happens now and how does that solve the problem?
 
-3. **Solution.** One paragraph on what is different now, from the user's
-   side.
-4. **`## What changed`.** One bullet per part of the product, led by its name
-   in bold: **Server.**, **Web and desktop.**, **Agents.**, **Contracts.**,
-   **Docs.** Name a setting by its path in the UI, such as **Settings ›
-   General › Working tab group**. Say what happens in the parts the change
-   leaves alone: "Mobile does not use themes."
-5. **Evidence.** See below. In the small form it sits inline.
-6. **`## Verification`.** Bullets for what you ran and what you saw. List
-   each review finding you fixed, with its commit SHA and the test that
-   covers it. End with the repo's check on changed files (`vp run
-   check:changed` in T3 Code). "Tests pass" alone is not evidence.
-7. **`## Notes`.** Calls the reviewer has to make, such as a default, a
-   budget that grows, or a performance cost. Stacking and merge order. Known
-   limits. Leave the section out when there is nothing to say.
-8. **`## Not verified`.** The platforms, parts of the product, and cases you
-   did not check, stated plainly. Leave it out only when you checked
-   everything the change touches.
-9. **Footer.** See below.
+Keep review findings, scores, commit SHAs and process notes out of the body
+and PR comments. In each review fix commit, say in plain words what you
+fixed and why.
 
-For visual changes only, follow [media evidence](references/media.md).
+When the repository requires **Verification**, give the focused checks,
+observed results and any gaps. "Tests pass" alone is not evidence.
+For visual changes, follow [media evidence](references/media.md). With
+publication permission, lead with the result and describe it in the alt text.
 
 ## Footer
 
-When the change went through `review-loop`, add its line first:
-
-`Reviewed with review-loop: <N> rounds with <model> at <effort>. Score: <r1> -> ... -> <rN>/10. Reviewer verdict: <verdict>.`
-
-Drop `at <effort>` when the effort was not reported to you, and drop the
-`Score:` segment only when no scores were returned. A `council` section goes
-above both lines.
-
-End with the public model name and harness that made the changes, for example
+When the repository asks for attribution, end with the public model name and harness that made the changes, for example
 `Created with <model> in <harness>.` Include subagent models that wrote part
 of the change. Use the model name the harness reports. If model identity is
 unavailable, name the harness without guessing a model.
@@ -105,11 +76,8 @@ details. Never include the user's private email address or a machine
 hostname. Look at every screenshot for them too: window titles, terminal
 prompts, and file paths.
 
-Write the body to a file and pass it with `--body-file`. Open a real PR rather
-than a draft when filing manually after local review so review bots run; inside
-a durable T3 workflow, open a **draft** PR until `no-comments`, `review-loop`,
-and `verify` finish so `pr-babysit` does not race the review loop (the workflow
-marks it ready once verification passes). If `gh pr create` fails because the
+Write the body to a file and pass it with `--body-file`. Open the PR
+ready for review. If `gh pr create` fails because the
 GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 If the user also asked to babysit it, continue with the `babysit-pr` skill.

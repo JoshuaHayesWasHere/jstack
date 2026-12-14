@@ -23,7 +23,7 @@ This flowchart shows a `full stop` run from your message to your merge.
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     ask("You state the change and say full stop") --> build("Agent picks a playbook, finishes the change, runs no-comments, and proves it")
-    build --> review("Reviewer scores the diff in review-loop until 10/10 and APPROVE")
+    build --> review("Review the pushed branch for APPROVE, zero blockers or shoulds, and at least 9/10 by default")
     review --> pr("Agent files the PR and babysits CI (or pr-babysit owns it in T3)")
     pr --> gate("Agent checks the merge gate and stops")
     gate --> report("Agent reports the PR link, head commit, proof, and review outcome")

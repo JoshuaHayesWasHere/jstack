@@ -13,6 +13,11 @@ tracker or external coordinator) off to the durable `direct-task` workflow so
 orchestration runs in TypeScript at zero LLM coordinator cost and survives
 server restarts.
 
+Use a workflow that pushes the branch, finishes `no-comments`, review and
+verification before opening a ready PR, then edits only for CI failures.
+If the installed workflow opens a draft first, use the in-thread fallback
+in step 3.
+
 ## Steps
 
 1. Gather parameters from the user's request and current project:
@@ -24,8 +29,8 @@ server restarts.
    - `mode`: `"ship"` if the user explicitly asked for `full send`, `ship it`,
      or `auto-merge`; otherwise `"review"` (pauses at **Workflows -> Needs you**
      before merging).
-   - `minReviewScore`: omit for the default **10/10** score-driven review gate,
-     or pass `9` if the user explicitly named a lower bar.
+   - `minReviewScore`: pass `9` by default and `10` only when requested.
+     Require `APPROVE`, zero blockers and zero shoulds at either score.
    - `builder` and `reviewer`: omit unless the user explicitly overrides the coding or review model or effort. Resolve the requested selection with `orchestrator_capabilities` and pass `{ instanceId, model, options: [{ id, value }] }` for that role.
    - `attachments`: absolute paths of any local screenshots or files attached
      in this thread.

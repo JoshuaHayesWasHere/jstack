@@ -15,12 +15,10 @@ check() {
 
 check "review-loop defines 1-10 SCORE reply field" skills/review-loop/SKILL.md '^SCORE: <1-10>/10$'
 check "review-loop defines VERDICT reply field" skills/review-loop/SKILL.md '^VERDICT: APPROVE or CHANGES$'
-check "review-loop defaults target score to 10/10" skills/review-loop/SKILL.md 'Target score defaults to \*\*10/10\*\*'
-check "file-pr review-loop footer includes Score trajectory" skills/file-pr/SKILL.md 'Reviewed with review-loop: <N> rounds with <model> at <effort>\. Score: <r1> -> \.\.\. -> <rN>/10\. Reviewer verdict: <verdict>\.'
-check "wiki PR-descriptions footer matches file-pr" wiki/PR-descriptions.md 'Reviewed with review-loop: <N> rounds with <model> at <effort>\. Score: <r1> -> \.\.\. -> <rN>/10\. Reviewer verdict: <verdict>\.'
+check "review-loop defaults target score to 9/10" skills/review-loop/SKILL.md 'Target score defaults to \*\*9/10\*\*'
+check "direct workflow passes 9 by default" skills/direct-workflow/SKILL.md 'minReviewScore.*pass `9` by default'
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
-echo "ok   review-loop, file-pr, and PR-descriptions agree on score and footer"
 
 gate=skills/review-loop/scripts/approve
 expect() {
@@ -33,7 +31,10 @@ expect() {
     fi
 }
 expect 0 head head APPROVE 10 0 0
-expect 1 head head APPROVE 9 0 0
+expect 0 head head APPROVE 9 0 0
+expect 1 head head APPROVE 8 0 0
+expect 1 head head APPROVE 9 0 0 10
+expect 0 head head APPROVE 10 0 0 10
 expect 0 head head APPROVE 9 0 0 9
 expect 1 old head APPROVE 10 0 0
 expect 1 head head APPROVE 10 1 0
