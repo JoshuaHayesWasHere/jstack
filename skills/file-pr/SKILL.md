@@ -15,10 +15,9 @@ verification on that head before opening any PR, including a draft. This
 order also applies inside durable workflows. Once open, only CI failures
 can prompt edits. Report review feedback to the user for follow-up.
 
-This is how every PR description is written, in every repo. When the repo's
-PR template or contributing guide asks for more, such as a linked issue or a
-scope section, add it. Where the repo's title convention differs, follow the
-repo.
+Use this format in every repo. Include required issue links under Problem
+and any required scope details under Change. Follow the repo's title
+convention.
 
 ## Writing
 
@@ -47,20 +46,24 @@ GOOD
 
 ## Body
 
-Explain only why the PR is needed and what it does. Use two short paragraphs,
-or the T3 Code template's headings when helpful:
+Always start with T3 Code's two headings in this order. Write one short
+paragraph under each.
 
-- **Problem.** Who hit the problem and what happened?
-- **Change.** What happens now and how does that solve the problem?
+1. `## Problem` explains why the PR is needed. Who ran into what problem?
+2. `## Change` explains what the PR does. What happens now and how does it
+   solve the problem?
 
-Keep review findings, scores, commit SHAs and process notes out of the body
-and PR comments. In each review fix commit, say in plain words what you
-fixed and why.
+Add `## Verification` only for brief links to client screenshots or
+before-and-after proof, a "dev verification pending" note, or focused
+checks the repository requires. For required checks, give the observed
+results and any gaps. Omit the section when none apply.
+Use no other body headings.
 
-When the repository requires **Verification**, give the focused checks,
-observed results and any gaps. "Tests pass" alone is not evidence.
-For visual changes, follow [media evidence](references/media.md). With
-publication permission, lead with the result and describe it in the alt text.
+Keep review history, scores, findings, commit SHAs and process notes out
+of the entire body and PR comments. In each review fix commit, say in plain
+words what you fixed and why.
+
+For visual changes, follow [media evidence](references/media.md).
 
 ## Footer
 
