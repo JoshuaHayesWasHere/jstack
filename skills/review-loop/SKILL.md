@@ -36,6 +36,8 @@ Check for an open PR first. If one exists, do not start a loop. Only CI
 failures can prompt edits there. When preparing a PR, commit and push the
 scoped changes before each round.
 
+For an open T3 GitHub PR, the sole exception is a verified CI fix on top of a previously approved head. Confirm the prior approval and that the intervening diff contains only the CI fix. Have a fresh independent reviewer check that diff once on the new pushed head. Apply the same score and evidence requirements, then run `record-t3` for that head. On any rejection or missing proof, stop and report the blocker. Never use this exception to approve an unreviewed PR.
+
 After `git fetch origin`, use `git merge-base HEAD origin/<base-branch>`
 (default branch unless stacked). Without a remote use a base the user names,
 or `HEAD` for uncommitted changes only.

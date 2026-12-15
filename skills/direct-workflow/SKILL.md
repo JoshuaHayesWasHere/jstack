@@ -1,6 +1,6 @@
 ---
 name: direct-workflow
-description: Hand a direct user request off to T3 Code's durable `direct-task` workflow. Use for eligible unattended T3 builds and explicit workflow requests.
+description: Hand standalone unattended builds to T3 direct-task. Use for "run through workflow", "direct workflow", "workflow full send" or "hand to workflow".
 metadata:
   group: Modes
   group-order: "1"

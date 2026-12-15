@@ -92,7 +92,7 @@ in the change from infrastructure flakes. Verify each fix before pushing
 and refresh any affected evidence. Keep the PR body focused on why the
 change is needed and what it does.
 
-Do not start review rounds or turn human or bot feedback into edits, even
+After pushing a verified CI fix in T3, follow the single CI-fix review exception in `review-loop` unless the durable workflow owns it. Otherwise do not start review rounds. Never turn human or bot feedback into edits, even
 when a bot reports through a check. Verify feedback against the source and
 report it to the user for follow-up. Flag anything blocking the merge.
 Use `leaving-pr-comments` for authorized replies. Read any
