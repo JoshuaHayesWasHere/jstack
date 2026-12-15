@@ -1,5 +1,7 @@
 # jstack mode rules
 
+For a PR-bound request, default to **full-stop**. Only explicit user authorization for this change permits **full-send**. Reevaluate when local work turns into a PR, including follow-ups to automated tasks. Coordinators pass the selected mode to one owner and never request a draft. A durable worker executes its assigned step without launching another pipeline.
+
 The three in-thread modes (**prototype**, **full-stop**, **full-send**) read
 this file in full before their first step; **direct-workflow** hands off to T3
 Code's durable engine instead. Adapted from pstack's `poteto-mode`. Skill names

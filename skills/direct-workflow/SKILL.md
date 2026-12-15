@@ -1,6 +1,6 @@
 ---
 name: direct-workflow
-description: Hand a direct user request off to T3 Code's durable `direct-task` workflow. Use when the user asks to "run through workflow", "direct workflow", "workflow full send", or "hand to workflow".
+description: Hand standalone unattended builds to T3 direct-task. Use for "run through workflow", "direct workflow", "workflow full send" or "hand to workflow".
 metadata:
   group: Modes
   group-order: "1"
@@ -15,7 +15,7 @@ server restarts.
 
 Use a workflow that pushes the branch, finishes `no-comments`, review and
 verification before opening a ready PR, then edits only for CI failures.
-If the installed workflow opens a draft first, use the in-thread fallback
+If the installed workflow opens a draft first or can merge in review mode, use the in-thread fallback
 in step 3.
 
 ## Steps
@@ -27,8 +27,8 @@ in step 3.
      gathered in this thread.
    - `title`: short 4 to 8 word title for the workflow run.
    - `mode`: `"ship"` if the user explicitly asked for `full send`, `ship it`,
-     or `auto-merge`; otherwise `"review"` (pauses at **Workflows -> Needs you**
-     before merging).
+     or `auto-merge`; otherwise `"review"` (leaves the verified PR open
+     without a merge choice).
    - `minReviewScore`: pass `9` by default and `10` only when requested.
      Require `APPROVE`, zero blockers and zero shoulds at either score.
    - `builder` and `reviewer`: omit unless the user explicitly overrides the coding or review model or effort. Resolve the requested selection with `orchestrator_capabilities` and pass `{ instanceId, model, options: [{ id, value }] }` for that role.
@@ -49,7 +49,7 @@ in step 3.
 4. Once `t3 workflow start` succeeds, do not duplicate the implementation in this
    thread and do not poll or sleep waiting for it.
 5. Reply concisely with the returned `runId`, chosen `mode`, and where to track
-   or approve it (**Open workflows -> Needs you**).
+   it in Workflows. Review mode cannot merge.
 
 ## When not to hand off
 

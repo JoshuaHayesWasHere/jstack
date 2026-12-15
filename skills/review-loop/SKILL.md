@@ -36,6 +36,8 @@ Check for an open PR first. If one exists, do not start a loop. Only CI
 failures can prompt edits there. When preparing a PR, commit and push the
 scoped changes before each round.
 
+For an open T3 GitHub PR, the sole exception is a verified CI fix on top of a previously approved head. Confirm the prior approval and that the intervening diff contains only the CI fix. Have a fresh independent reviewer check that diff once on the new pushed head. Apply the same score and evidence requirements, then run `record-t3` for that head. On any rejection or missing proof, stop and report the blocker. Never use this exception to approve an unreviewed PR.
+
 After `git fetch origin`, use `git merge-base HEAD origin/<base-branch>`
 (default branch unless stacked). Without a remote use a base the user names,
 or `HEAD` for uncommitted changes only.
@@ -93,6 +95,8 @@ Score 1-10: 10 = APPROVE with 0 blockers, 0 shoulds, 0 actionable in-scope issue
 Reply:
 VERDICT: APPROVE or CHANGES
 SCORE: <1-10>/10
+For T3 GitHub PR review, also give one plain line with the full reviewed commit and numeric counts, replacing all placeholders.
+JSTACK_REVIEW <sha> <verdict> <score> <blockers> <shoulds>
 S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 ```
 
@@ -137,3 +141,10 @@ and report in chat. For local-only review, leave the change unpushed.
 Report: rounds, model, score trajectory, what the reviewer changed, diff size
 before/after, fixed and declined findings with reasons, usage if exposed (else
 say not), pushed or not.
+
+For in-thread GitHub publication in T3, run this skill's
+`scripts/record-t3 OWNER/REPO BRANCH REVIEW_THREAD [TARGET]` from the reviewed
+checkout after verification. Supply the independent delegate's child thread ID.
+It checks the final review message and pushed commit before posting
+`t3/review`. A missing or stale approval blocks publication. Never post an
+approval by hand. In a durable build the workflow owns status publication.

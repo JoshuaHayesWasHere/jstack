@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Use for an explicit full stop request to prepare a reviewed PR and leave it unmerged.
+description: Default for PR-bound work without explicit merge authorization. Prepare a reviewed PR and leave it open.
 metadata:
   group: Modes
   group-order: "1"
@@ -9,6 +9,8 @@ metadata:
 # Full Stop
 
 Never merge or authorize merging. This restriction overrides every shared step.
+
+For an eligible unattended T3 build, use [direct-workflow](../direct-workflow/SKILL.md) with explicit review mode. If the installed workflow can merge a review run, use the in-thread steps instead. A workflow worker performs only its assigned step.
 
 ## No merging
 
