@@ -35,7 +35,8 @@ the `no-em-dash` hook blocks a `gh` or `git` command that sends one.
 PR titles usually become commit messages. Write a conventional commit
 (`type(scope): ...`) unless the repo's history uses something else. Look at
 recently merged PRs. Write the title from the final diff. Never reuse a
-truncated request, run label or generic issue title. Say what the user now sees or gets, not the mechanism:
+truncated request, run label or generic issue title. Describe what the user
+now sees or gets.
 
 BAD
 

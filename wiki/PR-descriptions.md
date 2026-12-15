@@ -17,7 +17,7 @@ The agent reads [`unslop`](https://github.com/JoshuaHayesWasHere/jstack/blob/mai
 
 ## Title
 
-The title is a conventional commit, `type(scope): ...`, unless the repository's merged PRs use another style. It says what the user sees or gets, not the mechanism.
+The title is a conventional commit, `type(scope): ...`, unless the repository's merged PRs use another style. Read the final diff and describe what the user now sees or gets. Never reuse a truncated request, run label or generic issue title.
 
 | Bad | Good |
 | --- | --- |
@@ -32,10 +32,12 @@ paragraph under each.
 2. `## Change` explains what the PR does. What happens now and how does it
    solve the problem?
 
-Add `## Verification` only for brief links to client screenshots or
-before-and-after proof, a "dev verification pending" note, or focused
-checks the repository requires. For required checks, give the observed
-results and any gaps. Omit the section when none apply.
+Use `## Verification` for required checks and before-and-after proof. Give
+observed results and any gaps. When the repository requires a dev verdict,
+report what ran and the evidence, or explain exactly why it was blocked,
+skipped or unnecessary. Never substitute a pending note for a verdict.
+Keep local paths private. Use pinned, accessible proof links when required.
+Omit the section when none apply.
 Use no other body headings.
 
 Keep review history, scores, findings, commit SHAs and process notes out
