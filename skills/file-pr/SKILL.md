@@ -15,6 +15,8 @@ verification on that head before opening any PR, including a draft. This
 order also applies inside durable workflows. Once open, only CI failures
 can prompt edits. Report review feedback to the user for follow-up.
 
+In T3, check for a successful `t3/review` commit status on the current GitHub head before creating a PR, including through MCP. If missing, return to the independent review step. In a workflow, leave status publication and PR creation to the workflow.
+
 Use this format in every repo. Include required issue links under Problem
 and any required scope details under Change. Follow the repo's title
 convention.

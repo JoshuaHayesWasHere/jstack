@@ -128,6 +128,7 @@ Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
+- On T3 GitHub builds, explicitly confirm the current head has a successful `t3/review` status. A green CI rollup with no review status is incomplete.
 - Required bot reviews have finished and no blocking feedback remains.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as

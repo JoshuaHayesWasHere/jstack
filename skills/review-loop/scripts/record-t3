@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if (( $# < 3 || $# > 4 )); then
+    echo 'Usage: record-t3 OWNER/REPO BRANCH REVIEW_THREAD [TARGET]' >&2
+    exit 2
+fi
+repo=$1 branch=$2 reviewer=$3 target=${4:-9}
+[[ $repo =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ && $target =~ ^(9|10)$ ]]
+git check-ref-format "refs/heads/$branch"
+head=$(git rev-parse HEAD)
+remote_head() {
+    gh api "repos/$repo/git/ref/heads/$(jq -rn --arg branch "$branch" '$branch|@uri')" --jq .object.sha
+}
+[[ $head == "$(remote_head)" ]] || { echo 'Push the reviewed head first.' >&2; exit 1; }
+result=$(t3 thread show "$reviewer" --messages 1 --json |
+    jq -er --arg parent "${T3CODE_THREAD_ID:?Run from the T3 review owner}" --arg reviewer "$reviewer" '
+      select(.thread.threadId == $reviewer and .thread.parentThreadId == $parent and
+        .thread.relationshipToParent == "subagent" and .thread.status == "completed" and
+        .thread.runCount == 1 and .messages[-1].role == "assistant") |
+      .messages[-1].text | split("\n") | map(select(startswith("JSTACK_REVIEW "))) |
+      select(length == 1) | .[0]')
+[[ $result =~ ^JSTACK_REVIEW\ ([a-f0-9]{40})\ APPROVE\ (9|10)\ 0\ 0$ ]] || {
+    echo 'Missing independent approval with zero blockers and shoulds.' >&2
+    exit 1
+}
+"$(dirname "$0")/approve" "${BASH_REMATCH[1]}" "$head" APPROVE "${BASH_REMATCH[2]}" 0 0 "$target"
+gh api "repos/$repo/statuses/$head" -f state=success -f context=t3/review \
+    -f description='Independent review passed' --silent
+[[ $head == "$(remote_head)" ]] || { echo 'Branch changed during review publication.' >&2; exit 1; }
