@@ -42,5 +42,4 @@ Code's `delegate_task`.
 ## Cursor-only features
 
 Codex has no Cursor Automations, Bugbot, or cloud agents. When a step needs
-one, write `Skipped in Codex: <step>. <reason>.` and go on. Bugbot comments on
-a GitHub PR are ordinary review threads.
+one, write `Skipped in Codex: <step>. <reason>.` and go on. Keep PR feedback private.

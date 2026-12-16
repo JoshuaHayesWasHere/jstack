@@ -22,13 +22,14 @@ Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
 cannot prevent automatic merging, report the blocker before proceeding.
 
-Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and monitoring only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes, rebase onto each parent and reverify affected behavior after restacking.
+Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes, rebase onto each parent and reverify affected behavior after restacking.
 
 ## Stop at the gate
 
 Use full-send's merge gate as the readiness check. Replace its merge and
 final report steps with a handoff. Finish review on the pushed branch before
-opening the PR. After opening, edit only for CI failures. Recheck affected
+opening the PR. After opening, edit only for confirmed CI failures. Never
+post comments, replies or reviews on the PR. Recheck affected
 behavior and make sure proof covers the final diff before handoff.
 
 Fetch the target branch and check the live PR's head, base, checks, reviews,

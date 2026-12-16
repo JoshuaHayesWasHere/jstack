@@ -60,4 +60,4 @@ If the repository asks for attribution, end with the public model and harness na
 - The agent writes the body to a file and passes it with `--body-file`.
 - The agent pushes the branch and finishes all review rounds and verification before opening a ready PR, including in durable workflows. Only CI failures prompt edits after opening. The agent reports review feedback in chat.
 - When the GraphQL rate limit is used up, the agent opens the PR through the REST API.
-- The agent posts a follow-up comment only when the request needs one, and formats it with [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md).
+- The agent keeps feedback in chat. It never posts comments, replies or GitHub reviews.

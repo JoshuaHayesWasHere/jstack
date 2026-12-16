@@ -14,7 +14,9 @@ orchestration runs in TypeScript at zero LLM coordinator cost and survives
 server restarts.
 
 Use a workflow that pushes the branch, finishes `no-comments`, review and
-verification before opening a ready PR, then edits only for CI failures.
+verification before opening a ready PR. The owner checks CI, invokes repair
+only for failed jobs and finishes as soon as the requested gate passes.
+Never start a second watcher or post PR comments, replies or GitHub reviews.
 If the installed workflow opens a draft first or can merge in review mode, use the in-thread fallback
 in step 3.
 

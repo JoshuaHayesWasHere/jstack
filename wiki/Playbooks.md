@@ -41,4 +41,4 @@ The [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/
 
 ## Playbooks folded into the modes
 
-pstack's autonomous-run, autopilot-full, and autopilot-stack playbooks are sections of `full-send` and `full-stop` in jstack. pstack's babysit, shipping, and opening-a-pr playbooks are replaced by [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md), [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md), and [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md).
+pstack's autonomous-run, autopilot-full, and autopilot-stack playbooks are sections of `full-send` and `full-stop` in jstack. For failed CI use [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md). For shipping and publication use [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) and [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md).

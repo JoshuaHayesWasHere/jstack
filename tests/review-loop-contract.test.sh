@@ -17,6 +17,9 @@ check "review-loop defines 1-10 SCORE reply field" skills/review-loop/SKILL.md '
 check "review-loop defines VERDICT reply field" skills/review-loop/SKILL.md '^VERDICT: APPROVE or CHANGES$'
 check "review-loop defaults target score to 9/10" skills/review-loop/SKILL.md 'Target score defaults to \*\*9/10\*\*'
 check "direct workflow passes 9 by default" skills/direct-workflow/SKILL.md 'minReviewScore.*pass `9` by default'
+check "CI corrections stay private through review" skills/review-loop/SKILL.md "once, before pushing"
+check "the retired comment path keeps PRs quiet" skills/leaving-pr-comments/SKILL.md "^Never post a PR comment"
+check "repairs require confirmed failures" skills/babysit-pr/SKILL.md "^description: Repair a confirmed CI failure"
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
 

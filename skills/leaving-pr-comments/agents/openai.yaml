@@ -1,4 +1,4 @@
 interface:
-  display_name: "Leaving PR Comments"
-  short_description: "Format agent-authored GitHub PR comments"
-  default_prompt: "Use $leaving-pr-comments when posting this comment on my behalf."
+  display_name: "Private PR feedback"
+  short_description: "Keep review feedback in the originating thread"
+  default_prompt: "Use $leaving-pr-comments to keep pull request feedback private."

@@ -89,7 +89,6 @@ Write the body to a file and pass it with `--body-file`. Open the PR
 ready for review. If `gh pr create` fails because the
 GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
-If the user also asked to babysit it, continue with the `babysit-pr` skill.
-
-Do not post a follow-up PR comment unless it serves the user's request. When a
-comment is needed, use the `leaving-pr-comments` skill.
+The delivery owner checks CI and finishes the requested handoff or merge.
+Use `babysit-pr` only for a confirmed CI failure on this head. Never post
+PR comments, inline replies or GitHub reviews. Report feedback in chat.

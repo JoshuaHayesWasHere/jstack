@@ -3,7 +3,7 @@ Durable workflows move multi-stage orchestration out of a chat thread's context 
 ## Why split skills from workflows
 
 - **Keep interactive thinking in chat skills.** Exploration (`prototype`), design (`architect`, `sharpen`), and ad-hoc debugging belong in a live chat thread where you steer every turn.
-- **Run repeatable, multi-stage pipelines in durable workflows.** Implementing in a worktree, running [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md), looping through a score-driven [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md), serializing heavy verification behind a pool lock, pausing at **Needs you** approval cards, and waiting on CI (`pullRequests.wait`) survive server restarts and cost zero orchestrator LLM tokens.
+- **Run repeatable, multi-stage pipelines in durable workflows.** Implementing in a worktree, running [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md), looping through a score-driven [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md), serializing heavy verification behind a pool lock, pausing at **Needs you** approval cards, and checking CI survive server restarts and cost zero orchestrator LLM tokens.
 
 ## Three-tier storage split
 
@@ -19,9 +19,9 @@ jstack is a public repository, so machine-local config and project-specific rule
 
 | Workflow | Trigger | What it runs |
 | --- | --- | --- |
-| `issue-to-pr` | New issue with an opt-in label (or manual start) | Account rotation + failover, isolated worktree, push branch, `no-comments`, `review-loop` (9/10 by default, 10/10 on request, `APPROVE`, zero blockers and zero shoulds), serialized `verify`, open ready PR, **Needs you** ship gate, zero-token CI wait, merge. |
-| `direct-task` | [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) skill, `t3 workflow start`, or external MCP `t3_workflow` | Same pipeline for direct chat requests without an issue (`mode: "review"` pauses at **Needs you**; `mode: "ship"` auto-merges once checks pass). |
-| `pr-babysit` | Non-draft PR opened (manually or outside `issue-to-pr` / `direct-task`) | Zero-token `pullRequests.wait` loop, bounded fixes for CI failures only, and **Needs you** escalation. Only one workflow owns CI for each PR. |
+| `issue-to-pr` | Opt-in issue label or manual start | Push the branch, finish independent review and verification, then open a ready PR. Check CI and hand off unless shipping was explicitly authorized. |
+| `direct-task` | A direct request through `direct-workflow`, CLI or MCP | The same pipeline. Review mode hands off a verified PR. Ship mode merges the current reviewed commit as soon as its checks pass. |
+| `pr-babysit` | The owner confirms a failed CI job on the reviewed commit | Repair only that failure. Verify and privately review the fix before updating the same PR. Return to the owner for fresh checks. Never wait for a merge or post to the PR. |
 | `arena` | Manual start | Parallel multi-model worktree fan-out (`Effect.all`), cross-vendor judge scorecard, **Needs you** winner pick, and grafting. |
 | `worktree-hygiene` | Weekly schedule | Runs `scripts/worktree-audit.sh` and surfaces stale worktrees only when cleanup is needed. |
 

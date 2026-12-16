@@ -36,13 +36,19 @@ Check for an open PR first. If one exists, do not start a loop. Only CI
 failures can prompt edits there. When preparing a PR, commit and push the
 scoped changes before each round.
 
-For an open T3 GitHub PR, the sole exception is a verified CI fix on top of a previously approved head. Confirm the prior approval and that the intervening diff contains only the CI fix. Have a fresh independent reviewer check that diff once on the new pushed head. Apply the same score and evidence requirements, then run `record-t3` for that head. On any rejection or missing proof, stop and report the blocker. Never use this exception to approve an unreviewed PR.
+For a confirmed CI failure on an approved PR, verify the correction locally.
+Have a fresh independent reviewer check only `git diff <failed-sha>..<local-fix>`
+once, before pushing. Apply the original score and evidence requirements.
+If approved, recheck the live failing SHA and publish only the approved
+commit. In T3, run `record-t3` for that exact commit after the push. Leave
+the branch untouched on rejection or missing proof. Never use this exception
+to approve an unreviewed PR.
 
 After `git fetch origin`, use `git merge-base HEAD origin/<base-branch>`
 (default branch unless stacked). Without a remote use a base the user names,
 or `HEAD` for uncommitted changes only.
 
-Review the pushed head against the base. For local review include working
+For initial publication, review the pushed head against the base. For local review include working
 tree changes and untracked files in scope.
 Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
@@ -117,7 +123,7 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one whenever `VERDICT` is not `APPROVE`, `SCORE < target`, a blocker or
+For prepublication review, start a round whenever `VERDICT` is not `APPROVE`, `SCORE < target`, a blocker or
 should is open, behavior code changed, or approval does not cover the current
 behavior diff (unless deadlocked per the stopping rule above). Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
@@ -134,7 +140,10 @@ stays disputed after two replies, two consecutive rounds make no progress, or
 the 10-round safety ceiling is reached. Show both sides and the score trajectory
 in 2-3 lines each. The user decides. Reaching a ceiling is not approval.
 
-For a PR, confirm approval covers the pushed head before filing. Explain
+Finish private review and verification before opening any PR. Never post PR
+comments, replies or GitHub reviews. For a CI correction, review only the
+local fix against the failed SHA before publishing it to the same PR.
+Confirm approval covers the pushed head before filing. Explain
 what each review fix changed and why in its commit message. Keep the ledger
 and report in chat. For local-only review, leave the change unpushed.
 
