@@ -12,8 +12,9 @@ Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
 contents match the goal. Push the branch and finish all review rounds and
 verification on that head before opening any PR, including a draft. This
-order also applies inside durable workflows. Once open, only CI failures
-can prompt edits. Report review feedback to the user for follow-up.
+order also applies inside durable workflows. Once open, limit edits to the
+[review-loop correction procedure](../review-loop/SKILL.md#1-scope).
+Report review feedback to the user for follow-up.
 
 In T3, check for a successful `t3/review` commit status on the current GitHub head before creating a PR, including through MCP. If missing, return to the independent review step. In a workflow, leave status publication and PR creation to the workflow.
 

@@ -14,21 +14,23 @@ For an eligible unattended T3 build, use [direct-workflow](../direct-workflow/SK
 
 ## No merging
 
-You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
-this task's branch. Never merge, enable auto-merge, enter a merge queue, push
+You may commit and push to this task's branch. Rebase and push with
+`--force-with-lease` only if the [target branch check](../full-send/SKILL.md#target-branch) requires it.
+Never merge, enable auto-merge, enter a merge queue, push
 to the default branch, bypass branch protection, or delegate those actions.
 
 Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
 cannot prevent automatic merging, report the blocker before proceeding.
 
-Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes, rebase onto each parent and reverify affected behavior after restacking.
+Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions.
 
 ## Stop at the gate
 
 Use full-send's merge gate as the readiness check. Replace its merge and
 final report steps with a handoff. Finish review on the pushed branch before
-opening the PR. After opening, edit only for confirmed CI failures. Never
+opening the PR. After opening, limit changes to verified CI or integration
+corrections under [review-loop](../review-loop/SKILL.md#1-scope). Never
 post comments, replies or reviews on the PR. Recheck affected
 behavior and make sure proof covers the final diff before handoff.
 

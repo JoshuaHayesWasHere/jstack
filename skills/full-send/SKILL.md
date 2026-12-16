@@ -68,7 +68,7 @@ one appears.
    **Opening a PR** step. Fix the case that happened, not every case that
    could. Run **no-comments** on the diff before review.
 3. **Prove it.** Get proof for every change you made. See "Proof".
-4. **Get feedback.** Rebase onto the latest base and push. For a contested
+4. **Get feedback.** Check the [target branch](#target-branch) and push. For a contested
    design, run `interrogate`. Finish `review-loop` and verification on the
    pushed branch before opening any PR.
 5. **File the PR** with `file-pr`. Explain why it is needed and what it does.
@@ -145,6 +145,15 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
 
+## Target branch
+
+Let a durable workflow handle integration when it owns delivery. In-thread,
+fetch the actual target before review and delivery. Keep the approved commit
+when unrelated changes land. Check for conflicts with
+`git merge-tree --write-tree HEAD "$target"` using the fetched ref. If changes
+could interact, test the prospective merge separately. For open PRs, follow
+[review-loop](../review-loop/SKILL.md#1-scope) for necessary corrections.
+
 ## Merge gate
 
 Full confidence means all of these are true on the latest commit:
@@ -155,8 +164,8 @@ Full confidence means all of these are true on the latest commit:
 - On T3 GitHub builds, explicitly confirm the current head has a successful `t3/review` status. A green CI rollup with no review status is incomplete.
 - All enforced approval requirements are met. Report unresolved blockers privately.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+- The [target branch](#target-branch) check passes, the host reports a
+  mergeable PR and all enforced branch rules pass.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the

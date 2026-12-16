@@ -32,17 +32,16 @@ Run `git status --short`. Do not stash, discard, or include unrelated
 changes. Limit review to the change paths if they separate cleanly.
 Otherwise stop and ask.
 
-Check for an open PR first. If one exists, do not start a loop. Only CI
-failures can prompt edits there. When preparing a PR, commit and push the
-scoped changes before each round.
+Before filing, push the scoped changes before each round. Once open, leave
+corrections to the delivery owner. Only a confirmed CI failure, conflict,
+reproduced incompatibility or required base update qualifies. Being behind
+alone never qualifies.
 
-For a confirmed CI failure on an approved PR, verify the correction locally.
-Have a fresh independent reviewer check only `git diff <failed-sha>..<local-fix>`
-once, before pushing. Apply the original score and evidence requirements.
-If approved, recheck the live failing SHA and publish only the approved
-commit. In T3, run `record-t3` for that exact commit after the push. Leave
-the branch untouched on rejection or missing proof. Never use this exception
-to approve an unreviewed PR.
+For an approved PR, verify the correction locally against the approved head.
+Have a fresh independent reviewer check the correction and evidence once, before pushing.
+Require approval of the full new SHA at the original threshold. Recheck the
+live head and need for the fix. Push only the approved commit, guarding against
+concurrent writes. In T3, run `record-t3` after pushing and recheck required CI.
 
 After `git fetch origin`, use `git merge-base HEAD origin/<base-branch>`
 (default branch unless stacked). Without a remote use a base the user names,
