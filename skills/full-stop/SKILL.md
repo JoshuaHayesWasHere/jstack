@@ -14,15 +14,16 @@ For an eligible unattended T3 build, use [direct-workflow](../direct-workflow/SK
 
 ## No merging
 
-You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
-this task's branch. Never merge, enable auto-merge, enter a merge queue, push
+You may commit and push to this task's branch. Rebase and push with
+`--force-with-lease` only if the [target branch check](../full-send/SKILL.md#target-branch) requires it.
+Never merge, enable auto-merge, enter a merge queue, push
 to the default branch, bypass branch protection, or delegate those actions.
 
 Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
 cannot prevent automatic merging, report the blocker before proceeding.
 
-Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes and apply the [target branch check](../full-send/SKILL.md#target-branch) to each parent.
+Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions.
 
 ## Stop at the gate
 

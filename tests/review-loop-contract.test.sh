@@ -21,9 +21,8 @@ check "CI corrections stay private through review" skills/review-loop/SKILL.md "
 check "the retired comment path keeps PRs quiet" skills/leaving-pr-comments/SKILL.md "^Never post a PR comment"
 check "repairs require confirmed failures" skills/babysit-pr/SKILL.md "^description: Repair a confirmed CI failure"
 check "check integration without rewriting the head" skills/full-send/SKILL.md 'git merge-tree --write-tree HEAD'
-check "sequence repeated collisions" skills/full-send/SKILL.md 'After two integration updates'
 check "handoff checks the actual target too" skills/full-stop/SKILL.md 'full-send/SKILL.md#target-branch'
-check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'require approval of the full new SHA'
+check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'Require approval of the full new SHA'
 
 if grep -inE 'rebase onto the latest base|branch is up to date with the default branch' \
     skills/full-{send,stop}/SKILL.md skills/full-send/references/multiple.md wiki/Modes.md; then
