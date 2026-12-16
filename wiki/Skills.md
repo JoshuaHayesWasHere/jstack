@@ -110,12 +110,12 @@ Take the change to a pull request and through to merge.
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
 | [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md) | Phrase: "file a PR" | Opens a PR after branch review. Explains why the PR is needed and what it does. Written through `unslop` and `bro`. See [[PR descriptions]]. | tstack |
-| [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md) | Phrase: "babysit" | Watches a PR through CI and review bots and fixes only CI failures. Uses one watcher per PR and defers to `pr-babysit` when an active durable workflow already owns the PR. | tstack |
-| [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md) | Automatic | Formats any comment an agent posts on GitHub for you. | tstack |
+| [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md) | Confirmed CI failure | Reproduces a failed job and privately verifies a correction before the owner publishes it. | tstack |
+| [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md) | Older instructions | Keeps feedback private and prevents PR comments, replies and GitHub reviews. | tstack |
 | [`show-me-your-work`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/show-me-your-work/SKILL.md) | Typed | Keeps a TSV log with one row per decision on long or unattended runs, so a reviewer can follow the choices. | pstack |
 | [`t3-workflows`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/t3-workflows/SKILL.md) | Typed | Authors, edits, runs, and debugs durable T3 Code workflows (`~/.t3/workflows/*.ts`). See [[Durable workflows]]. | t3code |
 
-`file-pr` and `babysit-pr` call `leaving-pr-comments`.
+The delivery owner checks CI and completes the requested handoff or merge.
 
 ## Write
 

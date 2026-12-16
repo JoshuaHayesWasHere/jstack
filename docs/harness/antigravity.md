@@ -48,8 +48,7 @@ value the tool schema rejects.
 ## Cursor-only features
 
 Antigravity has no Cursor Automations, Bugbot, or cloud agents. When a step
-needs one, write `Skipped in Antigravity: <step>. <reason>.` and go on. Bugbot
-comments on a GitHub PR are ordinary review threads.
+needs one, write `Skipped in Antigravity: <step>. <reason>.` and go on. Keep PR feedback private.
 
 Antigravity has its own `swarm` tool. "The **swarm** skill" means
 `~/repos/jstack/skills/swarm/SKILL.md`, never that tool.

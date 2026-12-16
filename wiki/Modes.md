@@ -48,7 +48,7 @@ When running in T3 Code with Workflows enabled, [`direct-workflow`](https://gith
 3. Prove every change.
 4. Push the branch and finish review from [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md). Add [`interrogate`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/interrogate/SKILL.md) for a contested design.
 5. File the PR with [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md). See [[PR descriptions]] for the shape.
-6. Babysit the PR with [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md). Fix only CI failures. Report review feedback in chat.
+6. Check CI on the reviewed head. Use [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md) only for a failed job. Keep PR discussion empty.
 7. Merge, in `full-send` only.
 8. Report.
 
@@ -61,7 +61,7 @@ flowchart TD
     s2 --> s3("3. Prove every change")
     s3 --> s4("4. Review with review-loop")
     s4 --> s5("5. File the PR with file-pr")
-    s5 --> s6("6. Babysit the PR with babysit-pr")
+    s5 --> s6("6. Check CI and repair confirmed failures")
     s6 --> gate{"Merge gate passes"}
     gate -->|full-stop| ready("PR ready for you, not merged")
     gate -->|full-send| merge("7. Merge")
@@ -74,8 +74,8 @@ flowchart TD
 `full-send` merges only when all of these are true on the latest commit:
 
 - The proof covers every change in the diff.
-- Required checks pass.
-- Required bot reviews have finished. No blocking feedback remains.
+- Repository-required jobs have run and passed. A review status alone cannot establish this.
+- Enforced approval requirements are met. No blocking feedback remains.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as mergeable.
 

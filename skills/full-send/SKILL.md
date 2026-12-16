@@ -8,7 +8,7 @@ metadata:
 
 # Full Send
 
-Only an explicit full-send request authorizes merging this task's PRs after the merge gate passes. Keep the user informed of consequential decisions.
+Only explicit user authorization to ship this task permits merging its PRs after the merge gate passes. Keep the user informed of consequential decisions.
 
 Before step 1, read `~/repos/jstack/docs/rules.md` in full. Its rules,
 principles, playbooks, and subagent rules apply to every step here. Where it
@@ -72,14 +72,25 @@ one appears.
    design, run `interrogate`. Finish `review-loop` and verification on the
    pushed branch before opening any PR.
 5. **File the PR** with `file-pr`. Explain why it is needed and what it does.
-6. **Babysit the PR** with `babysit-pr`. Fix only CI failures and prove each
-   fix before pushing. Report review findings to the user for follow-up.
-7. **Merge** when the merge gate passes.
+6. **Check CI** on the exact reviewed commit. Use `babysit-pr` only for a
+   confirmed CI failure. Keep all feedback in the originating thread. Never
+   post PR comments, replies or GitHub reviews.
+7. **Merge immediately** when authorized and the merge gate passes. Confirm
+   the merge and report its commit.
 8. **Report** in your final message: the PR link, the merge commit, your proof,
    each decision you made for the user, and the principles that shaped them.
    Use the playbook's **Reply** shape for the body.
 
-Use one watcher while checks or reviews are pending. In T3 Code call `watch_pull_request` and end the turn. Resume on the next update. Unwatch before handing back.
+The delivery owner alone handles pending CI. When a durable workflow owns
+the PR, let it finish. Otherwise in T3, read the live head and checks first.
+If checks are still pending use `watch_pull_request` with the full PR `url`
+and `until: "merged"` for an authorized merge or `until: "checks"` for handoff.
+Never pass a PR number by itself.
+Confirm `watching: true` before ending the turn. If registration fails, correct
+the arguments or report the blocker. On a wake, reread the actual jobs and
+head. A required-check notification alone cannot establish readiness. Use
+`unwatch_pull_request` at handoff, on a blocker, or after delivery. Never wait for optional
+review feedback or leave a green PR under passive observation.
 
 ## Unattended runs
 
@@ -97,7 +108,7 @@ Full send is unattended by definition. Hold these for the whole run:
   flaky verifiers, related bugs, and tooling failures yourself, in their own
   PR when they are out of band, then return to the predicate. Those PRs stop
   at ready. They are not this task's PRs.
-- **Wait without polling.** On a PR, use `babysit-pr`'s watcher. On anything
+- **Wait without polling.** Use the single delivery owner for CI. On anything
   else (a long build, a benchmark, a deploy preview), use a background command
   or monitor the harness offers, with a long timer as a fallback.
 - **Keep a trail** with **show-me-your-work**: a row per iteration for what
@@ -127,9 +138,10 @@ Ask the user.
 Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
-- Required checks are green.
+- All repository-required jobs actually ran and passed, including jobs omitted
+  from branch protection. Missing, pending or incomplete results block delivery.
 - On T3 GitHub builds, explicitly confirm the current head has a successful `t3/review` status. A green CI rollup with no review status is incomplete.
-- Required bot reviews have finished and no blocking feedback remains.
+- All enforced approval requirements are met. Report unresolved blockers privately.
 - No human review still requests changes.
 - The branch is up to date with the default branch, and GitHub reports it as
   mergeable.
@@ -137,8 +149,7 @@ Full confidence means all of these are true on the latest commit:
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
 PR as merged. Merge through branch protection as configured. Never use `--admin`
-or other bypasses. You can ignore automated reviews that request "needs human
-review" if you have high confidence in your changes.
+or other bypasses.
 
 ## Asking the user
 

@@ -39,9 +39,10 @@ The rest follow the skill groups in the README, in work order.
   number you measured: **benchmark-checklist**.
 - **Review.** Before review: **no-comments**. Contested design:
   **interrogate**.
-- **Ship.** PR status: **babysit-pr**. Finish review on the pushed branch
-  before filing. After opening, fix only CI failures and report review feedback
-  to the user. Long or unattended work: **show-me-your-work**.
+- **Ship.** Finish private review and verification before opening a PR.
+  The owner checks CI and merges promptly when authorized. Use **babysit-pr**
+  only to repair a confirmed CI failure. Never post PR comments, replies or
+  GitHub reviews. Report findings in chat. Use **show-me-your-work** for long runs.
 - **Write.** Prose, your reply included: **unslop**. Docs and commit
   messages: **technical-writing**. PR descriptions: **file-pr**.
 

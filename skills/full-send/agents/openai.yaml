@@ -1,4 +1,4 @@
 interface:
   display_name: "Full Send"
-  short_description: "Prove, file, babysit, and merge a PR unattended"
+  short_description: "Review, verify, open and merge an authorized PR"
   default_prompt: "Use $full-send to take this to a merged PR. I am not watching this thread."
