@@ -38,6 +38,7 @@ A fresh review after fixes starts a new round.
 
 Finish PR review rounds on the pushed branch before opening the PR. Report
 scores and findings in chat only. Write `no score` for a missing score.
-Once the PR opens, only CI failures can prompt edits.
+Once the PR opens, council feedback cannot prompt edits. Leave necessary
+corrections to the [delivery owner](../review-loop/SKILL.md#1-scope).
 
 For review only, return the findings and unresolved disagreements. Before filing, if the user authorized changes, fix confirmed defects and recheck those claims. Stop when the acceptance criteria hold. Escalate a remaining substantive disagreement with the evidence on each side.

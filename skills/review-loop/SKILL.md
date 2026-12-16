@@ -32,17 +32,23 @@ Run `git status --short`. Do not stash, discard, or include unrelated
 changes. Limit review to the change paths if they separate cleanly.
 Otherwise stop and ask.
 
-Check for an open PR first. If one exists, do not start a loop. Only CI
-failures can prompt edits there. When preparing a PR, commit and push the
-scoped changes before each round.
+Before filing, commit and push the scoped changes before each round.
+For an open PR, do not start another loop. The delivery owner may correct
+only a confirmed CI failure, a merge conflict, a reproduced incompatibility
+with the target or a base update required by the host or repository.
+Being behind alone never qualifies.
 
-For a confirmed CI failure on an approved PR, verify the correction locally.
-Have a fresh independent reviewer check only `git diff <failed-sha>..<local-fix>`
-once, before pushing. Apply the original score and evidence requirements.
-If approved, recheck the live failing SHA and publish only the approved
-commit. In T3, run `record-t3` for that exact commit after the push. Leave
-the branch untouched on rejection or missing proof. Never use this exception
-to approve an unreviewed PR.
+Start from the exact approved head and verify the correction locally. For
+integration, compare the old and new PR diffs against their respective bases
+and inspect conflict resolutions for lost behavior. For CI, inspect the fix
+against the failing head. Have one fresh independent reviewer check the
+correction and its evidence once, before pushing. Apply the original score
+and require approval of the full new SHA. Recheck the open PR, target,
+original head and need for correction. Publish only the approved commit,
+guarding against concurrent writes. In T3, run `record-t3` for it after
+the push. Recheck required CI. Leave the remote untouched on rejection,
+missing proof or an unexpected head. Never use this exception to approve
+an unreviewed PR.
 
 After `git fetch origin`, use `git merge-base HEAD origin/<base-branch>`
 (default branch unless stacked). Without a remote use a base the user names,

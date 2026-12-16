@@ -158,12 +158,20 @@ Exit 1 means conflicts. Other errors leave integration unverified.
   checks run. A clean merge alone cannot prove independence. If the changes
   could interact, run affected checks on the prospective merge in an isolated
   checkout. Keep the head if they pass and all required checks cover the result.
+  Missing evidence blocks delivery. A failing check on the target alone
+  belongs to its owner.
 - Reconcile conflicts, demonstrated incompatibilities or a required base
   update. Review the resulting head and run the checks it requires.
   Never transfer an approval to another commit.
 
 Recheck the live head and target before delivery. If only the target moved,
 assess the new changes. A different head needs its own proof and approval.
+After two integration updates to the branch, pause before a third. Identify
+the competing work and have the delivery owner order it. Continue independent
+tasks. Do not weaken a gate to end the race.
+
+For an open PR, use the [review-loop correction procedure](../review-loop/SKILL.md#1-scope)
+for a necessary integration update. Keep CI repair in `babysit-pr`.
 
 ## Merge gate
 

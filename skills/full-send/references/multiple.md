@@ -3,6 +3,10 @@
 For independent PRs, check authorization before launching workers. Land a
 dependent stack in order. Check each child against its actual target.
 
+- **Plan shared edits first.** Check active work for shared contracts,
+  migrations, registries and test fixtures. Give each overlapping edit one
+  owner or sequence dependent changes. Keep unrelated implementation and
+  verification parallel. Revisit the split if owners keep colliding.
 - **One owner per PR.** Spawn a subagent per PR that builds, proves and
   pushes the change for review. Its brief grants push and PR
   rights for that PR only, never merge. Owners run in parallel off the default
@@ -14,8 +18,9 @@ dependent stack in order. Check each child against its actual target.
 - **Verify before filing with agents that never wrote the code.** Once a branch is
   ready, confirm approval before using **swarm** for independent verification: rerun the gates,
   prove the load-bearing behavior live, audit the diff. Run a full swarm once.
-  A rebase, conflict fix, or minor fix gets a single verifier at the new head.
-  A wording-only change gets none.
+  A rebase, conflict fix, or minor fix gets one independent verifier at the
+  new head. Repeat broad verification for changed behavior or a redesign.
+  Every new head still needs required checks and approval.
 - **Block only for what you can show**: a failing run at the head, a bug a
   user would hit, or a doc line the PR made wrong. A problem the base already
   has goes in a follow-up.

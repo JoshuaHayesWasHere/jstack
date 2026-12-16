@@ -20,6 +20,16 @@ check "direct workflow passes 9 by default" skills/direct-workflow/SKILL.md 'min
 check "CI corrections stay private through review" skills/review-loop/SKILL.md "once, before pushing"
 check "the retired comment path keeps PRs quiet" skills/leaving-pr-comments/SKILL.md "^Never post a PR comment"
 check "repairs require confirmed failures" skills/babysit-pr/SKILL.md "^description: Repair a confirmed CI failure"
+check "check integration without rewriting the head" skills/full-send/SKILL.md 'git merge-tree --write-tree HEAD'
+check "sequence repeated collisions" skills/full-send/SKILL.md 'After two integration updates'
+check "handoff checks the actual target too" skills/full-stop/SKILL.md 'full-send/SKILL.md#target-branch'
+check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'require approval of the full new SHA'
+
+if grep -inE 'rebase onto the latest base|branch is up to date with the default branch' \
+    skills/full-{send,stop}/SKILL.md skills/full-send/references/multiple.md wiki/Modes.md; then
+    echo "FAIL unrelated target changes must not invalidate review"
+    fails=$((fails + 1))
+fi
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
 

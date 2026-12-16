@@ -28,7 +28,8 @@ Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md
 
 Use full-send's merge gate as the readiness check. Replace its merge and
 final report steps with a handoff. Finish review on the pushed branch before
-opening the PR. After opening, edit only for confirmed CI failures. Never
+opening the PR. After opening, limit changes to verified CI or integration
+corrections under [review-loop](../review-loop/SKILL.md#1-scope). Never
 post comments, replies or reviews on the PR. Recheck affected
 behavior and make sure proof covers the final diff before handoff.
 
