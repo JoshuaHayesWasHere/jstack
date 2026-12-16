@@ -22,7 +22,7 @@ Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
 cannot prevent automatic merging, report the blocker before proceeding.
 
-Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes, rebase onto each parent and reverify affected behavior after restacking.
+Read `~/repos/jstack/docs/rules.md` first. Use [full-send](../full-send/SKILL.md) for testing, implementation, review and CI checks only. For durable workflows use review mode exclusively. For multiple PRs follow its coordination reference under the same restrictions. Stack only dependent changes and apply the [target branch check](../full-send/SKILL.md#target-branch) to each parent.
 
 ## Stop at the gate
 

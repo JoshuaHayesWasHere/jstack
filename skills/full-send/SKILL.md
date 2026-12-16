@@ -68,7 +68,7 @@ one appears.
    **Opening a PR** step. Fix the case that happened, not every case that
    could. Run **no-comments** on the diff before review.
 3. **Prove it.** Get proof for every change you made. See "Proof".
-4. **Get feedback.** Rebase onto the latest base and push. For a contested
+4. **Get feedback.** Check the [target branch](#target-branch) and push. For a contested
    design, run `interrogate`. Finish `review-loop` and verification on the
    pushed branch before opening any PR.
 5. **File the PR** with `file-pr`. Explain why it is needed and what it does.
@@ -145,6 +145,26 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
 
+## Target branch
+
+Before review and again at the merge gate, fetch the actual PR target
+(the parent for a stack). Compare the two diffs from their merge base.
+Run `git merge-tree --write-tree HEAD "$target"` with the fetched ref.
+Exit 1 means conflicts. Other errors leave integration unverified.
+
+- Keep the reviewed SHA, approval and passing results when the target
+  changes independently. Never refresh a branch just because it is behind.
+- Inspect shared files, callers, dependencies, schema and changes to which
+  checks run. A clean merge alone cannot prove independence. If the changes
+  could interact, run affected checks on the prospective merge in an isolated
+  checkout. Keep the head if they pass and all required checks cover the result.
+- Reconcile conflicts, demonstrated incompatibilities or a required base
+  update. Review the resulting head and run the checks it requires.
+  Never transfer an approval to another commit.
+
+Recheck the live head and target before delivery. If only the target moved,
+assess the new changes. A different head needs its own proof and approval.
+
 ## Merge gate
 
 Full confidence means all of these are true on the latest commit:
@@ -155,8 +175,8 @@ Full confidence means all of these are true on the latest commit:
 - On T3 GitHub builds, explicitly confirm the current head has a successful `t3/review` status. A green CI rollup with no review status is incomplete.
 - All enforced approval requirements are met. Report unresolved blockers privately.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+- The [target branch](#target-branch) check passes, the host reports a
+  mergeable PR and all enforced branch rules pass.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the

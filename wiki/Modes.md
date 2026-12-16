@@ -77,6 +77,6 @@ flowchart TD
 - Repository-required jobs have run and passed. A review status alone cannot establish this.
 - Enforced approval requirements are met. No blocking feedback remains.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as mergeable.
+- The target can merge cleanly, all branch rules pass and the checks cover interactions with incoming changes. Unrelated updates leave the reviewed commit intact.
 
 `full-stop` uses the same gate as its readiness check, then stops.
