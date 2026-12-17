@@ -24,6 +24,15 @@ only_would() { ! grep -v '^would: ' <<<"$1" | grep -q .; }
 hook_count() { jq "[.. | objects | select(.command? // \"\" | test(\"/hooks/no-em-dash \"))] | length" "$1"; }
 has_codex() { command -v codex >/dev/null; }
 
+if has_codex && [[ -z ${CODEX_BIN:-} ]]; then
+    while IFS= read -r candidate; do
+        if "$candidate" --version >/dev/null 2>&1; then
+            export CODEX_BIN="$candidate"
+            break
+        fi
+    done < <(type -aP codex)
+fi
+
 cp -a "$HOME" "$work/before"
 check "reject a mistyped dry run" not install --dry-rnu
 check "reject positional arguments" not install extra
