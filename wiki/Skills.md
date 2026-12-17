@@ -101,6 +101,8 @@ Get a second opinion before the change ships.
 | [`interrogate`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/interrogate/SKILL.md) | Typed | Has models from different vendors try to break a diff. Keeps only the findings a run proves. | pstack |
 | [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) | Typed | Starts the `comment-sicko` agent to strip comments from a diff, then fixes the findings you accept. | pstack |
 
+Both `review-loop` and `council` require a repro the reviewer ran and the expected result for each blocker or should. Unsupported claims cannot lower the score. The implementer reruns each repro before fixing and records the output for any failed reproduction.
+
 `review-loop`, `council`, and `interrogate` take their models from `docs/models.md`. See [[Models and seats]].
 
 ## Ship

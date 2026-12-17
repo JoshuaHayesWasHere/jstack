@@ -37,6 +37,8 @@ The rest follow the skill groups in the README, in work order.
   `verify-*` skill when it has one (**create-verification-skill** makes one),
   otherwise the browser, computer-use, or shell tools the harness has. A
   number you measured: **benchmark-checklist**.
+- When a mistake appears twice in review, add a lint rule, type or guard test
+  to the repo's full check instead of writing another reminder.
 - **Review.** Before review: **no-comments**. Contested design:
   **interrogate**.
 - **Ship.** Finish private review and verification before opening a PR.
@@ -139,6 +141,6 @@ Routed skills (**interrogate**, **swarm**, **arena**) set their own models from
 
 ## Writing the reply
 
-Short declarative sentences. No em dash, and no colon as a connector. Lead
-with what changes for the user. Give each claim its evidence or a label
+Use short sentences. Lead with what changes for the user.
+Give each claim its evidence or a label
 (measured, inferred, or guess). Never hand the human a check you could run.

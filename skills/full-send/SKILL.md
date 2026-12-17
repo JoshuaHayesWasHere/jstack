@@ -30,7 +30,6 @@ The user grants you permission to:
 
 - Merge this task's PRs once the merge gate passes. Any other PR you open
   (an out-of-band fix found mid-run) stops at ready for the user.
-- Force-push the PR's own branch with `--force-with-lease` after a rebase.
 - Use the test methods that Proof needs, without asking first.
 
 ## Testing permission
@@ -130,29 +129,27 @@ For multiple PRs, also follow [coordination and verification](references/multipl
 
 ## Proof
 
-Proof is evidence you observed yourself in this session: command output, a
-reproduction, a screenshot. Use the most direct proof the change allows:
-
-- Reproduce the original failure, apply the fix, then watch the same
-  reproduction pass.
-- Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
-- For UI and runtime behavior, run the app and look at the change. Green mocked
-  tests do not prove that the user experience works. Capture the evidence
-  `file-pr` asks for at the final head.
+Run the repo's CI checks. For bug, leak, performance and UI fixes, apply
+[Prove It Works](../principle-prove-it-works/SKILL.md). Measure the real artifact
+before and after, and add a permanent test for each bug to the repo's full check.
+Capture the evidence `file-pr` asks for at the final head.
 
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
 
 ## Target branch
 
-Let a durable workflow handle integration when it owns delivery. In-thread,
-fetch the actual target before review and delivery. Keep the approved commit
-when unrelated changes land. Check for conflicts with
-`git merge-tree --write-tree HEAD "$target"` using the fetched ref. If changes
-could interact, test the prospective merge separately. For open PRs, follow
-[review-loop](../review-loop/SKILL.md#1-scope) for necessary corrections.
+The delivery owner fetches the actual target before review and again before merge.
+Never rebase or rewrite the reviewed head. With that commit checked out, set
+`target` to the latest `origin/<base>` (the parent for a stack). Check for conflicts with
+`git merge-tree --write-tree HEAD "$target"` and run the repo's full check on the merged result.
+
+Use this skill's `scripts/check-merge "$target" -- make check` with the fetched target ref.
+Substitute the repo's command, including setup for a fresh checkout.
+For concurrent or stacked branches with overlapping files, test them together before either merges.
+Run the script again with the other heads between the base and `--`.
+If a ref moves, repeat with fresh refs. A conflict or failed check blocks merge.
+Follow [review-loop](../review-loop/SKILL.md#1-scope) for corrections.
 
 ## Merge gate
 
@@ -185,7 +182,7 @@ Ask only when you cannot continue alone:
 - You cannot prove the change.
 - The merge gate cannot pass, and you cannot fix that yourself.
 - The next step is outside the grant above: deleting data, touching production,
-  changing things outside the repo, closing a PR, or force-pushing any other
+  changing things outside the repo, closing a PR, or force-pushing a
   branch.
 - The goal is ambiguous in a way that changes the result.
 - Another PR makes this one obsolete.

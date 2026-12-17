@@ -29,7 +29,7 @@ The [session-pickup](https://github.com/JoshuaHayesWasHere/jstack/blob/main/play
 | Action | `prototype` | `full-stop` | `full-send` |
 | --- | --- | --- | --- |
 | Commit and push its own branches | Yes | Yes | Yes |
-| Force-push its own branch with `--force-with-lease` | No | Yes | Yes |
+| Rewrite the reviewed head | No | No | No |
 | Run tests, the app, browsers, and screenshots without asking | Yes | Yes | Yes |
 | Open a PR | No | Yes | Yes |
 | Merge a PR | No | No | This task's PRs only |
@@ -73,10 +73,10 @@ flowchart TD
 
 `full-send` merges only when all of these are true on the latest commit:
 
-- The proof covers every change in the diff.
+- Proof covers every change. Bug, leak, performance and UI fixes show runtime evidence before and after on the real artifact. Each bug gets a permanent test in the full check.
 - Repository-required jobs have run and passed. A review status alone cannot establish this.
 - Enforced approval requirements are met. No blocking feedback remains.
 - No human review still requests changes.
-- The target can merge cleanly, all branch rules pass and the checks cover interactions with incoming changes. Unrelated updates leave the reviewed commit intact.
+- The full check passes on the reviewed head combined with the latest target. Concurrent or stacked branches that touch the same files also pass together before either merges. All branch rules pass.
 
 `full-stop` uses the same gate as its readiness check, then stops.

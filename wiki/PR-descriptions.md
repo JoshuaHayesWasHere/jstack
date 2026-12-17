@@ -13,7 +13,6 @@ The agent reads [`unslop`](https://github.com/JoshuaHayesWasHere/jstack/blob/mai
 
 - The Problem and Change paragraphs get the strictest `bro` pass. They read like one person telling another what went wrong and what is different now, with no jargon.
 - The agent rereads the whole body against the `unslop` list before it submits.
-- Em dashes are not allowed. The `no-em-dash` hook blocks a `gh` or `git` command that sends one.
 
 ## Title
 

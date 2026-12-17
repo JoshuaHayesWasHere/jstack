@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: File a pull request that explains why the change is needed and what it does. Use when the user asks to file, open, or create a PR.
+description: Open a pull request or write its title and description.
 metadata:
   group: Ship
   group-order: "8"
@@ -28,8 +28,7 @@ Read [unslop](../unslop/SKILL.md) and [bro](../bro/SKILL.md) before you
 draft. Apply both to the title and every line of the body. Problem and
 Change get the strictest bro pass: one person telling another what went
 wrong and what is different now, with no jargon. Before you submit, reread
-the whole body against unslop's list. Em dashes are out (unslop rule 13), and
-the `no-em-dash` hook blocks a `gh` or `git` command that sends one.
+the whole body against unslop's list.
 
 ## Title
 

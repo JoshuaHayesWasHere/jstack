@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Trigger this if the user says 'prototype' or '/prototype'. Explores a vague or open request on throwaway branches, tests the question, and reports back with evidence and a recommendation. Never opens a PR.
+description: Use "prototype" or "/prototype" to compare throwaway branches without opening a PR.
 metadata:
   group: Modes
   group-order: "1"

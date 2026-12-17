@@ -32,7 +32,15 @@ files while a delegate still reviews the same checkout. If the user's
 instructions mark a delegate as non-blocking, do not wait for it; treat a
 late result as feedback and do not record its score.
 
-For a code review, ask each delegate for a score out of 10.
+For code review, include this in each brief:
+
+> Score out of 10. For every blocker or should, give a minimal repro you ran.
+> Include a failing test, command with output, or screenshot and the expected result.
+> An unsupported claim is a nit at most and cannot lower the score or block approval.
+
+As implementer, rerun each repro before fixing. If it fails to reproduce,
+decline it and record the output in the ledger.
+
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 

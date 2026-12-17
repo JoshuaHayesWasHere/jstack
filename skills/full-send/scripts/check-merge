@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+refs=()
+while (($#)) && [[ $1 != -- ]]; do
+    refs+=("$1")
+    shift
+done
+if ((${#refs[@]} == 0 || $# < 2)); then
+    echo 'Usage: check-merge BASE [PEER...] -- COMMAND [ARG...]' >&2
+    exit 2
+fi
+shift
+
+merged=$(git rev-parse HEAD)
+for ref in "${refs[@]}"; do
+    other=$(git rev-parse --verify --end-of-options "$ref^{commit}")
+    echo "Checking $merged with $ref ($other)"
+    if [[ $merged == "$other" ]]; then continue; fi
+    tree=$(git merge-tree --write-tree "$merged" "$other") || {
+        echo "$tree" >&2
+        exit 1
+    }
+    merged=$(git commit-tree "$tree" -p "$merged" -p "$other" -m "Check merged result")
+done
+
+tmp=$(mktemp -d)
+git worktree add --quiet --detach "$tmp" "$merged" || { rmdir "$tmp"; exit 1; }
+trap 'git worktree remove --force "$tmp"' EXIT
+(cd "$tmp" && "$@")

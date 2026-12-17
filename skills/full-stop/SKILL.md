@@ -14,8 +14,8 @@ For an eligible unattended T3 build, use [direct-workflow](../direct-workflow/SK
 
 ## No merging
 
-You may commit and push to this task's branch. Rebase and push with
-`--force-with-lease` only if the [target branch check](../full-send/SKILL.md#target-branch) requires it.
+You may commit and push to this task's branch. Keep the reviewed head intact.
+Run the [target branch check](../full-send/SKILL.md#target-branch) before handoff.
 Never merge, enable auto-merge, enter a merge queue, push
 to the default branch, bypass branch protection, or delegate those actions.
 

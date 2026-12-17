@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Run a scored review for "review loop" or a named model loop such as "neon loop review". Exclude ordinary reviews and programming loops.
+description: Run a scored "review loop" or named model loop such as "neon loop review".
 metadata:
   group: Review
   group-order: "7"
@@ -14,7 +14,7 @@ Use one independent reviewer. Fix verified issues within scope and challenge uns
 
 Use the scoring rubric in the reviewer brief below.
 
-Target score defaults to **9/10**. Require **10/10** only when requested. Both require `APPROVE`, zero blockers and zero shoulds. Record the reviewed revision before dispatch. For uncommitted work use a digest of the complete scoped diff including new files.
+Target score defaults to **9/10**. Require **10/10** only when requested. Record the reviewed revision before dispatch. For uncommitted work use a digest of the complete scoped diff including new files.
 
 - Round 1 is full. Later rounds check only changed code and open findings.
 - Recheck the approval gate in step 5 after each round.
@@ -36,6 +36,11 @@ Before filing, push the scoped changes before each round. Once open, leave
 corrections to the delivery owner. Only a confirmed CI failure, conflict,
 reproduced incompatibility or required base update qualifies. Being behind
 alone never qualifies.
+
+Never rebase or rewrite the reviewed head. Before merge, follow the
+[target branch check](../full-send/SKILL.md#target-branch) against the latest `origin/<base>`.
+Run the full check on the merged result. Test concurrent or stacked branches
+with overlapping files together before either merges.
 
 For an approved PR, verify the correction locally against the approved head.
 Have a fresh independent reviewer check the correction and evidence once, before pushing.
@@ -96,6 +101,9 @@ Skip style unless it hides a bug. Hold to the smallest change. Flag code,
 tests, or guards the intent does not need. Other paths, rare cases, small
 perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+For every blocker or should, attach a minimal repro you ran on this revision.
+Give a failing test, command with output, or screenshot, plus the expected result.
+Without that evidence a finding is a nit at most and cannot lower the score or block approval.
 Score 1-10: 10 = APPROVE with 0 blockers, 0 shoulds, 0 actionable in-scope issues (nits outside intent such as other paths, rare cases, small perf, extra compat, or style preference do not withhold 10). 9 = APPROVE with concrete in-scope polish only. 7-8 = CHANGES with shoulds. 1-6 = CHANGES with blockers.
 Reply:
 VERDICT: APPROVE or CHANGES
@@ -103,16 +111,19 @@ SCORE: <1-10>/10
 For T3 GitHub PR review, also give one plain line with the full reviewed commit and numeric counts, replacing all placeholders.
 JSTACK_REVIEW <sha> <verdict> <score> <blockers> <shoulds>
 S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
+For each blocker or should, include steps, observed evidence and expected result.
 ```
 
 ## 3. Answer findings
 
-Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with.
+As implementer, rerun each repro before fixing. If it does not reproduce,
+decline the finding and put the output in the ledger. Ask the reviewer to
+correct any verdict or score based on an unsupported claim. A claim without a
+repro is a nit at most. Other paths, rare cases and small costs are nits.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it. Fix concrete in-scope nits
+  helper, or option. Fix the case that happened. For each bug, add a regression
+  test to the repo's full check. Fix concrete in-scope nits
   when needed to reach the target score without scope creep.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope: decline in one line. List as follow-up.
@@ -122,9 +133,7 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-For prepublication review, start a round whenever `VERDICT` is not `APPROVE`, `SCORE < target`, a blocker or
-should is open, behavior code changed, or approval does not cover the current
-behavior diff (unless deadlocked per the stopping rule above). Use a fresh
+If step 5 calls for another round, use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer: open ids and changed code only.
@@ -132,12 +141,9 @@ Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Run this skill's `scripts/approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]` with the reviewed and current revision IDs, numeric score and open counts. Exit 0 clears the review gate only. Exit 1 requires another round or escalation. Exit 2 means invalid input. Resolve any contradictory verdict or remaining concern before shipping.
+Run this skill's `scripts/approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]`. On exit 1, return to step 4 unless deadlocked. On exit 2, correct the inputs. Resolve any contradictory verdict or remaining concern before shipping.
 
-Escalate when an item
-stays disputed after two replies, two consecutive rounds make no progress, or
-the 10-round safety ceiling is reached. Show both sides and the score trajectory
-in 2-3 lines each. The user decides. Reaching a ceiling is not approval.
+On deadlock, show both sides and the score trajectory. The user decides.
 
 Finish private review and verification before opening any PR. Never post PR
 comments, replies or GitHub reviews. For a CI correction, review only the
@@ -153,6 +159,5 @@ say not), pushed or not.
 For in-thread GitHub publication in T3, run this skill's
 `scripts/record-t3 OWNER/REPO BRANCH REVIEW_THREAD [TARGET]` from the reviewed
 checkout after verification. Supply the independent delegate's child thread ID.
-It checks the final review message and pushed commit before posting
-`t3/review`. A missing or stale approval blocks publication. Never post an
-approval by hand. In a durable build the workflow owns status publication.
+Stop on failure. Never post an approval by hand.
+In a durable build the workflow owns status publication.
