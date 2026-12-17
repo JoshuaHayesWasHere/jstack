@@ -129,9 +129,11 @@ For multiple PRs, also follow [coordination and verification](references/multipl
 
 ## Proof
 
-Run the repo's CI checks. For bug, leak, performance and UI fixes, apply
-[Prove It Works](../principle-prove-it-works/SKILL.md). Measure the real artifact
-before and after, and add a permanent test for each bug to the repo's full check.
+Use only evidence you observed yourself in this session. Run the repo's CI checks.
+For every UI or runtime behavior change, run the app and observe the result.
+Apply [Prove It Works](../principle-prove-it-works/SKILL.md). For bug, leak,
+performance and UI fixes, measure the real artifact before and after.
+Add a permanent test for each bug to the repo's full check.
 Capture the evidence `file-pr` asks for at the final head.
 
 When you cannot find a way to prove a change, you do not have full confidence.

@@ -60,7 +60,10 @@ check "builds alone cannot prove fixes" "$proof" 'build.*type check.*snapshot te
 check "permanent guard" "$proof" 'permanent regression or guard test.*full check'
 for file in skills/full-send/SKILL.md playbooks/{bug-fix,perf-issue,visual-parity}.md; do
     range='1,$'
-    if [[ $file == skills/full-send/SKILL.md ]]; then range='/^## Proof/,/^## Target branch/'; fi
+    if [[ $file == skills/full-send/SKILL.md ]]; then
+        range='/^## Proof/,/^## Target branch/'
+        check "observe features as well as fixes" "$file" 'every UI or runtime behavior change.*run the app' "$range"
+    fi
     check "apply runtime proof" "$file" 'principle-prove-it-works/SKILL.md' "$range"
     check "capture both runs" "$file" 'before and after' "$range"
     check "wire in regression coverage" "$file" 'full check' "$range"

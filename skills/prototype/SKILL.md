@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Use "prototype" or "/prototype" to compare throwaway branches without opening a PR.
+description: Use "prototype" or "/prototype" to explore an open question on throwaway branches and recommend an option with evidence. No PR.
 metadata:
   group: Modes
   group-order: "1"
