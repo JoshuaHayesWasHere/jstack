@@ -50,7 +50,7 @@ for file in skills/full-send/{SKILL.md,references/multiple.md} skills/review-loo
     check "test overlapping branches together" "$file" 'overlapping files.*together before either merges' "$range"
 done
 check "use latest base" skills/full-send/SKILL.md "latest \`origin/<base>\`"
-check "use the tested merge helper" skills/full-send/SKILL.md scripts/check-merge.*--
+check "use the tested merge helper" skills/full-send/SKILL.md "scripts/check-merge.*-- make check"
 check "keep reviewed commits" skills/review-loop/SKILL.md 'Never rebase or rewrite the reviewed head'
 check "repeat mistakes become checks" docs/rules.md 'twice in review.*lint rule.*type.*guard test'
 
