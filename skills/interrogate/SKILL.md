@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Run an adversarial multi-model review for "interrogate", "challenge this" or "find blind spots".
+description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive."
 disable-model-invocation: true
 metadata:
   group: Review

@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Run a scored "review loop" or named model loop such as "neon loop review".
+description: Run a scored "review loop" or named model loop such as "neon loop review". Exclude ordinary reviews and programming loops.
 metadata:
   group: Review
   group-order: "7"

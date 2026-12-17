@@ -39,7 +39,7 @@ For code review, include this in each brief:
 > An unsupported claim is a nit at most and cannot lower the score or block approval.
 
 As implementer, rerun each repro before fixing. If it fails to reproduce,
-decline it and record the output in the ledger.
+decline it and record the output in the ledger. Keep this ledger of findings and outcomes in the chat report.
 
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
