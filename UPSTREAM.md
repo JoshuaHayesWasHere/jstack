@@ -15,7 +15,7 @@ These are the original import points. Later selective ports use these revisions.
 
 | Source | Revision | Adapted material |
 | --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/6ddd43568b1b1629fa4a51a7e834324e8fae88eb/pstack) | `6ddd43568b1b1629fa4a51a7e834324e8fae88eb` | eval, no-prose, reframe, figure-it-out, worker split and selected guidance on evidence, writing, tests and principles |
+| [pstack](https://github.com/cursor/plugins/tree/6ddd43568b1b1629fa4a51a7e834324e8fae88eb/pstack) | `6ddd43568b1b1629fa4a51a7e834324e8fae88eb` | eval, no-prose, reframe, figure-it-out, worker split and selected guidance on evidence, writing, tests, design alternatives, recovery and principles |
 | [tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414) | `b4260d887cf22bd26617cdf86847138577d46414` | modernize, takeover, catch-up checks in session pickup, delivery and review simplification |
 
 ## What came from where
@@ -71,8 +71,7 @@ These are the original import points. Later selective ports use these revisions.
   read their seats from `docs/models.md`, with cross-provider seats through T3
   Code's `delegate_task`.
 - `scripts/worktree-audit.sh` searches Claude Code, Codex, Cursor, and
-  Antigravity transcripts. It holds untracked files (`hold-untracked`), marks only merged
-  branches or merged PRs `safe`, and reads the branch reflog so a branch
+  Antigravity transcripts. It holds untracked files (`hold-untracked`), requires base reachability and branch history for `safe`, and reads the branch reflog so a branch
   that never had a commit of its own is `no-commits`, not merged. The worktree-cleanup playbook runs only when the user asks.
 - `docs/harness/cursor.md` and `docs/harness/antigravity.md` are jstack's own. `docs/models.md` has one
   "Running a seat" rule that arena, swarm, and the adapters point at.

@@ -1,14 +1,9 @@
 ### Bug fix
 
-**You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead. Pick each subagent's reasoning level for the job, per `docs/subagents.md`.
+1. Reproduce the reported failure on the same surface before editing. Use the project verification skill or drive the artifact directly. For a reliable local check use **tdd** now. If blocked, narrow the trigger, inspect runtime state and name the specific missing access or evidence.
+2. Trace the input to the first wrong decision. Use **why** for regression history. Choose a check that separates competing causes. When two failed fixes share a premise, test it directly before the next attempt.
+3. Fix the owner of the fault. Use **architect** for changes to a caller contract. For delegated work give the worker the failing case and exact scope. Remove experiments the evidence ruled out.
+4. Rerun the original check on the same surface. Exercise the nearby behavior that must still work. A passing unit test alone cannot establish that the original UI symptom is gone. Deliver the regression and fix together.
+5. Run **Opening a PR**.
 
-Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more.
-
-1. Reproduce it yourself on the matching surface via the project's verify skill (Non-negotiables in `docs/rules.md`), even when a debug or instrumentation protocol says to ask the user to reproduce. Ask the user only with a stated, specific reason the control surface cannot reach the target, and only after driving it as far as it goes. If it won't reproduce directly, synthesize the trigger, tighten conditions, or instrument until it fires.
-2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with a trace of the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with a background command or monitor the harness offers, never a sleep loop. Confirm the surviving *mechanism* with runtime evidence before step 3's `architect` or an `interrogate` fan-out.
-3. Plan the fix. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent on the `bug-fix` model from `docs/models.md` with a specific scope.
-4. Verify on the same surface. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
-5. Use **tdd** when a reliable reproduction is practical. Record the failure before editing and the passing rerun afterward. Deliver the test and fix together per **sequence-verifiable-units**.
-6. Run **Opening a PR**.
-
-**Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
+**Reply:** root cause, fix, command or steps, expected and actual failure, passing rerun and any gap. Redact sensitive output.

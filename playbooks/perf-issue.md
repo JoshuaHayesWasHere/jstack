@@ -14,9 +14,9 @@
    7. Do it cheaper.
 
    When an earlier mantra meets the target, stop.
-3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent on the `perf-issue` model from `docs/models.md`. Pick each subagent's reasoning level for the job, per `docs/subagents.md`. Review the diff. Capture a post-fix trace.
+3. Plan the fix from the trace. Use **architect** if ownership changes. Capture the same workload after the fix. Check that the work still completes and the cost did not move to the next interaction.
    Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
-4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
+4. Compare baseline and candidate traces, including error and completed-work counts. "Inconclusive" or wrong-surface is not a pass. Flag it.
 5. Cite the measurement in the PR.
 6. Run **Opening a PR**.
 

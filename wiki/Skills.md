@@ -44,8 +44,8 @@ Find out what is going on. None of these change code.
 | [`how`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/how/SKILL.md) | Typed | Explains how a subsystem works, where code lives, and which layer owns it. | pstack |
 | [`why`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/why/SKILL.md) | Typed | Explains why code is the way it is, from the commits and PR discussions. Marks its own guesses. | pstack |
 | [`teach`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/teach/SKILL.md) | Typed | Explains the work at the reader's level with a concrete example and sources. | pstack |
-| [`recall`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/recall/SKILL.md) | Typed | Rebuilds your recent context on a topic from your chat history and live state. | pstack |
-| [`ketchup`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/ketchup/SKILL.md) | Typed | Catches you up on what changed in the chat since your last message. Lists every item that waits on you. | pstack |
+| [`recall`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/recall/SKILL.md) | Typed | Reconstructs recent work, including reversals and later reports that contradict the original outcome. | pstack |
+| [`ketchup`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/ketchup/SKILL.md) | Typed | Catches you up on what changed in the chat since your last message. Compares what each open option gains and costs. | pstack |
 
 ## Triage
 
@@ -53,7 +53,7 @@ Pin down what is broken.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`tdd`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/tdd/SKILL.md) | Typed | Reproduces the failure before editing and runs the same check after the fix. | pstack |
+| [`tdd`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/tdd/SKILL.md) | Typed | Names the failing check, expected and actual results and the passing rerun. | pstack |
 
 ## Design
 
@@ -65,7 +65,7 @@ Decide what to build before you build it.
 | [`figure-it-out`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/figure-it-out/SKILL.md) | Typed | Builds a verifiable plan when no playbook fits. | pstack |
 | [`sharpen`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/sharpen/SKILL.md) | Typed | Rewrites your prompt to ask for more depth: what an expert would also do, the material they would start from, and how to check the result. It does not do the task. | pstack |
 | [`in-your-own-words`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/in-your-own-words/SKILL.md) | Typed | Restates your goal and the problem behind it before any work starts. | pstack |
-| [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Sketches ownership and interfaces where a design choice affects callers. | pstack |
+| [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Compares ownership, caller knowledge and migration costs for hard-to-reverse designs. | pstack |
 | [`statechart`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/statechart/SKILL.md) | Typed | Checks a TLA+ model of a system that moves between states and draws it as a Mermaid statechart. Shows the shortest path to each state that breaks a rule. | pstack |
 
 ## Hypothesize
@@ -85,7 +85,7 @@ Show that the change works, with evidence you can rerun.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`blast-radius`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/blast-radius/SKILL.md) | Typed | Traces affected callers and tries to disprove a safety assumption. | pstack |
+| [`blast-radius`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/blast-radius/SKILL.md) | Typed | Traces affected callers and provides a runnable reproduction for confirmed breaks. | pstack |
 | [`benchmark-checklist`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/benchmark-checklist/SKILL.md) | Typed | Checks a measured number before anyone reports it or acts on it. | pstack |
 | [`create-verification-skill`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/create-verification-skill/SKILL.md) | Typed | Writes a project skill that drives your app the way a user does, so agents can prove changes. | pstack |
 | [`maintain-verification-skill`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/maintain-verification-skill/SKILL.md) | Typed | Brings that project skill back in line with the app. Opens at most one PR of proven corrections. | pstack |
@@ -138,5 +138,5 @@ Make agents do better next time.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
-| [`reflect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reflect/SKILL.md) | Typed | Proposes updates to the active source and waits for approval. | pstack |
+| [`reflect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reflect/SKILL.md) | Typed | Proposes updates to the active source. Edits only when requested. | pstack |
 | [`correct`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/correct/SKILL.md) | Typed | Finds mistakes that agents keep repeating in a repository and makes each one impossible. Tries architecture, then types, then a lint, then a test, and writes docs last. | pstack |

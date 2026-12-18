@@ -8,3 +8,5 @@ metadata:
 ---
 
 Parse external data at entry. Pass the validated representation inward. Recheck facts that mutable state or another writer could invalidate before acting.
+
+Keep transport and framework details at the edge. Test the decision on domain values without starting a server.

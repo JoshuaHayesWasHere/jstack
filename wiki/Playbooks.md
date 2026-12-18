@@ -1,4 +1,4 @@
-A playbook is a step list for one kind of task. A mode matches your task to a playbook and copies its steps into a todo list. Playbooks live in `playbooks/<title>.md`.
+A playbook is a step list for one kind of task. A mode matches your task to a playbook and tracks the unfinished steps. Playbooks live in `playbooks/<title>.md`.
 
 To count them, run `ls ~/repos/jstack/playbooks | wc -l`. The count at this commit is 16.
 
@@ -8,7 +8,7 @@ The [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/
 
 | Playbook | For | Hands back |
 | --- | --- | --- |
-| [`investigation`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/investigation.md) | A read-only question: how something works, why it was built this way, or whether a claim holds. | A cited explanation, or a recommendation with a tradeoffs table. |
+| [`investigation`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/investigation.md) | A read-only question: how something works, why it was built this way, or whether a claim holds. | A cited explanation or a recommendation with the tradeoffs for each option. |
 | [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/prototype.md) | A design or behavior decision that a cheap experiment can settle. | The variants, the evidence, the tradeoffs, and a recommendation. |
 | [`runtime-forensics`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/runtime-forensics.md) | A live symptom, such as a leak or a spinning process. | A diagnosis from a captured profile or trace, mapped to source. |
 | [`trace-forensics`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/trace-forensics.md) | An existing capture, such as a CPU profile or heap snapshot. | A diagnosis from the artifact, mapped to source. |
@@ -34,10 +34,10 @@ The [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/
 | Playbook | For | Runs |
 | --- | --- | --- |
 | [`session-pickup`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/session-pickup.md) | Resuming work that an earlier agent started. | In any mode. |
-| [`pause-safely`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/pause-safely.md) | Stopping cleanly so the work can resume later. | In any mode, and only when you ask to pause. |
+| [`pause-safely`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/pause-safely.md) | Saving a private resume note while preserving unrelated and uncommitted work. | In any mode, and only when you ask to pause. |
 | [`worktree-cleanup`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/worktree-cleanup.md) | Removing merged or abandoned worktrees to free disk space. | Only when you ask for it by name. It deletes, and no mode grants that. |
 
-`worktree-cleanup` uses `scripts/worktree-audit.sh`. The script puts a worktree in the `safe` bucket only when its branch has a commit that reached the base, or its PR was merged. Untracked files, a detached head, or a branch with no commits of its own put a worktree in a bucket that needs your review.
+`worktree-cleanup` uses `scripts/worktree-audit.sh`. The `safe` bucket requires a head reachable from the target base and evidence of work on the branch. A squash merge needs manual confirmation of the exact PR head. Untracked files, a detached head, or a branch with no commits of its own put a worktree in a bucket that needs your review.
 
 ## Playbooks folded into the modes
 

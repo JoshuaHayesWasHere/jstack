@@ -8,8 +8,8 @@ value the tool schema rejects.
 
 | Cursor | Codex |
 | --- | --- |
-| `Task` | `spawn_agent`, then `wait` for it. |
-| `AskQuestion` | `request_user_input`. Without it, ask in plain text. |
+| `Task` | Use native `spawn_agent` and `wait_agent` when eligible. Follow [model routing](../models.md#running-a-seat) in T3. |
+| `AskQuestion` | Use the available question tool, including `request_user_input_async`. If none exists, ask in plain text. |
 | Open a todolist, or copy steps into the todolist tool | `update_plan`. |
 | Run another pstack skill (`/name` or "the **name** skill") | Read `~/repos/jstack/skills/<name>/SKILL.md` and follow it. |
 | `Grep`, `Glob` | `rg` and `fd` in the shell. |
@@ -19,9 +19,9 @@ value the tool schema rejects.
 | Cursor | Codex |
 | --- | --- |
 | `subagent_type: generalPurpose` | A default `spawn_agent`. |
-| `subagent_type: "comment-sicko"` | A default `spawn_agent` whose brief opens with `Read ~/repos/jstack/agents/comment-sicko.md and act as that agent.` |
+| `subagent_type: "comment-sicko"` | After the worker header, tell the agent `Read ~/repos/jstack/agents/comment-sicko.md and act as that agent.` |
 | `readonly: true` | Say "do not edit files" in the brief, and check `git status` afterward. |
-| `environment: "cloud"` | A separate git worktree. Name the branch or commit the worker checks out. |
+| `environment: "cloud"` | Request worktree isolation through the harness. Name the intended base. |
 | `run_in_background`, `resume`, `file_attachments` | Omit, send the current decision, remaining work and evidence paths. Follow T3 routing when available. |
 
 ## Models

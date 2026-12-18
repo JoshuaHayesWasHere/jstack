@@ -86,8 +86,7 @@ details. Never include the user's private email address or a machine
 hostname. Look at every screenshot for them too: window titles, terminal
 prompts, and file paths.
 
-Write the body to a file and pass it with `--body-file`. Open the PR
-ready for review. If `gh pr create` fails because the
+Open the PR ready for review using the harness PR tool when available. With GitHub CLI write the body to a file and pass it with `--body-file`. If creation times out, check for an existing PR on the branch before retrying. If `gh pr create` fails because the
 GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 The delivery owner checks CI and finishes the requested handoff or merge.

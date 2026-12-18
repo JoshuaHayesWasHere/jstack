@@ -19,7 +19,7 @@ value the tool schema rejects.
 | Cursor | Antigravity |
 | --- | --- |
 | `subagent_type: generalPurpose` | `invoke_subagent` with `TypeName: "self"`. |
-| `subagent_type: "comment-sicko"` | `TypeName: "self"`, with a brief that opens with `Read ~/repos/jstack/agents/comment-sicko.md and act as that agent.` |
+| `subagent_type: "comment-sicko"` | `TypeName: "self"`, after the worker header include `Read ~/repos/jstack/agents/comment-sicko.md and act as that agent.` |
 | `readonly: true` | Say "do not edit files" in the brief, and check `git status` afterward. |
 | `environment: "cloud"` | `Workspace: "branch"`. Name the branch or commit the worker checks out. |
 | `environment: "local"` | Omit `Workspace`. |

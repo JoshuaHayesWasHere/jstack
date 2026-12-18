@@ -7,4 +7,4 @@ metadata:
   group-order: "11"
 ---
 
-After two attempts fail the same check, name the assumption they share. Find an observation that would refute it before trying another variation.
+After two attempts fail the same check, name the assumption they share. Run a check whose outcome would differ if the assumption were wrong. Compare failing and passing cases before trying another variation.

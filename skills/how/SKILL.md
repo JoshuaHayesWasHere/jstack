@@ -7,4 +7,4 @@ metadata:
   group-order: "2"
 ---
 
-Trace one concrete input from entry point to observable effect. Cite the files that make the important decisions. If the user asks where to change something, name the owner and the contract a change must preserve. Use history only when the question depends on intent.
+Trace one concrete input from entry point to observable effect. Cite the decision points. For async paths, follow what schedules the work, who completes it and where the result becomes visible. If the user asks where to change something, name the owner and the contract a change must preserve. Use history only when the question depends on intent.

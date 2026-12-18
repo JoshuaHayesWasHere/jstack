@@ -22,7 +22,7 @@ For an open PR only the delivery owner may correct confirmed CI failures, confli
 
 Use one fresh read-only reviewer per round. Follow `~/repos/jstack/docs/models.md` for routing and effort. An explicit model or named loop overrides the reviewer seat. Resolve the latest matching family through capabilities unless a version was specified. Default to the review-loop reviewer seat, then Opus 5.5 high if missing. Never silently substitute.
 
-In T3 use a fresh `delegate_task` with role review and a unique request ID for each round unless native routing applies. T3 GitHub publication needs a T3 review child for record-t3. Save task and child IDs. Elsewhere use a supported native reviewer. Workflow reviewers only return verdicts. Never nest reviews, edit during review or poll. On transport failure confirm the prior worker stopped before retrying. Missing verdicts grant no approval and trigger no code changes.
+For T3 GitHub publication use a fresh `delegate_task` with role review and a unique request ID every round. The status check needs its child thread. For other T3 reviews use native routing when eligible. Save task and child IDs. Elsewhere use a supported native reviewer. Workflow reviewers only return verdicts. Never nest reviews, edit during review or poll. On transport failure confirm the prior worker stopped before retrying. Missing verdicts grant no approval and trigger no code changes.
 
 For T3 point to this rubric by path with the repo, intent, diff range, checks and open findings. Require the verdict line on every round. Use this brief where the reviewer cannot open the file.
 
@@ -32,10 +32,10 @@ Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <res
 See: git diff <base> <pushed-head> [-- <paths>]. For local review omit the head and read untracked files.
 Read surrounding code. Find bugs, broken callers, mismatch with intent.
 Skip style unless it hides a bug. Hold to the smallest change. Flag code,
-tests, or guards the intent does not need. Other paths, rare cases, small
-perf, extra compat: nits.
+tests, or guards the intent does not need. Grade by reachable impact. A rare race that loses user data is still a defect.
+Give the triggering input and consequence. Treat speculative polish as a nit.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
-Score 1-10: 10 = APPROVE with 0 blockers, 0 shoulds, 0 actionable in-scope issues (nits outside intent such as other paths, rare cases, small perf, extra compat, or style preference do not withhold 10). 9 = APPROVE with concrete in-scope polish only. 7-8 = CHANGES with shoulds. 1-6 = CHANGES with blockers.
+Score 1-10: 10 = APPROVE with 0 blockers, 0 shoulds, 0 actionable in-scope issues (out-of-scope polish and style preferences do not withhold 10). 9 = APPROVE with concrete in-scope polish only. 7-8 = CHANGES with shoulds. 1-6 = CHANGES with blockers.
 Reply:
 VERDICT: APPROVE or CHANGES
 SCORE: <1-10>/10

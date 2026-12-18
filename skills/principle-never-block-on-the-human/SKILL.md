@@ -7,4 +7,4 @@ metadata:
   group-order: "11"
 ---
 
-Make reversible choices inside the authorized scope and report consequential assumptions. Respect approval requirements for cost, delegation and external actions. While waiting, continue independent work.
+Make reversible choices inside the authorized scope and report consequential assumptions. Respect explicit limits on cost, delegation and external actions. While waiting, continue independent work.
