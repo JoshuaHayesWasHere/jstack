@@ -11,8 +11,6 @@ For Cursor tools or paths, read the `~/repos/jstack/docs/harness/README.md` once
 
 # Swarm
 
-Check authorization for the size and cost of the batch before launching.
-
 ## Phase A: Frame
 
 1. State the done predicate and the artifact or report the swarm must return.
@@ -26,11 +24,11 @@ Use the active harness adapter for concurrency, isolation and the requested base
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
-If a worker drops out, proceed with N-1 and note it.
+If a worker drops out, continue independent slices. Confirm it stopped and reconcile partial writes before reassigning its scope.
 
 ## Phase C: Aggregate
 
-Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
+Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, every required slice needs a result. For a race, verify the winning artifact against the agreed check before accepting it. Account for outstanding workers and their writes before handoff. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
 
 ## Phase D: Report
 

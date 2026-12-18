@@ -47,8 +47,7 @@ in step 3.
      --input '<json>' \
      --key "direct-${request_id:?set the stable request ID}"
    ```
-   If the command fails (Workflows off or `direct-task` not installed on this
-   machine), say so in one line and fall back to the in-thread `full-send`
+   If dispatch is uncertain, reconcile by request key before any retry or fallback. Never start another owner while a run may exist. If the command definitely could not start a run (Workflows off or `direct-task` missing), say so and fall back to the in-thread `full-send`
    (`mode: "ship"`) or `full-stop` (`mode: "review"`) skill.
 4. Once `t3 workflow start` succeeds, do not duplicate the implementation in this
    thread and do not poll or sleep waiting for it.

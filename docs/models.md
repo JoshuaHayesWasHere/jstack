@@ -12,7 +12,7 @@ instances: `claude` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 
 Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising it for a difficult task.
 
-In T3, use `delegate_task` for background work, a separate checkout,
+In T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
 user-specified settings or a request for `delegate_task` by name. Check
 `orchestrator_capabilities` once per thread. A workflow agent never dispatches
 its own reviewer. For remaining cases follow these rules.

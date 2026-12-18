@@ -11,6 +11,6 @@ Inventory instructions in scope, including root rules, skills and references. Re
 
 Remove duplication only after checking the source and its consumers. For enforceable rules, prove a real violation fails the replacement test, type or lint before deleting prose. Keep operational and safety constraints until enforcement covers them. Move task-specific judgment to the task that needs it.
 
-For uncertain cuts, follow `~/repos/jstack/playbooks/eval.md`. Compare current instructions, domain guidance alone and a minimal root on representative tasks with identical mandatory safeguards. Try three isolated trials per condition when authorized. Set a quality threshold before running and reject any permission or correctness regression. Report actual reads, probe failures, cost and which clauses changed decisions.
+For uncertain cuts, follow `~/repos/jstack/playbooks/eval.md`. For a broad audit compare current instructions, domain guidance alone and a minimal root with identical mandatory safeguards. For a single disputed instruction, change just that clause. Try three isolated trials per condition. Set a quality threshold before running and reject any permission or correctness regression. Report actual reads, probe failures, cost and which clauses changed decisions.
 
 For audit-only requests return recommendations without editing. If a direct check settles the question, skip the experiment. Label untested reductions explicitly.

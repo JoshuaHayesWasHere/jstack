@@ -55,7 +55,7 @@ Never, in this mode:
    such as investigation, then prototype, then a plan. Copy the steps into
    your todo list.
 3. Identify the question a direct observation can settle. Compare distinct routes only for competing hypotheses or design choices.
-4. Isolate changes on throwaway `proto/<slug>/<route>` branches. Keep parallel routes in separate worktrees. Check authorization before delegation and inspect each diff.
+4. Isolate changes on throwaway `proto/<slug>/<route>` branches. Keep parallel routes in separate worktrees. Inspect each diff.
 5. **Observe each route on the real surface.** Run it, drive it, log it,
    screenshot it, measure it. When the route has motion, interaction, or
    timing a still image can't show, also record a short video if the
@@ -66,7 +66,7 @@ Never, in this mode:
 6. **Refine the question.** Use what the routes showed to sharpen the request.
    When the answer changes the question, run another round with new routes.
    Stop when the decision is clear, or when the remaining ideas are marginal.
-7. **Hand back.** Write the report (below), then ask the user, with the
+7. **Hand back.** Report the result. If there are no scratch routes, stop. Follow any explicit disposition already given for a route. For unresolved routes ask the user, with the
    question tool, what to do with each route:
    - **Throw away.** Remove the worktrees and delete the branches.
    - **Harvest.** Name the commits or files worth keeping. They stay on their

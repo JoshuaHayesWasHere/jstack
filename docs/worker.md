@@ -12,10 +12,7 @@ agent that wrote your brief.
   its base and pass its own tests.
 - Hold or block only for a failing run at this head or a bug a user would
   hit. Report a problem the base already has in one line.
-- Never call a tool that shows a person a question. Make any choice you can
-  undo, then say what you chose and why. Stop only for a deploy, deleted
-  data, a force-push to a shared branch, or a message to someone outside the
-  run.
+- Never call a tool that shows a person a question. Make reversible choices within scope. Report missing access, uncertain ownership or actions outside the grant to the parent. Continue independent work.
 - Never push, open or close a PR, or merge unless your brief grants it for a
   named branch or PR.
 - Opening a PR: follow the **file-pr** skill.

@@ -7,6 +7,6 @@ metadata:
   group-order: "2"
 ---
 
-Start with what the reader is trying to do. Walk one example through the system at their level. Cite code for behavior and the historical record for intent. Label any inference. Use a diagram when it makes a relationship easier to understand. Stop when the question is answered.
+Start with what the reader is trying to do. Walk one example through the system at their level. Cite code for behavior and the historical record for intent. Preserve uncertainty from the source. Separate why a design was chosen from why it still makes sense. Use a diagram when it makes a relationship easier to understand. Stop when the question is answered.
 
 Define unfamiliar terms before tracing the example. Show the decision the reader will need to make when debugging, reviewing or changing the code. Use how for the runtime path and why for intent when needed.

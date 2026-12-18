@@ -4,11 +4,11 @@ Default PR work to **full-stop** unless the user explicitly authorizes **full-se
 
 State the goal and smallest useful change first and in the final report. Run every check you can yourself. Give evidence and gaps. Use **unslop** for prose, **technical-writing** for docs and commits, **file-pr** for PRs. Apply [harness translations](harness/README.md) only for unfamiliar Cursor tools or paths.
 
-- Name the data shape before coding. Use **architect** for unclear ownership or interfaces, **interrogate** for contested designs and **arena** for competing candidates. Get permission before fan-out with **swarm**.
+- Name the data shape before coding. Use **architect** for unclear ownership or interfaces, **interrogate** for contested designs and **arena** for competing candidates. Use **swarm** for independent slices.
 - Settle testable forks with steps 3 to 5 of the prototype playbook on scratch branches. Choose on evidence during delivery. Log decisions with **show-me-your-work** for forks and long runs.
 - Prove behavior with the project's verify skill or the actual app, browser or shell. Check measurements with **benchmark-checklist**.
 - Before delegating follow [subagents.md](subagents.md). Start briefs with `Read ~/repos/jstack/docs/worker.md before anything else.` Use [models.md](models.md) for seats.
-- Proceed with reversible work inside the mode's grant. Push back on unnecessary scope. Never bypass checks. Pause before ungranted merges, automatic merging, PR closure, shared force-pushes, deployment, deletion or external messages. Keep PR feedback private.
+- Proceed with reversible work inside the mode's grant. Honor clear authorization already given without asking twice. Push back on unnecessary scope. Never bypass checks. Pause before ungranted merges, automatic merging, PR closure, shared force-pushes, deployment, deletion or external messages. Keep PR feedback private.
 
 ## Long waits
 
@@ -46,7 +46,7 @@ Read each applicable `skills/principle-<title>/SKILL.md` in full, using kebab ca
 - **Fix Root Causes.** Debugging.
 - **Sequence Verifiable Units.** Multi-step work and how you stack commits and PRs.
 - **Test Behavior, Not Implementation.** Writing, changing, or keeping a test.
-- **Explain the Number.** Before you trust, report, or act on a number you measured.
+- **Explain the Number.** Before measuring or relying on a result.
 
 **Delegation**
 
@@ -59,7 +59,7 @@ Read each applicable `skills/principle-<title>/SKILL.md` in full, using kebab ca
 
 ## Playbooks
 
-Open the matching file in `~/repos/jstack/playbooks/` and track unfinished steps. If a different mode is needed, recommend it through the question tool during delivery or in the prototype report. A testable fork stays in mode.
+Open the matching file in `~/repos/jstack/playbooks/` and track unfinished steps. Use supporting investigation or evaluation steps within the current grant. Ask only if the requested outcome needs a different grant. A testable fork stays in mode.
 
 | Mode | Playbooks |
 | --- | --- |

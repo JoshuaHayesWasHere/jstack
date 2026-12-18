@@ -6,8 +6,7 @@ Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` 
 
 ## Defaults for every spawn
 
-- Give it write tools unless the task is read-only, and file pointers
-  instead of inlined context. Wait for it the way the harness says (see
+- Give each worker only the access its task needs. Supply file pointers and the exact revision. Wait for it the way the harness says (see
   `docs/harness/`).
 - Give every role an explicit model from [models.md](models.md). Code
   playbooks read their own line (`feature, refactoring`, `bug-fix`,

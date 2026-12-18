@@ -11,6 +11,7 @@
 #   origin/HEAD is the remote's default branch, not necessarily the branch PRs
 #   merge into; pass -b when they differ.
 set -u
+set -o pipefail
 
 base=""
 while [ $# -gt 0 ]; do
@@ -27,9 +28,6 @@ repo="${1:-$(git rev-parse --show-toplevel 2>/dev/null)}"
 cd "$repo" || exit 1
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "error: not a git repo: $repo" >&2; exit 1; }
 
-# Main worktree is the first entry; everything else is a candidate.
-main_wt=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
-
 if [ -z "$base" ]; then
 	for cand in "$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)" origin/main origin/master; do
 		[ -n "$cand" ] && git rev-parse --verify --quiet "$cand^{commit}" >/dev/null && { base="$cand"; break; }
@@ -41,24 +39,26 @@ fi
 # The base drives the merge check. The fetch is best-effort (stale is fine for
 # a first pass) and runs before the check, since -b may name a branch not
 # fetched yet. The explicit refspec creates it even in a single-branch clone.
+fresh=yes
 case "$base" in
 origin/*) git fetch origin "+refs/heads/${base#origin/}:refs/remotes/$base" --quiet 2>/dev/null \
-	|| echo "warn: could not fetch $base; merged column may be stale" >&2 ;;
+	|| { fresh=no; echo "warn: could not fetch $base; merged column may be stale" >&2; } ;;
 esac
 git rev-parse --verify --quiet "$base^{commit}" >/dev/null 2>&1 || { echo "error: base ref not found: $base" >&2; exit 1; }
 
 # GNU coreutils (Linux, Homebrew gnubin) reads `stat -f` as file system status
 # and `date -r` as a file, so pick the stat and date flags once.
 if stat -c %Y / >/dev/null 2>&1; then
-	stat_fmt=(-c '%Y %n'); fmt_day() { date -d "@$1" '+%Y-%m-%d'; }
+	stat_fmt=(-c '%Y'); fmt_day() { date -d "@$1" '+%Y-%m-%d'; }
 else
-	stat_fmt=(-f '%m %N'); fmt_day() { date -r "$1" '+%Y-%m-%d'; }
+	stat_fmt=(-f '%m'); fmt_day() { date -r "$1" '+%Y-%m-%d'; }
 fi
 
 # PR state by branch, fetched once as [{number, state, head}] with a lowercase
 # state. Origin when its CLI can read this repo's PRs, otherwise gh. Empty when
 # neither can.
-prs=$(mktemp)
+prs=$(mktemp) || exit 1
+trap 'rm -f "$prs"' EXIT
 if command -v origin >/dev/null 2>&1 \
 	&& raw=$(origin pr list --author "@me" --state all --limit 1000 \
 		--json number,status,headRef 2>/dev/null); then
@@ -73,22 +73,37 @@ fi
 # worktree's chats live under the worktree's own slug, so search them all.
 # Antigravity keeps each conversation in a SQLite file, which rg reads only with --binary.
 # Override with TRANSCRIPTS=<dir> (for Cursor: ~/.cursor/projects/<slug>/agent-transcripts).
-transcripts="${TRANSCRIPTS:-$HOME/.claude/projects $HOME/.codex/sessions $HOME/.cursor/projects $HOME/.gemini/antigravity-cli/conversations}"
+if [ -n "${TRANSCRIPTS:-}" ]; then
+	if [ -d "$TRANSCRIPTS" ]; then roots=("$TRANSCRIPTS")
+	else read -r -a roots <<<"$TRANSCRIPTS"; fi
+else
+	roots=("$HOME/.claude/projects" "$HOME/.codex/sessions" "$HOME/.cursor/projects" "$HOME/.gemini/antigravity-cli/conversations")
+fi
+dirs=()
+for d in "${roots[@]}"; do [ -d "$d" ] && dirs+=("$d"); done
 now=$(date +%s)
 
 echo "# base: $base"
 printf "SIZE\tAGE\tMERGED\tDIRTY\tREMOTE\tPR\tLAST_CHAT\tBUCKET\tWORKTREE\n"
 
-git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt; do
-	[ "$wt" = "$main_wt" ] && continue
-
+main=true
+git worktree list --porcelain -z | while IFS= read -r -d '' field; do
+	case "$field" in
+		'worktree '*) wt=${field#worktree }; held=no; continue ;;
+		locked*|prunable*) held=yes; continue ;;
+		'') ;;
+		*) continue ;;
+	esac
+	if "$main"; then main=false; continue; fi
+	if [[ "$wt" == *$'\n'* || "$wt" == *$'\t'* ]]; then
+		printf 'warn: hold path outside table format: %q\n' "$wt" >&2
+		continue
+	fi
 	size=$(du -sh "$wt" 2>/dev/null | awk '{print $1}')
 	head=$(git -C "$wt" rev-parse HEAD 2>/dev/null)
 	head_ts=$(git -C "$wt" log -1 --format='%ct' HEAD 2>/dev/null || echo 0)
 	age=$([ "$head_ts" -gt 0 ] 2>/dev/null && echo "$(( (now - head_ts) / 86400 ))d" || echo "?")
 
-	# Squash-merged branches are not ancestors of the base, so PR state is the
-	# real signal; merge-base only catches fast-forward/rebase merges.
 	# Reachable from the base is not proof of a merge: a branch that never had
 	# a commit of its own is also reachable, from any base it was cut from.
 	# Count it merged only with positive proof in its reflog that a commit was
@@ -99,14 +114,14 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 		br=$(git -C "$wt" symbolic-ref --quiet --short HEAD 2>/dev/null || echo "")
 		log=$([ -n "$br" ] && git -C "$wt" reflog show --format=%gs "refs/heads/$br" 2>/dev/null)
 		if [ -z "$log" ]; then merged=unknown
-		elif printf '%s\n' "$log" | grep -qE '^(commit( \((amend|merge|initial)\))?|cherry-pick|merge [^:]*: Merge made)'; then merged=YES
+		elif grep -qE '^(commit( \((amend|merge|initial)\))?|cherry-pick|merge [^:]*: Merge made)' <<<"$log"; then merged=YES
 		else merged=no-commits; fi
 	fi
 
 	# Tracked edits are WIP. Untracked files may be new source, so they hold too.
-	porcelain=$(git -C "$wt" status --porcelain 2>/dev/null)
-	if [ -z "$porcelain" ]; then dirty=clean
-	elif printf '%s\n' "$porcelain" | grep -qv '^??'; then
+	if ! porcelain=$(git -C "$wt" status --porcelain --untracked-files=normal --ignore-submodules=none 2>/dev/null); then dirty=unknown
+	elif [ -z "$porcelain" ]; then dirty=clean
+	elif grep -qv '^??' <<<"$porcelain"; then
 		dirty="wip:$(printf '%s\n' "$porcelain" | grep -cv '^??')"
 	else dirty="untracked:$(printf '%s\n' "$porcelain" | grep -c '^??')"; fi
 
@@ -125,21 +140,25 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# Most recent chat whose transcript operated in this worktree. Match path
 	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
 	last="-"; last_ts=0
-	dirs=(); for d in $transcripts; do [ -d "$d" ] && dirs+=("$d"); done
 	if [ "${#dirs[@]}" -gt 0 ]; then
-		f=$(rg -l --binary -e "${wt}/" -e "${wt}\"" "${dirs[@]}" 2>/dev/null \
-			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
-		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
-			last=$(fmt_day "$last_ts" 2>/dev/null); fi
+		if ! newest=$(
+			{ rg -0 -l -F --binary -e "${wt}/" -e "${wt}\"" -- "${dirs[@]}" || [ "$?" = 1 ]; } |
+				xargs -0 -r stat "${stat_fmt[@]}" | awk '$1 > max {max=$1} END {printf "%.0f\n", max+0}'
+		); then
+			held=yes
+			last=unknown
+		elif [ "$newest" -gt 0 ]; then
+			last_ts=$newest
+			last=$(fmt_day "$last_ts" 2>/dev/null)
+		fi
 	fi
 	recent=$([ "$last_ts" -gt 0 ] 2>/dev/null && [ $(( (now - last_ts) / 86400 )) -le 4 ] && echo yes || echo no)
 
-	# safe means merged and idle: merged into the base, or its PR merged.
-	# A closed-unmerged PR or a branch with no commits is review, never safe.
-	case "$dirty" in wip:*) bucket=hold-wip ;; untracked:*) bucket=hold-untracked ;; *)
+	case "$dirty" in unknown) bucket=review ;; wip:*) bucket=hold-wip ;; untracked:*) bucket=hold-untracked ;; *)
 		case "$pr" in */open|*/draft) bucket=hold-open-pr ;; *)
-			if [ "$recent" = yes ]; then bucket=verify-recent-chat
-			elif [ "$merged" = YES ] || [[ "$pr" == */merged ]]; then bucket=safe
+			if [ "$held" = yes ] || [ "$remote" = detached ]; then bucket=review
+			elif [ "$recent" = yes ]; then bucket=verify-recent-chat
+			elif [ "$fresh" = yes ] && [ "$merged" = YES ]; then bucket=safe
 			else bucket=review; fi ;;
 		esac ;;
 	esac
@@ -147,5 +166,3 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" \
 		"$size" "$age" "$merged" "$dirty" "$remote" "$pr" "$last" "$bucket" "$wt"
 done | sort -t$'\t' -k1,1 -rh
-
-rm -f "$prs"

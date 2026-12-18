@@ -47,4 +47,4 @@ The arena judge never comes from the same vendor as the chat that started it. Fa
 
 ## Choosing effort
 
-Skills start from the role's effort, then adjust it. They raise it one step for the hardest work and lower it for routine work. Fable 5.2 runs outside a panel only when you name it, or after two Opus 5.5 runs of the same task fail their check. The full rules are in `docs/subagents.md`.
+Coding, fixes and verification keep the configured effort unless you override it. Other roles start from the configured effort. They raise it one step for the hardest work and lower it for routine work. Fable 5.2 runs outside a panel only when you name it, or after two Opus 5.5 runs of the same task fail their check. The full rules are in `docs/subagents.md`.

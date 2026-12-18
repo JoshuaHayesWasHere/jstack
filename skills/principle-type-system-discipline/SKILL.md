@@ -8,3 +8,5 @@ metadata:
 ---
 
 Parse untrusted values into domain types at the boundary. Make state handling exhaustive. Use distinct types for values that callers could plausibly confuse, such as cents and dollars. Avoid casts that hide missing validation.
+
+When a schema owns a shape, derive the type from it. A second handwritten definition can drift.

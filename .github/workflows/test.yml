@@ -10,4 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: command -v rg || (sudo apt-get update && sudo apt-get install -y ripgrep)
       - run: for suite in tests/*.test.sh; do bash "$suite" || exit 1; done

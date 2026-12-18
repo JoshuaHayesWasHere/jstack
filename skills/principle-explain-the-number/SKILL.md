@@ -8,3 +8,5 @@ metadata:
 ---
 
 Give the unit, denominator, baseline and decision threshold. Check what else could explain the difference and whether it changes the decision. For performance claims use [benchmark-checklist](../benchmark-checklist/SKILL.md).
+
+For a performance ceiling, identify the limiting resource in a profile or counters from the workload. Report the number of runs and spread. If variation can explain the gap, call it inconclusive.

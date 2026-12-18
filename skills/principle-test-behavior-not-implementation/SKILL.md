@@ -8,3 +8,5 @@ metadata:
 ---
 
 Would this test fail on the original defect? Would it survive an equivalent refactor? Assert the observable contract, including exact messages when callers depend on their wording.
+
+Derive expected values from the requirement independently of the code under test. Pair a forbidden effect with an allowed case so disabling the feature cannot make the test pass.
