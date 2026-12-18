@@ -27,7 +27,7 @@ cannot prevent automatic merging, report the blocker before proceeding.
 
 Recheck the live head, base, CI, reviews and mergeability. Confirm the PR is open, ready and cannot merge automatically. If someone else merged it, report that instead. Investigate questions without assuming a scope change. Recheck affected proof and readiness after a confirmed defect or revised requirement.
 
-- **Ready to merge:** the merge gate passes. Leave the PR open and unmerged.
+- **Ready to merge:** the shared readiness gate passes. Leave the PR open and unmerged.
 - **Waiting for required approval:** only human approval remains. Confirm
   that this is the actual blocker.
 - **Blocked:** explain what prevents readiness, what you tried, and what is

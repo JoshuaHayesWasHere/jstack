@@ -1,5 +1,7 @@
 # Starting subagents
 
+If you received this file as a worker, read [worker.md](worker.md) first. The instructions below apply only when dispatching agents.
+
 Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` Then give the goal and scope.
 
 ## Defaults for every spawn

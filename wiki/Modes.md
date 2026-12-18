@@ -6,7 +6,7 @@ jstack has four modes. Each one is a skill that starts on its phrase. The three 
 | Purpose | Explore a vague or open request | Build one change to a ready PR | Build one change to a merged PR |
 | Branches | `proto/<slug>/<route>`, one per route, cut from your current branch | One feature branch | One feature branch |
 | Opens a PR | Never | Yes | Yes |
-| Merges | Never | Never | Yes, when the merge gate passes |
+| Merges | Never | Never | Yes, when the shared readiness gate passes |
 | Playbooks | [investigation](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/investigation.md), [prototype](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/prototype.md), [runtime-forensics](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/runtime-forensics.md), [trace-forensics](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/trace-forensics.md), [eval](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/eval.md), [multi-phase-plan](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/multi-phase-plan.md) | [bug-fix](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/bug-fix.md), [feature](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/feature.md), [refactoring](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/refactoring.md), [perf-issue](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/perf-issue.md), [hillclimb](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/hillclimb.md), [visual-parity](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/visual-parity.md), [authoring-a-skill](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/authoring-a-skill.md) | Same as `full-stop` |
 | Ends with | A route report, then a question: throw away, harvest, or promote | PR link, head, proof, review outcome | PR link, merge commit, proof, decisions |
 | Source | [`skills/prototype/SKILL.md`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | [`skills/full-stop/SKILL.md`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | [`skills/full-send/SKILL.md`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) |
@@ -54,7 +54,7 @@ Both modes read [delivery.md](https://github.com/JoshuaHayesWasHere/jstack/blob/
 7. Merge, in `full-send` only.
 8. Report.
 
-This flowchart shows the shared steps and where the two modes part after the merge gate.
+This flowchart shows the shared steps and where the two modes part after the shared readiness gate.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
