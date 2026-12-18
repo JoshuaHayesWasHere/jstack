@@ -129,7 +129,11 @@ review grew the diff, cut first. Do not agree just to end the loop.
 For prepublication review, start a round whenever `VERDICT` is not `APPROVE`, `SCORE < target`, a blocker or
 should is open, behavior code changed, or approval does not cover the current
 behavior diff (unless deadlocked per the stopping rule above). Use a fresh
-`delegate_task` in T3, or use a fresh native reviewer when the harness requires it. Send the intent in one sentence, prior and current heads, changed code and
+`delegate_task` in T3, or use a fresh native reviewer when the harness requires it.
+
+Keep the round 1 read-only rules, absolute repo path, severity definitions,
+score rubric and reply format, including the JSTACK_REVIEW line for T3 GitHub.
+Give the intent in one sentence, prior and current heads, changed code and
 open IDs with responses and evidence. For an unchanged dispute, review only
 the disputed IDs. Skip the original transcript and full base diff.
 Mark each old id `resolved` or `still open: <reason>`.

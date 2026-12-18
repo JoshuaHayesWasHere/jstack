@@ -40,6 +40,7 @@ for retired in 'prefer handing it to a durable workflow' 'full request verbatim'
 done
 check "workflows can continue a pushed branch" skills/direct-workflow/SKILL.md 'resumeBranch'
 check "full send resumes existing work" skills/full-send/SKILL.md 'first unfinished step'
+sed -n '/^## 4\. Next round/,/^## 5\./p' skills/review-loop/SKILL.md | grep -q JSTACK_REVIEW || { echo "FAIL rechecks need a machine-readable verdict"; exit 1; }
 if ((fails)); then exit 1; fi
 
 gate=skills/review-loop/scripts/approve
