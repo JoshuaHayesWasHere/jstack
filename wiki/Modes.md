@@ -64,19 +64,19 @@ flowchart TD
     s3 --> s4("4. Review with review-loop")
     s4 --> s5("5. File the PR with file-pr")
     s5 --> s6("6. Check CI and repair confirmed failures")
-    s6 --> gate{"Merge gate passes"}
+    s6 --> gate{"Shared readiness gate passes"}
     gate -->|full-stop| ready("PR ready for you, not merged")
     gate -->|full-send| merge("7. Merge")
     ready --> s8("8. Report")
     merge --> s8
 ```
 
-## Merge gate
+## Shared readiness gate
 
-`full-send` merges only when all of these are true on the latest commit:
+Both modes use the [shared readiness gate](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md#readiness-gate). `full-send` merges only when all of these are true on the latest commit:
 
-- The proof covers every change in the diff.
-- Repository-required jobs have run and passed. A review status alone cannot establish this.
+- The proof covers every change in the diff. An independent reviewer approved the current commit. On T3 GitHub builds, that commit has a successful `t3/review` status.
+- Repository-required jobs have run and passed. Missing, pending or incomplete results block delivery. A review status alone cannot establish this.
 - Enforced approval requirements are met. No blocking feedback remains.
 - No human review still requests changes.
 - The target can merge cleanly, all branch rules pass and the checks cover interactions with incoming changes. Unrelated updates leave the reviewed commit intact.
