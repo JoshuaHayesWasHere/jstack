@@ -36,8 +36,8 @@ fi
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
 
-for retired in direct-workflow direct-task 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
-    if grep -inF "$retired" docs/{rules,subagents,delivery,worker,ci}.md skills/{full-send,full-stop,review-loop}/SKILL.md skills/full-send/references/multiple.md; then
+for retired in direct-workflow direct-task '[[Durable workflows]]' 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
+    if grep -rinF --include='*.md' "$retired" docs skills playbooks wiki README.md UPSTREAM.md; then
         echo "FAIL stale delivery instruction: $retired"
         exit 1
     fi
