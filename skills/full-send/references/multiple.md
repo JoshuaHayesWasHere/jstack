@@ -10,8 +10,7 @@ Stack only dependent changes. Land parents first. After each merge, confirm the 
   You own delivery. Check CI on the current head and invoke `babysit-pr` only for
   a failed job. A delegated child never watches or merges a PR. Keep all
   feedback private. Merge each authorized PR when its dependencies have landed and its own gate passes.
-- **Verify before filing with agents that never wrote the code.** Reuse matching evidence.
-  Scope any **swarm** to missing proof.
+- **Each owner runs verification and retries in the owning thread.** Reuse matching evidence. Delegate independent review only.
   Recheck affected behavior after a fix. Every new head needs approval.
 - **Block only for what you can show**: a failing run at the head, a bug a
   user would hit, or a doc line the PR made wrong. A problem the base already

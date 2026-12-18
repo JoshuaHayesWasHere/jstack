@@ -1,4 +1,4 @@
-`docs/models.md` assigns a model to each role that a skill or durable T3 workflow fills. Edit it by hand. See [[Change a model seat]] and [[Durable workflows]].
+`docs/models.md` assigns a model to each role that a skill fills. Edit it by hand. See [[Change a model seat]].
 
 ## Value format
 

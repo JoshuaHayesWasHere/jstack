@@ -16,8 +16,8 @@ Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` 
 
 ## Match the model to the job
 
-For coding, fixes, and verification, keep the configured model and effort
-unless the user specifies otherwise. Verification uses the `swarm workers` model.
+For coding and fixes, keep the configured model and effort
+unless the user specifies otherwise.
 
 For other roles, keep the configured model. Raise effort one step, up to
 `xhigh`, for the hardest or subtlest work. Lower one
@@ -35,12 +35,7 @@ For unavailable seats follow [Running a seat](models.md#running-a-seat).
 You own every subagent's work. Review the diff and write your own summary. A
 second opinion is the same prompt on another vendor's model.
 
-When a T3 Code durable workflow starts an `agent(...)` step, the workflow
-engine owns orchestration, retries, and journaled state across steps. Each
-workflow agent step still follows [worker rules](worker.md), and review steps
-never spawn nested subagents.
-
-Give a fix round, a follow-up, a retry, or the next queue item to a fresh
+Keep delivery checks, fixes and retries with their owner. Give a new independent assignment to a fresh
 subagent with the accepted scope, remaining work, branch, exact revision
 and pointers to relevant evidence. Omit the transcript, superseded decisions
 and instructions for other roles. Resume an existing subagent only when the work

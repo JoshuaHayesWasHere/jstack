@@ -1,7 +1,6 @@
 # Pending checks and incomplete results
 
-The delivery owner alone handles pending CI. When a durable workflow owns
-the PR, let it finish. Otherwise in T3, read the live head and checks first.
+The delivery owner alone handles pending CI. In T3, read the live head and checks first.
 If checks are still pending use `watch_pull_request` with the full PR `url`
 and `until: "merged"` for an authorized merge or `until: "checks"` for handoff.
 Never pass a PR number by itself.

@@ -2,7 +2,7 @@ An agent that works unattended needs clear limits. A question it asks while you 
 
 ## Each mode grants only what it names
 
-A mode lists what the agent may do without asking. When you request parallel work or an evaluation, the agent can start it without asking again. Workers inherit the task limits. A durable workflow still requires an explicit request. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) may merge this task's PRs. [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) may open a PR but never merge. [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) may never open a PR. These actions need separate authorization in every mode: deploys, deleted data, a force-push to a shared branch, and messages to people outside the run.
+A mode lists what the agent may do without asking. When you request parallel work or an evaluation, the agent can start it without asking again. Workers inherit the task limits. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) may merge this task's PRs. [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) may open a PR but never merge. [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) may never open a PR. These actions need separate authorization in every mode: deploys, deleted data, a force-push to a shared branch, and messages to people outside the run.
 
 One rule has no exception. No agent may disable, skip, or soft-fail a check to get a green result. A disabled check stops guarding every case, not only the one it blocked.
 
@@ -10,7 +10,7 @@ One rule has no exception. No agent may disable, skip, or soft-fail a check to g
 
 A mode often starts subagents to do parts of the work. Every subagent reads `docs/worker.md` first. It may not push, open a PR, close a PR, or merge unless its brief grants that for a named branch or PR.
 
-When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds and pushes the change. The parent has independent agents verify the branch before the owner opens the PR. The parent holds the only watcher and merges after the checks pass.
+When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds and pushes the change. The owner runs checks and retries and obtains independent review before opening the PR. The parent holds the only watcher and merges after the checks pass.
 
 This flowchart shows one PR in a several-PR `full-send` run.
 
@@ -18,7 +18,7 @@ This flowchart shows one PR in a several-PR `full-send` run.
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     brief("Parent briefs an owner: push and PR rights for one PR, never merge") --> build("Owner builds and pushes the change")
-    build --> verify("Independent agents check the branch")
+    build --> verify("Owner runs checks and requests independent review")
     verify --> ready("Owner opens the reviewed PR")
     ready --> watch("Parent holds the only watcher on the PR")
     watch --> merge("Parent merges")

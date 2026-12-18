@@ -10,7 +10,7 @@ metadata:
 
 Never merge or authorize merging. This restriction overrides every shared step.
 
-Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Use review mode exclusively for an explicitly requested durable workflow. Stay in thread if it could merge.
+Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`.
 
 ## No merging
 
