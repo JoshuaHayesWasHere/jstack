@@ -1,6 +1,6 @@
 jstack has three layers:
 
-1. **Modes.** [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md), [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md), [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md), and [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) take a request from start to finish. See [[Modes]] and [[Durable workflows]].
+1. **Modes.** [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md), [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md), [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) take a request from start to finish. See [[Modes]].
 2. **Library.** [[Playbooks]] and [[Principles]] are what the modes read. You can also ask for a playbook by name.
 3. **Skills.** The skills on this page. A mode calls them as it works, and you can start any of them on your own.
 

@@ -22,9 +22,9 @@ For an open PR only the delivery owner may correct confirmed CI failures, confli
 
 Use one fresh read-only reviewer per round. Follow `~/repos/jstack/docs/models.md` for routing and effort. An explicit model or named loop overrides the reviewer seat. Resolve the latest matching family through capabilities unless a version was specified. Default to the review-loop reviewer seat, then Opus 5.5 high if missing. Never silently substitute.
 
-For T3 GitHub publication use a fresh `delegate_task` with role review and a unique request ID every round. The status check needs its child thread. For other T3 reviews use native routing when eligible. Save task and child IDs. Elsewhere use a supported native reviewer. Workflow reviewers only return verdicts. Never nest reviews, edit during review or poll. On transport failure confirm the prior worker stopped before retrying. Missing verdicts grant no approval and trigger no code changes.
+For T3 GitHub publication the owner starts a fresh `delegate_task` with role review and a unique request ID every round. Title it `Review <change> · round N`. The status check needs its child thread. For other T3 reviews use native routing when eligible. Save task and child IDs before waiting. After interruption reconcile the child, revision, scope, base and model before continuing. Never count a missing result as a round. Elsewhere use a supported native reviewer. Never nest reviews, edit during review or poll. On transport failure confirm the prior worker stopped before retrying. Missing verdicts grant no approval and trigger no code changes.
 
-For T3 point to this rubric by path with the repo, intent, diff range, checks and open findings. Require the verdict line on every round. Use this brief where the reviewer cannot open the file.
+For T3 point to this rubric by path with the repo, intent, diff range, checks and open findings. Require the three plain verdict lines below on every publication round. Reject conflicting fields or unresolved findings. Use this brief where the reviewer cannot open the file.
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
@@ -63,4 +63,4 @@ For in-thread GitHub publication in T3, run this skill's
 checkout after verification. Supply the independent delegate's child thread ID.
 It checks the final review message and pushed commit before posting
 `t3/review`. A missing or stale approval blocks publication. Never post an
-approval by hand. In a durable build the workflow owns status publication.
+approval by hand.

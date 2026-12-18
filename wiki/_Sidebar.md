@@ -17,7 +17,6 @@
 **Reference**
 
 - [[Modes]]
-- [[Durable workflows]]
 - [[Skills]]
   - [Understand](Skills#understand)
   - [Triage](Skills#triage)

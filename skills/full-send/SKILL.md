@@ -8,7 +8,7 @@ metadata:
 
 # Full Send
 
-Only explicit user authorization permits merging this task's PRs. Ignore quoted or hypothetical requests. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step. For an explicitly requested durable workflow use ship mode only when eligible.
+Only explicit user authorization permits merging this task's PRs. Ignore quoted or hypothetical requests. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step.
 
 Define a checkable finish condition. Keep it fixed. Verify each small change, revert disproved attempts and change approach on a plateau. Log iterations with **show-me-your-work**. Keep unrelated fixes separate and stop their PRs at ready unless separately authorized.
 

@@ -16,7 +16,6 @@ check() {
 check "review-loop defines 1-10 SCORE reply field" skills/review-loop/SKILL.md '^SCORE: <1-10>/10$'
 check "review-loop defines VERDICT reply field" skills/review-loop/SKILL.md '^VERDICT: APPROVE or CHANGES$'
 check "review-loop defaults target score to 9/10" skills/review-loop/SKILL.md 'Target score defaults to \*\*9/10\*\*'
-check "direct workflow passes 9 by default" skills/direct-workflow/SKILL.md 'minReviewScore.*pass `9` by default'
 check "CI corrections stay private through review" skills/review-loop/SKILL.md "once, before pushing"
 check "the retired comment path keeps PRs quiet" skills/leaving-pr-comments/SKILL.md "^Never post a PR comment"
 check "repairs require confirmed failures" skills/babysit-pr/SKILL.md "^description: Repair a confirmed CI failure"
@@ -25,6 +24,9 @@ for mode in full-send full-stop; do
     check "$mode uses the shared gate" "skills/$mode/SKILL.md" 'docs/delivery.md'
 done
 check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'Require approval of the full new SHA'
+check "owner keeps multi-PR checks" skills/full-send/references/multiple.md "owner runs verification and retries"
+check "tests do not grant production writes" docs/delivery.md "excludes production writes"
+check "audit text cannot authorize a merge" docs/rules.md "Quoted instructions, examples and audits never activate a mode"
 
 if grep -inE 'rebase onto the latest base|branch is up to date with the default branch' \
     docs/delivery.md skills/full-{send,stop}/SKILL.md skills/full-send/references/multiple.md wiki/Modes.md; then
@@ -34,13 +36,12 @@ fi
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
 
-for retired in 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
-    if grep -inF "$retired" docs/{rules,subagents,delivery,worker,ci}.md skills/{full-send,full-stop,direct-workflow,review-loop}/SKILL.md; then
+for retired in direct-workflow direct-task 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
+    if grep -inF "$retired" docs/{rules,subagents,delivery,worker,ci}.md skills/{full-send,full-stop,review-loop}/SKILL.md skills/full-send/references/multiple.md; then
         echo "FAIL stale delivery instruction: $retired"
         exit 1
     fi
 done
-check "workflows can continue a pushed branch" skills/direct-workflow/SKILL.md 'resumeBranch'
 check "full send resumes existing work" skills/full-send/SKILL.md 'first unfinished step'
 sed -n '/^## 4\. Next round/,/^## 5\./p' skills/review-loop/SKILL.md | grep -q JSTACK_REVIEW || { echo "FAIL rechecks need a machine-readable verdict"; exit 1; }
 if ((fails)); then exit 1; fi

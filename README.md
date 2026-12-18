@@ -17,9 +17,7 @@ behind the design. Its source is [`wiki/`](wiki/). To publish changes, run
 Skills live flat in `skills/<name>/`, because they open each other by
 relative path. jstack has three layers:
 
-- **Modes**: `prototype`, `full-stop`, `full-send`, and `direct-workflow` take
-  a request from start to finish (in-thread or via T3 Code's durable workflow
-  engine). The in-thread modes (`prototype`, `full-stop`, `full-send`) read
+- **Modes**: `prototype`, `full-stop` and `full-send` keep delivery in the owning thread. Start with
   [`docs/rules.md`](docs/rules.md) first.
 - **Library**: `playbooks/` (step lists) and `principle-*` skills (one rule
   each). The modes read these, and you can ask for a playbook by name.

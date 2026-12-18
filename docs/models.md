@@ -14,8 +14,7 @@ Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising 
 
 In T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
 user-specified settings or a request for `delegate_task` by name. Check
-`orchestrator_capabilities` once per thread. A workflow agent never dispatches
-its own reviewer. For remaining cases follow these rules.
+`orchestrator_capabilities` once per thread. For remaining cases follow these rules.
 
 1. If the seat's provider is the harness you are running in (`claude/` in
    Claude Code, `codex/` in Codex, `cursor/` in Cursor, `antigravity/` in

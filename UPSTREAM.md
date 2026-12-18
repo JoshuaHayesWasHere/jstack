@@ -56,9 +56,7 @@ These are the original import points. Later selective ports use these revisions.
   and workers read `docs/worker.md`. Both PR modes share `docs/delivery.md`,
   with waiting and recovery in `docs/ci.md`. Multi-PR rules live in
   `skills/full-send/references/multiple.md`.
-- `skills/prototype/` and `skills/direct-workflow/` are jstack's own: a mode for
-  exploration on `proto/` branches and a mode for handing direct T3 Code
-  requests to durable workflows.
+- `skills/prototype/` is jstack’s mode for exploration on `proto/` branches.
 - `skills/t3-workflows/` is ported from `pingdotgg/t3code` with `metadata.group:
   Ship` added and em dashes replaced.
 - `review-loop` replaces its fixed 3-round budget with a deterministic 1-10
