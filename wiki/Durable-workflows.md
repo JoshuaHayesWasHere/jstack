@@ -3,7 +3,7 @@ Durable workflows move multi-stage orchestration out of a chat thread's context 
 ## Why split skills from workflows
 
 - **Keep interactive thinking in chat skills.** Exploration (`prototype`), design (`architect`, `sharpen`), and ad-hoc debugging belong in a live chat thread where you steer every turn.
-- **Run repeatable, multi-stage pipelines in durable workflows.** Implementing in a worktree, running [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md), looping through a score-driven [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md), serializing heavy verification behind a pool lock, pausing at **Needs you** approval cards, and checking CI survive server restarts and cost zero orchestrator LLM tokens.
+- **Run repeatable, multi-stage pipelines in durable workflows.** Implementing in a worktree, running [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md), looping through a score-driven [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md), serializing heavy verification behind a pool lock, pausing at **Needs you** approval cards, and checking CI survive server restarts. Each agent step consumes model tokens.
 
 ## Three-tier storage split
 

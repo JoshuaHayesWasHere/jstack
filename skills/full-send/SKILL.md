@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+description: Continue delivery when the user requests full send. Exclude mentions, audits and quoted instructions.
 metadata:
   group: Modes
   group-order: "1"
@@ -14,17 +14,28 @@ Before step 1, read `~/repos/jstack/docs/rules.md` in full. Its rules,
 principles, playbooks, and subagent rules apply to every step here. Where it
 and this file disagree, this file wins.
 
-## Durable workflow path (T3 Code)
+## Continue from the current state
 
-When running inside T3 Code with the `t3` CLI available, prefer handing
-standalone unattended code changes to `direct-workflow` (`mode: "ship"`)
-instead of keeping a live orchestrator thread awake across `no-comments`,
-score-driven `review-loop`, verification, and CI waits. If `t3 workflow start
-direct-task` fails (Workflows disabled or `direct-task` not installed on this
-machine), fall back cleanly to the in-thread steps below. Also stay in-thread
-when outside T3 Code, when the user explicitly wants live in-thread execution,
-or when the task is an ops/deploy or multi-PR coordination run that does not
-fit `direct-task`.
+Full send authorizes delivery of the agreed change. Start at the first unfinished step.
+Keep settled decisions and scope. A workflow worker does only its assigned step.
+Quoted requests, examples and discussion of a mode never activate it.
+
+Check the current checkout, branch, diff, active owner, pushed head, PR and
+evidence before dispatch. Use the first matching path.
+
+- Active or paused run: stay with that owner. Reconcile an interrupted worker,
+  its checkout and any late push before retrying. Never start a competing run.
+- Existing PR or approved commit: continue delivery in place. Check the live
+  head and remaining gates. Preserve matching approval and proof. Do not send
+  this work back through implementation or a fresh review for being behind.
+- Existing code: keep its checkout, including uncommitted work. Finish only
+  missing changes, review or proof. Leave unrelated changes alone.
+- Only a design or mockup exists: implement the approved design once.
+
+Stay in thread unless the user explicitly requests a durable workflow. For
+that request use [direct-workflow](../direct-workflow/SKILL.md) in ship mode
+only for a new build or an unreviewed pushed branch eligible for resume.
+Keep existing PRs, deployments and multi-PR coordination with their owner.
 
 The user grants you permission to:
 
@@ -56,14 +67,15 @@ one appears.
 
 ## Steps
 
+Skip completed steps with matching evidence. An existing PR starts at its remaining gates.
+
 1. **Pick the playbook.** Restate the goal and the smallest change that meets
    it. Match the task to a full-send playbook in `rules.md` (bug-fix,
    feature, refactoring, perf-issue, hillclimb, visual-parity,
-   authoring-a-skill) and copy its steps into your todo list. If the task is
+   authoring-a-skill) and track only unfinished steps. If the task is
    really an investigation or an open design question, ask with the question
    tool (see "Asking the user") and recommend **prototype** instead of
-   building. If you are on the default branch,
-   create a branch first.
+   building. Create a branch only for new edits on the default branch.
 2. **Finish the change** by running the playbook's steps up to its
    **Opening a PR** step. Fix the case that happened, not every case that
    could. Run **no-comments** on the diff before review.
@@ -130,8 +142,12 @@ For multiple PRs, also follow [coordination and verification](references/multipl
 
 ## Proof
 
-Proof is evidence you observed yourself in this session: command output, a
-reproduction, a screenshot. Use the most direct proof the change allows:
+Reuse a recorded check or independent approval only after inspecting the evidence
+and matching the repository, exact head, target compatibility, requirements and
+environment. Keep the original threshold. Recheck missing or invalidated evidence.
+A missing device, credential or artifact blocks that check. Preserve the commit
+and resume the check when available. Only a reproduced code failure calls for a fix.
+Choose the most direct proof for each remaining gap.
 
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.
@@ -142,8 +158,7 @@ reproduction, a screenshot. Use the most direct proof the change allows:
   tests do not prove that the user experience works. Capture the evidence
   `file-pr` asks for at the final head.
 
-When you cannot find a way to prove a change, you do not have full confidence.
-Ask the user.
+Report the specific missing capability if you cannot obtain the required proof.
 
 ## Target branch
 

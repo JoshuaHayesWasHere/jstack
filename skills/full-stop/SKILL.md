@@ -10,7 +10,7 @@ metadata:
 
 Never merge or authorize merging. This restriction overrides every shared step.
 
-For an eligible unattended T3 build, use [direct-workflow](../direct-workflow/SKILL.md) with explicit review mode. If the installed workflow can merge a review run, use the in-thread steps instead. A workflow worker performs only its assigned step.
+Follow the current-state routing in [full-send](../full-send/SKILL.md#continue-from-the-current-state) without its merge permission. Only when the user requests a durable workflow, use [direct-workflow](../direct-workflow/SKILL.md) with explicit review mode. If the installed workflow can merge a review run, use the in-thread steps instead. A workflow worker performs only its assigned step.
 
 ## No merging
 

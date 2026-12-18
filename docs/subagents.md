@@ -35,7 +35,7 @@ agent that wrote your brief.
   playbooks read their own line (`feature, refactoring`, `bug-fix`,
   `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`.
   Trivial mechanical edits read `swarm workers`.
-- Open every brief with the goal. Point the subagent at
+- Give the goal immediately after the required first line. Point the subagent at
   `~/repos/jstack/docs/harness/README.md` and this file before the task.
 
 ## Match the model to the job
@@ -65,7 +65,8 @@ workflow agent step still follows the Worker rules above, and review steps
 never spawn nested subagents.
 
 Give a fix round, a follow-up, a retry, or the next queue item to a fresh
-subagent with the original brief, every later directive, and the prior
-agent's report and branch. Resume an existing subagent only when the work
+subagent with the accepted scope, remaining work, branch, exact revision
+and pointers to relevant evidence. Omit the transcript, superseded decisions
+and instructions for other roles. Resume an existing subagent only when the work
 needs state that lives in it and is costly to move: its checkout, its
 uncommitted changes, or a process it still runs.

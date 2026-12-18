@@ -22,14 +22,12 @@ value the tool schema rejects.
 | `subagent_type: "comment-sicko"` | A default `spawn_agent` whose brief opens with `Read ~/repos/jstack/agents/comment-sicko.md and act as that agent.` |
 | `readonly: true` | Say "do not edit files" in the brief, and check `git status` afterward. |
 | `environment: "cloud"` | A separate git worktree. Name the branch or commit the worker checks out. |
-| `run_in_background`, `resume`, `file_attachments` | Omit, spawn fresh with the earlier result pasted in, and list paths in the brief. |
+| `run_in_background`, `resume`, `file_attachments` | Omit, send the current decision, remaining work and evidence paths. Follow T3 routing when available. |
 
 ## Models
 
-Codex subagents run on Codex models. Run seats from
-[`docs/models.md`](../models.md) as its "Running a seat" section says: a
-`codex/` seat is a native `spawn_agent`, and any other seat goes through T3
-Code's `delegate_task`.
+Follow [Running a seat](../models.md#running-a-seat) for model and T3 routing.
+Use native `spawn_agent` only for eligible Codex work.
 
 ## Paths
 

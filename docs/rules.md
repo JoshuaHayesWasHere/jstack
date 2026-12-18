@@ -15,13 +15,11 @@ principle that shaped a decision and the choice it changed. Cite only
 principles whose `principle-*` SKILL.md you read this session.
 
 - First message: restate the user's goal and the smallest change that meets
-  it, then proceed. Open each subagent brief and final report with the goal.
+  it, then proceed. Give the goal after the required worker header and in the final report.
   A PR description opens the way **file-pr** says.
-- Durable workflows in T3 Code: when multi-stage unattended work (implement,
-  **no-comments**, score-driven **review-loop**, verification, CI wait) runs in
-  T3 Code with Workflows enabled, prefer handing it to a durable workflow
-  (**direct-workflow**; see `t3-workflows` for authoring) instead of burning
-  parent LLM context across restarts and waits.
+- In T3 Code start a durable workflow only on explicit user request. Full send
+  and full stop select the delivery goal. Continue the current work from its
+  first unfinished step. Never start a second owner for an existing run.
 - A fork you could settle by running something: try it on a branch instead of
   asking. In **prototype** that is the job. In **full-stop** and
   **full-send**, run steps 3-5 of `playbooks/prototype.md` on a scratch
