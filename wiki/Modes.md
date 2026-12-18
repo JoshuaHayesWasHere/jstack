@@ -43,6 +43,8 @@ Full send and full stop continue existing work at the first unfinished step. Onl
 
 ## Shared steps in `full-stop` and `full-send`
 
+Both modes read [delivery.md](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md). For watcher notifications, quota limits and pending or incomplete checks, use the [CI procedure](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/ci.md). For an old PR, use `modernize` to decide whether the goal still applies. Use `takeover` for an explicit transfer of ownership. Neither grants permission to merge.
+
 1. Pick the playbook.
 2. Finish the change with the playbook's steps. Run [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) on the diff.
 3. Prove every change.

@@ -61,6 +61,8 @@ Decide what to build before you build it.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
+| [`reframe`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/reframe/SKILL.md) | Typed | Finds terms and examples from related fields and rewrites the request. | pstack |
+| [`figure-it-out`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/figure-it-out/SKILL.md) | Typed | Builds a verifiable plan when no playbook fits. | pstack |
 | [`sharpen`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/sharpen/SKILL.md) | Typed | Rewrites your prompt to ask for more depth: what an expert would also do, the material they would start from, and how to check the result. It does not do the task. | pstack |
 | [`in-your-own-words`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/in-your-own-words/SKILL.md) | Typed | Restates your goal and the problem behind it before any work starts. | pstack |
 | [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Sketches ownership and interfaces where a design choice affects callers. | pstack |
@@ -97,6 +99,7 @@ Get a second opinion before the change ships.
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
 | [`review-loop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/review-loop/SKILL.md) | Phrase: "review loop", "`<model>` loop", or "`<model>` loop review" (such as "neon loop", "sol loop", "sol loop review", "opus loop", "fable loop") | Gets review from the named model (defaulting to the `review-loop reviewer` seat) in a deterministic score-driven loop until `APPROVE` and the target score (9/10 by default, 10/10 on request) with zero blockers or shoulds. Escalates on genuine dispute or stall. | tstack |
+| [`no-prose`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-prose/SKILL.md) | Typed | Checks which instructions can be enforced, shortened or removed. | pstack |
 | [`council`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/council/SKILL.md) | Phrase: "council" | Collects independent reviews and reports disagreements. Rechecks fixes when changes are authorized. | tstack |
 | [`interrogate`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/interrogate/SKILL.md) | Typed | Has models from different vendors try to break a diff. Keeps only the findings a run proves. | pstack |
 | [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) | Typed | Starts the `comment-sicko` agent to strip comments from a diff, then fixes the findings you accept. | pstack |
@@ -109,6 +112,8 @@ Take the change to a pull request and through to merge.
 
 | Skill | Starts | Does | Source |
 | --- | --- | --- | --- |
+| [`modernize`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/modernize/SKILL.md) | Phrase | Checks whether an old PR still belongs before updating it. | tstack |
+| [`takeover`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/takeover/SKILL.md) | Phrase | Continues inherited work while preserving authorship and permission limits. | tstack |
 | [`file-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/file-pr/SKILL.md) | Phrase: "file a PR" | Opens a PR after branch review. Explains why the PR is needed and what it does. Written through `unslop` and `bro`. See [[PR descriptions]]. | tstack |
 | [`babysit-pr`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/babysit-pr/SKILL.md) | Confirmed CI failure | Reproduces a failed job and privately verifies a correction before the owner publishes it. | tstack |
 | [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md) | Older instructions | Keeps feedback private and prevents PR comments, replies and GitHub reviews. | tstack |

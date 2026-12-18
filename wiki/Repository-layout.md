@@ -7,7 +7,9 @@
 | `agents/comment-sicko.md` | The comment reviewer that [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) starts. |
 | `hooks/<script>`, `hooks/hooks.json` | Hook scripts, and the event and matcher each runs on per harness. |
 | `docs/rules.md` | Shared rules that the three in-thread modes read first. |
-| `docs/subagents.md` | Rules for starting subagents, and the rules every subagent reads. |
+| `docs/subagents.md` | Rules for starting subagents. |
+| `docs/worker.md` | Instructions for each worker. |
+| `docs/delivery.md`, `docs/ci.md` | Shared PR steps and the procedure for pending or incomplete checks. |
 | `docs/models.md` | The model for each role. See [[Models and seats]]. |
 | `docs/harness/` | Maps pstack's Cursor names to Claude Code, Codex, Cursor, and Antigravity. |
 | `scripts/worktree-audit.sh` | Sorts worktrees into cleanup buckets. |
@@ -20,7 +22,7 @@
 | `licenses/` | The MIT licenses for pstack, tstack, and t3code. |
 | `install` | Links everything into place. |
 
-To count the skills, run `ls ~/repos/jstack/skills | wc -l`. The count at this commit is 60.
+To count the skills, run `ls ~/repos/jstack/skills | wc -l`.
 
 ## What `install` links
 
