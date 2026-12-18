@@ -11,6 +11,9 @@
   },
   "permissions": {
     "allow": [
+      "Read(~/repos/jstack/skills/**/*.md)",
+      "Read(~/repos/jstack/docs/**/*.md)",
+      "Read(~/repos/jstack/playbooks/*.md)",
       "Bash(hyprctl -j *)",
       "Bash(hyprctl monitors *)",
       "Bash(hyprctl monitors)",
