@@ -17,7 +17,7 @@ and check each child against its current parent or retargeted base.
 - **Block only for what you can show**: a failing run at the head, a bug a
   user would hit, or a doc line the PR made wrong. A problem the base already
   has goes in a follow-up.
-- Apply the [target branch check](../SKILL.md#target-branch) to each PR.
+- Apply the target branch check in `~/repos/jstack/docs/delivery.md` to each PR.
   Green CI alone never authorizes a merge.
 - **Anything that loosens a gate** (a raised budget, an allowlist entry)
   needs a verifier's proof first. A disabled or soft-failed check always comes

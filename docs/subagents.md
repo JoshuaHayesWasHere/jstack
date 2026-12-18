@@ -1,30 +1,8 @@
-# Subagents
+# Starting subagents
 
-Shared rules for every subagent a jstack skill spawns. Adapted from the
-Subagents section of pstack's `poteto-mode`.
+If you received this file as a worker, read [worker.md](worker.md) first. The instructions below apply only when dispatching agents.
 
-## Worker rules
-
-If you are a subagent reading this, these hold for every task, even where your
-brief does not repeat them. Your brief overrides one only when it says so in
-so many words. The operator is the person the whole run works for, not the
-agent that wrote your brief.
-
-- If you start an agent, the first line of its brief is
-  `Read ~/repos/jstack/docs/subagents.md before anything else.`
-- The bar in your brief is the whole bar. Add no check, gate, sign-off, or
-  review round above it. With no bar stated, the change must be no worse than
-  its base and pass its own tests.
-- Hold or block only for a failing run at this head or a bug a user would
-  hit. Report a problem the base already has in one line.
-- Never call a tool that shows a person a question. Make any choice you can
-  undo, then say what you chose and why. Stop only for a deploy, deleted
-  data, a force-push to a shared branch, or a message to someone outside the
-  run.
-- Never push, open or close a PR, or merge unless your brief grants it for a
-  named branch or PR.
-- Opening a PR: follow the **file-pr** skill.
-- Put evidence logs, run histories, and long tables in a file and link them.
+Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` Then give the goal and scope.
 
 ## Defaults for every spawn
 
@@ -35,8 +13,7 @@ agent that wrote your brief.
   playbooks read their own line (`feature, refactoring`, `bug-fix`,
   `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`.
   Trivial mechanical edits read `swarm workers`.
-- Give the goal immediately after the required first line. Point the subagent at
-  `~/repos/jstack/docs/harness/README.md` and this file before the task.
+- Only send the [harness map](harness/README.md) for unfamiliar Cursor tools or paths.
 
 ## Match the model to the job
 
@@ -61,7 +38,7 @@ second opinion is the same prompt on another vendor's model.
 
 When a T3 Code durable workflow starts an `agent(...)` step, the workflow
 engine owns orchestration, retries, and journaled state across steps. Each
-workflow agent step still follows the Worker rules above, and review steps
+workflow agent step still follows [worker rules](worker.md), and review steps
 never spawn nested subagents.
 
 Give a fix round, a follow-up, a retry, or the next queue item to a fresh

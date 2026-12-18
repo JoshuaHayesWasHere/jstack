@@ -8,3 +8,5 @@ metadata:
 ---
 
 Follow [subtract before you add](../principle-subtract-before-you-add/SKILL.md).
+
+Make the decision once at its owner. Pass the result instead of threading unrelated state through callers. Prefer a local edit when an abstraction would only forward the same arguments.

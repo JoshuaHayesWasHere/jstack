@@ -8,7 +8,7 @@ One rule has no exception. No agent may disable, skip, or soft-fail a check to g
 
 ## Subagents get less than their parent
 
-A mode often starts subagents to do parts of the work. Every subagent reads `docs/subagents.md` first. It may not push, open a PR, close a PR, or merge unless its brief grants that for a named branch or PR.
+A mode often starts subagents to do parts of the work. Every subagent reads `docs/worker.md` first. It may not push, open a PR, close a PR, or merge unless its brief grants that for a named branch or PR.
 
 When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds and pushes the change. The parent has independent agents verify the branch before the owner opens the PR. The parent holds the only watcher and merges after the checks pass.
 

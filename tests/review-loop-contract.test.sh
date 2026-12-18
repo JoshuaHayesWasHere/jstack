@@ -20,12 +20,14 @@ check "direct workflow passes 9 by default" skills/direct-workflow/SKILL.md 'min
 check "CI corrections stay private through review" skills/review-loop/SKILL.md "once, before pushing"
 check "the retired comment path keeps PRs quiet" skills/leaving-pr-comments/SKILL.md "^Never post a PR comment"
 check "repairs require confirmed failures" skills/babysit-pr/SKILL.md "^description: Repair a confirmed CI failure"
-check "check integration without rewriting the head" skills/full-send/SKILL.md 'git merge-tree --write-tree HEAD'
-check "handoff checks the actual target too" skills/full-stop/SKILL.md 'full-send/SKILL.md#target-branch'
+check "check integration without rewriting the head" docs/delivery.md 'git merge-tree --write-tree HEAD'
+for mode in full-send full-stop; do
+    check "$mode uses the shared gate" "skills/$mode/SKILL.md" 'docs/delivery.md'
+done
 check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'Require approval of the full new SHA'
 
 if grep -inE 'rebase onto the latest base|branch is up to date with the default branch' \
-    skills/full-{send,stop}/SKILL.md skills/full-send/references/multiple.md wiki/Modes.md; then
+    docs/delivery.md skills/full-{send,stop}/SKILL.md skills/full-send/references/multiple.md wiki/Modes.md; then
     echo "FAIL unrelated target changes must not invalidate review"
     fails=$((fails + 1))
 fi
@@ -33,7 +35,7 @@ fi
 if ((fails)); then echo "$fails failed"; exit 1; fi
 
 for retired in 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
-    if grep -inF "$retired" docs/{rules,subagents}.md skills/{full-send,full-stop,direct-workflow,review-loop}/SKILL.md; then
+    if grep -inF "$retired" docs/{rules,subagents,delivery,worker,ci}.md skills/{full-send,full-stop,direct-workflow,review-loop}/SKILL.md; then
         echo "FAIL stale delivery instruction: $retired"
         exit 1
     fi

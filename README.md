@@ -31,11 +31,11 @@ relative path. jstack has three layers:
 | --- | --- |
 | [Understand](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#understand) | `how`, `why`, `teach`, `recall`, `ketchup` |
 | [Triage](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#triage) | `tdd` |
-| [Design](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#design) | `sharpen`, `in-your-own-words`, `architect`, `statechart` |
+| [Design](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#design) | `reframe`, `figure-it-out`, `sharpen`, `in-your-own-words`, `architect`, `statechart` |
 | [Hypothesize](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#hypothesize) | `swarm`, `arena` |
 | [Prove](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#prove) | `blast-radius`, `benchmark-checklist`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` |
-| [Review](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#review) | `review-loop`, `council`, `interrogate`, `no-comments` |
-| [Ship](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#ship) | `file-pr`, `babysit-pr`, `leaving-pr-comments`, `show-me-your-work`, `t3-workflows` |
+| [Review](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#review) | `review-loop`, `no-prose`, `council`, `interrogate`, `no-comments` |
+| [Ship](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#ship) | `modernize`, `takeover`, `file-pr`, `babysit-pr`, `leaving-pr-comments`, `show-me-your-work`, `t3-workflows` |
 | [Write](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#write) | `technical-writing`, `unslop`, `bro` |
 | [Learn](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#learn) | `reflect`, `correct` |
 
@@ -52,8 +52,8 @@ for suite in tests/*.test.sh; do bash "$suite" || exit 1; done
   `delegate_task`.
 - [`docs/rules.md`](docs/rules.md): the modes' shared rules, principles
   index, and which playbooks each mode runs.
-- [`docs/subagents.md`](docs/subagents.md): shared rules for spawning
-  subagents, and the worker rules every subagent reads.
+- [Shared delivery](docs/delivery.md) covers proof, review and readiness for both PR modes.
+- [Dispatch rules](docs/subagents.md) guide parents. Each worker reads the [worker rules](docs/worker.md).
 - [`scripts/worktree-audit.sh`](scripts/worktree-audit.sh): used by the
   worktree-cleanup playbook.
 - [`docs/harness/`](docs/harness/): maps pstack's Cursor names to this

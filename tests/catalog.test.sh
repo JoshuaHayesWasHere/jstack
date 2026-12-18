@@ -54,13 +54,19 @@ for (const path of skills) {
     assert(/\w/.test(description) && !/[<>]/.test(description), `Invalid skill description in ${path}`)
 }
 
-for (const path of globSync(['*.md', 'docs/**/*.md', 'skills/*/SKILL.md', 'playbooks/*.md', 'agents/*.md'])) {
-    for (const [, target] of read(path).matchAll(/\]\(([^\s():#]+\.md)(?:#[^)]*)?\)/g)) {
-        if (skills.includes(path)) {
+for (const path of globSync(['*.md', 'docs/**/*.md', 'skills/*/SKILL.md', 'skills/*/references/*.md', 'playbooks/*.md', 'agents/*.md'])) {
+    for (const [, target, anchor] of read(path).matchAll(/\]\(([^\s():#]+\.md)(?:#([^)]+))?\)/g)) {
+        if (path.startsWith('skills/')) {
             assert(resolve(dirname(path), target).startsWith(resolve("skills") + "/"),
                 `${path} links outside installed skills: ${target}`)
         }
-        assert(existsSync(resolve(dirname(path), target)), `${path} links to missing ${target}`)
+        const file = resolve(dirname(path), target)
+        assert(existsSync(file), `${path} links to missing ${target}`)
+        if (anchor) {
+            const headings = [...read(file).matchAll(/^#+ (.+)$/gm)]
+                .map(([, title]) => title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-'))
+            assert(headings.includes(anchor), `${path} links to missing ${target}#${anchor}`)
+        }
     }
 }
 JS

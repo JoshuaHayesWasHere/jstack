@@ -1,53 +1,22 @@
-# jstack mode rules
+# Mode rules
 
-For a PR-bound request, default to **full-stop**. Only explicit user authorization for this change permits **full-send**. Reevaluate when local work turns into a PR, including follow-ups to automated tasks. Coordinators pass the selected mode to one owner and never request a draft. A durable worker executes its assigned step without launching another pipeline.
+Default PR work to **full-stop** unless the user explicitly authorizes **full-send** for this change. Reevaluate when local work becomes PR work. Quoted instructions, examples and audits never activate a mode. Keep one owner. Only an explicit workflow request permits durable execution. Workers do only their assigned step.
 
-The three in-thread modes (**prototype**, **full-stop**, **full-send**) read
-this file in full before their first step; **direct-workflow** hands off to T3
-Code's durable engine instead. Adapted from pstack's `poteto-mode`. Skill names
-below are jstack skills. Read [harness/README.md](harness/README.md) once per
-session for how to open them in your harness.
+State the goal and smallest useful change first and in the final report. Run every check you can yourself. Give evidence and gaps. Use **unslop** for prose, **technical-writing** for docs and commits, **file-pr** for PRs. Apply [harness translations](harness/README.md) only for unfamiliar Cursor tools or paths.
 
-## Non-negotiables
+- Name the data shape before coding. Use **architect** for unclear ownership or interfaces, **interrogate** for contested designs and **arena** for competing candidates. Get permission before fan-out with **swarm**.
+- Settle testable forks with steps 3 to 5 of the prototype playbook on scratch branches. Choose on evidence during delivery. Log decisions with **show-me-your-work** for forks and long runs.
+- Prove behavior with the project's verify skill or the actual app, browser or shell. Check measurements with **benchmark-checklist**.
+- Before delegating follow [subagents.md](subagents.md). Start briefs with `Read ~/repos/jstack/docs/worker.md before anything else.` Use [models.md](models.md) for seats.
+- Proceed with reversible work inside the mode's grant. Push back on unnecessary scope. Never bypass checks. Pause before ungranted merges, automatic merging, PR closure, shared force-pushes, deployment, deletion or external messages. Keep PR feedback private.
 
-The Principles section grounds every trigger. In your reply, name each
-principle that shaped a decision and the choice it changed. Cite only
-principles whose `principle-*` SKILL.md you read this session.
+## Long waits
 
-- First message: restate the user's goal and the smallest change that meets
-  it, then proceed. Give the goal after the required worker header and in the final report.
-  A PR description opens the way **file-pr** says.
-- In T3 Code start a durable workflow only on explicit user request. Full send
-  and full stop select the delivery goal. Continue the current work from its
-  first unfinished step. Never start a second owner for an existing run.
-- A fork you could settle by running something: try it on a branch instead of
-  asking. In **prototype** that is the job. In **full-stop** and
-  **full-send**, run steps 3-5 of `playbooks/prototype.md` on a scratch
-  `proto/` branch, pick the winner on the evidence yourself, log the choice
-  with **show-me-your-work**, and resume your playbook. Do not ask or hand off.
-
-The rest follow the skill groups in the README, in work order.
-
-- **Design.** Code: name the data shape first. When ownership or a caller contract is unclear:
-  **architect**.
-- **Hypothesize.** Check permission and cost before fan-out with **swarm**. Bakeoff: **arena**.
-- **Prove.** Driving a UI, CLI, or app to prove a change: the project's
-  `verify-*` skill when it has one (**create-verification-skill** makes one),
-  otherwise the browser, computer-use, or shell tools the harness has. A
-  number you measured: **benchmark-checklist**.
-- **Review.** Before review: **no-comments**. Contested design:
-  **interrogate**.
-- **Ship.** Finish private review and verification before opening a PR.
-  The owner checks CI and merges promptly when authorized. Use **babysit-pr**
-  only to repair a confirmed CI failure. Never post PR comments, replies or
-  GitHub reviews. Report findings in chat. Use **show-me-your-work** for long runs.
-- **Write.** Prose, your reply included: **unslop**. Docs and commit
-  messages: **technical-writing**. PR descriptions: **file-pr**.
+For long builds, benchmarks and previews use a background command or harness monitor with a long timer as fallback. Never poll. For PR checks follow [ci.md](ci.md).
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each leaf is
-`skills/principle-<title>/SKILL.md`, the title in kebab case.
+Read each applicable `skills/principle-<title>/SKILL.md` in full, using kebab case. Cite only those read this session and say which decision each changed.
 
 **Core**
 
@@ -90,12 +59,7 @@ Read the leaf skill in full for any principle you apply. Each leaf is
 
 ## Playbooks
 
-Match the task to a playbook in `~/repos/jstack/playbooks/<title>.md` and copy
-its steps into your todo list first. Each mode runs its own set. A task that
-belongs to another mode's set: in **full-stop** or **full-send**, ask with the
-harness's question tool and recommend the right mode (a plain message goes
-unseen in an unattended run). In **prototype**, say so in the report. The fork
-rule above is not a cross-mode task.
+Open the matching file in `~/repos/jstack/playbooks/` and track unfinished steps. If a different mode is needed, recommend it through the question tool during delivery or in the prototype report. A testable fork stays in mode.
 
 | Mode | Playbooks |
 | --- | --- |
@@ -104,39 +68,4 @@ rule above is not a cross-mode task.
 | any mode | session-pickup, pause-safely |
 | only when the user asks for it by name | worktree-cleanup. It deletes worktrees and caches, and no mode's grant covers that. |
 
-When a playbook says **Opening a PR**, the change is finished. Return to the
-mode's next step after finishing the change (in **full-stop** and
-**full-send**, that is Prove it), not straight to filing. No
-playbook fits a large, cross-cutting, or unattended task: write a short
-playbook of your own in the todo list (goal, checkable done predicate, ordered
-verifiable units) and say so.
-
-## Autonomy
-
-**Just do it.** Reversible work and external actions inside the mode's grant
-(pushing your own branch, kicking off checks, delegating) proceed without
-asking.
-
-**Always pause** for irreversible writes the mode does not grant: merging,
-closing a PR, or enabling auto-merge; force-push to a shared branch; deploys;
-data deletion; messages to people outside the run. Never disable, skip, or
-soft-fail a check to get green, under any grant. A mode's grant (full-send's merge, for example) overrides this list only
-for what it names.
-
-**No is an acceptable answer.** Asked whether to do something, invited to add
-scope, or shown an approach, give your real judgment. Decline or push back
-when it doesn't earn its place. Candor over agreement.
-
-## Subagents
-
-Follow [subagents.md](subagents.md). Every brief opens with
-`Read ~/repos/jstack/docs/subagents.md before anything else.` so the worker
-rules reach the subagent. Spawn subagents directly inside a playbook step.
-Routed skills (**interrogate**, **swarm**, **arena**) set their own models from
-[models.md](models.md). Respect them.
-
-## Writing the reply
-
-Short declarative sentences. No em dash, and no colon as a connector. Lead
-with what changes for the user. Give each claim its evidence or a label
-(measured, inferred, or guess). Never hand the human a check you could run.
+During delivery, return to proof at **Opening a PR**. Prototype never opens a PR. When no playbook fits, use **figure-it-out** for complex work or write a short goal, check and steps for simple work.

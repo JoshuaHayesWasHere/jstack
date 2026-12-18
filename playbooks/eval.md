@@ -1,25 +1,10 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+Decide whether a change earns its cost. Skip experiments for mechanical edits that a direct check settles. Get permission before fan-out. Without it, run local checks and report what remains untested.
 
-**Non-negotiables for blinding:**
-
-- No `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, or `arena` in any directory, file, or prompt the candidate sees.
-- The candidate prompt looks like an organic user request. State the goal, not the meta.
-- No chain-eliciting cues. Don't ask the candidate to list which skills, principles, or files they applied. Ask for design notes generally and grade chain-following from code shape, not self-report.
-- Sanitize directory and slug names. Use project-shaped names a user might pick.
-- Don't tell the candidate other candidates exist.
-- The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
-
-**Steps:**
-
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
-2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per `docs/subagents.md`. An agent that only dispatches, polls, or packs results runs on the `swarm workers` model at `medium`.
-5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from transcripts, not self-report.** Read each candidate's transcript in the harness's transcript folder for its working directory (see `docs/harness/`). Never read transcripts from unrelated workspaces. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
-7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
-
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+1. **Freeze the decision first.** Record the variants, tasks, checks, exclusion rule and promotion threshold. Pair each change with the unchanged baseline on identical tasks, model, effort, tools and inputs. Include an unrelated task to catch accidental activation. For bundled edits, remove one clause at a time or test the minimal subset.
+2. **Blind the runs.** Use separate clean workspaces with ordinary project names. Keep other variants, rubrics, scores, labels, experimental filenames and history out of reach. Use natural requests with no hints about which skills to open. Pilot the baseline to catch tasks everyone passes or fails.
+3. **Run matched trials.** Use the isolation and dispatch steps in arena, repeating the same model for instruction comparisons. Randomize order. Repeat each condition at least twice when noise could change the decision. Report spread and treat differences within noise as inconclusive.
+4. **Verify exposure.** Inspect authorized transcripts for these workspaces only. Check actual file reads, tool calls and cross-run leakage. Count dropouts, leaks and missed instructions in assigned-run totals before reporting clean runs separately. Distinguish instructions in the prompt from files on disk.
+5. **Grade behavior first.** Use executable probes where possible. For subjective outcomes, give an independent judge from another vendor only anonymous artifacts and 3 to 6 concrete criteria. Swap pair order and count flips as ties. Check whether longer answers win regardless of correctness. Show blinded pairs to the user when prose or judgment matters.
+6. **Decide.** Inspect results yourself. Report checks, costs, spread, missing evidence, disagreements and which behavior changed. Recommend promotion, trimming or rejection against the original threshold. Preserve safety and permission boundaries throughout.

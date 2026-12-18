@@ -1,11 +1,6 @@
 ### Session pickup
 
-**You own the resume point. Read the prior trail, don't redo it.**
-
-1. Locate the prior trail. A transcript in the harness's folder for this workspace (see `docs/harness/`; never read unrelated workspaces), a T3 Code thread, or a pushed branch. Read the metadata overview and last messages first, then scan back for the decision points. Parse a long transcript in a subagent and keep the reduced timeline in the main thread (the **principle-guard-the-context-window** skill). Pick each subagent's reasoning level for the job, per `docs/subagents.md`.
-2. Reconstruct operational state. The branch and worktree, what already landed (`git log`, `git diff` against the base), the open todos, the decisions made. The prior trail is authoritative input. Resist the bias to re-derive it.
-3. Diff done vs pending. Compare what shipped against what was planned, name the resume point, do not re-run the prior repro or redo completed work. A "let me verify from scratch" pass means you're treating the trail as untrustworthy when it's authoritative.
-4. Route the remaining work to the matching playbook and pick the verdict: continue the execution, ship a finished recommendation, ratify or override a prior conclusion, or postmortem a failed run. The pickup playbook ends here. The routed playbook owns the rest.
-5. Verify the inherited claims against the original goal on the real artifact (the **principle-prove-it-works** skill). A passing prior self-report is not the proof.
-
-**Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, and the outcome.
+1. Recover the goal and later corrections from this workspace's authorized history, branch or T3 thread. Start with metadata and recent messages. Use the harness adapter only to locate unfamiliar transcript paths. Keep a short timeline and evidence links.
+2. Check the active owner, checkout, local changes, current head, actual target and live PR state. Compare completed work with the goal. For an old PR apply **modernize** before spending effort on integration. For explicit transfers follow **takeover**.
+3. Reuse matching proof. Verify gaps against the actual artifact. A prior report alone proves neither current behavior nor continued relevance.
+4. Report what landed, what still matters and the first unfinished step. Route only remaining work to the appropriate playbook. A request for a summary alone grants no edits, cleanup or publication.
