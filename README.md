@@ -75,6 +75,11 @@ The live `settings.json` is gitignored because it names private config paths.
 `settings.example.json` is the published template. Mirror any setting worth
 sharing into it by hand.
 
+The template lets Claude read Markdown in `~/repos/jstack/skills`, `docs` and
+`playbooks` from other projects. For an existing installation, copy those
+three `Read` entries into `permissions.allow` in your private `settings.json`.
+The installer preserves existing permissions.
+
 Cursor reads both `~/.claude/skills` and `~/.agents/skills`. Antigravity has
 no custom agent folder that Claude Code's agent files fit, so
 [`docs/harness/antigravity.md`](docs/harness/antigravity.md) briefs
