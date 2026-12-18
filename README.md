@@ -14,6 +14,8 @@ behind the design. Its source is [`wiki/`](wiki/). To publish changes, run
 
 ## Skills
 
+Ask for a [mockup](skills/mockup/SKILL.md) to see a UI change in the real app on a feature branch. Invoke [prototype](skills/prototype/SKILL.md) explicitly for disposable experiments.
+
 Skills live flat in `skills/<name>/`, because they open each other by
 relative path. jstack has three layers:
 
@@ -29,7 +31,7 @@ relative path. jstack has three layers:
 | --- | --- |
 | [Understand](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#understand) | `how`, `why`, `teach`, `recall`, `ketchup` |
 | [Triage](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#triage) | `tdd` |
-| [Design](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#design) | `reframe`, `figure-it-out`, `sharpen`, `in-your-own-words`, `architect`, `statechart` |
+| [Design](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#design) | `reframe`, `figure-it-out`, `sharpen`, `in-your-own-words`, `architect`, `statechart`, `mockup` |
 | [Hypothesize](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#hypothesize) | `swarm`, `arena` |
 | [Prove](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#prove) | `blast-radius`, `benchmark-checklist`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` |
 | [Review](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#review) | `review-loop`, `no-prose`, `council`, `interrogate`, `no-comments` |

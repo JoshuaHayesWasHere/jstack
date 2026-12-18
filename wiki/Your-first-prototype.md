@@ -28,7 +28,7 @@ You see the Claude Code prompt. Codex, Cursor, and Antigravity work the same way
 Type a vague request that starts with the mode's name:
 
 ```
-prototype: make when.py tell the time in a way a person would say it out loud
+/prototype make when.py tell the time in a way a person would say it out loud
 ```
 
 The agent's first message restates your goal in its own words. It names the question the prototype must settle and lists the routes it plans to try. It does not wait for you to reply.

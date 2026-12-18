@@ -1,12 +1,18 @@
 ---
 name: prototype
-description: Trigger this if the user says 'prototype' or '/prototype'. Explores a vague or open request on throwaway branches, tests the question, and reports back with evidence and a recommendation. Never opens a PR.
+description: "Use only when the user explicitly invokes the prototype skill to explore ideas on throwaway branches. Never infer it from a mockup request."
+disable-model-invocation: true
 metadata:
   group: Modes
   group-order: "1"
 ---
 
 # Prototype
+
+Start only on an explicit invocation such as `$prototype`, `/prototype` or
+"use the prototype skill". Mentions, quotes and requests for alternatives
+do not activate it. For a preview of a change in an existing app, use
+[mockup](../mockup/SKILL.md) unless the user explicitly chose this mode.
 
 The user wants to learn something by building, not to ship. Take a vague
 request, test the relevant hypotheses on your own branches, and come back with

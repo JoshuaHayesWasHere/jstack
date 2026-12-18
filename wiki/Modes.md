@@ -1,8 +1,10 @@
 The three modes read `docs/rules.md` before their first step. PR work defaults to `full-stop`. Only explicit authorization to merge this change selects `full-send`.
 
+For a preview of an existing app change, ask for a **mockup**. The agent edits the app on a feature branch, compares the same screen before and after, and returns a screenshot or working preview. The branch stays available for further edits. Only an explicit request to use the prototype skill starts disposable experiments.
+
 | | [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) |
 | --- | --- | --- | --- |
-| Phrase | "prototype" or `/prototype` | "full stop" | "full send" |
+| Phrase | `$prototype` or `/prototype` | "full stop" | "full send" |
 | Purpose | Explore a vague or open request | Build one change to a ready PR | Build one change to a merged PR |
 | Branches | `proto/<slug>/<route>`, one per route, cut from your current branch | One feature branch | One feature branch |
 | Opens a PR | Never | Yes | Yes |

@@ -4,7 +4,7 @@ Use this guide to take a change to a pull request with the [`full stop`](https:/
 
 - If you want to review and merge the PR yourself, say "full stop".
 - If you want the agent to merge it without you, say "full send".
-- If you do not yet know what to build, start with "prototype" instead. See [[Your first prototype]].
+- If you do not yet know what to build, invoke the prototype skill instead. See [[Your first prototype]].
 
 ## Give the task
 
