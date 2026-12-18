@@ -16,4 +16,4 @@ I want a deeper version of this task, not a bigger one. Before rewriting it, do 
 
 Then rewrite my prompt to ask for exactly that.
 
-Ask for the strongest source and an observation that would disprove the conclusion. Request a prototype only when it could change the recommendation. Leave unresolved preferences to me.
+Ask for the strongest source and an observation that would disprove the conclusion. Request a targeted experiment only when it could change the recommendation. Leave unresolved preferences to me.

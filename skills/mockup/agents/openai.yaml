@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mockup"
+  short_description: "Preview a UI change in the real app on a feature branch"
+  default_prompt: "Use $mockup to show this change in the existing app."

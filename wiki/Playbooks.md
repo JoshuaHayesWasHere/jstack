@@ -4,7 +4,7 @@ To count them, run `ls ~/repos/jstack/playbooks | wc -l`. The count at this comm
 
 ## Prototype playbooks
 
-The [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) mode runs these. Inside [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) and [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md), steps 3 to 5 of the [prototype](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/prototype.md) playbook settle a design fork without asking you.
+The [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) mode runs these. Only an explicit invocation of the prototype skill starts throwaway work.
 
 | Playbook | For | Hands back |
 | --- | --- | --- |

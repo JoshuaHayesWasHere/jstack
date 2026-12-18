@@ -22,7 +22,7 @@ tstack had two endpoints: merged, or ready to merge. Neither one covers the work
 
 The three modes form one dial. The phrase you say decides how far the agent goes and what it may do on the way:
 
-1. "prototype" explores and keeps nothing without you.
+1. Invoke the prototype skill to explore ideas and decide which branches to keep.
 2. "full stop" builds and stops before the merge.
 3. "full send" builds and merges.
 

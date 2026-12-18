@@ -4,20 +4,23 @@ You pick how far an agent goes by the phrase you use:
 
 | You say | The agent | It stops at |
 | --- | --- | --- |
-| ["prototype"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | Tries several approaches on throwaway branches. | A report, then asks you what to keep. |
+| "Mock up this change" | Edits the actual app on a feature branch. | A screenshot or interactive preview. |
+| [`/prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | Tries several approaches on throwaway branches. | A report, then asks you what to keep. |
 | ["full stop"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | Builds one change, proves it, and opens a PR. | A PR ready for you to merge. |
 | ["full send"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) | Does the same, unattended. | A merged PR. |
 
-Every other skill supports those modes. You can also run any skill on its own.
+You can use the mockup skill on its own or during delivery.
 
 This decision tree shows which phrase to use for a task.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    q1{"Know what to build?"}
-    q1 -->|No| proto("Say prototype")
-    q1 -->|Yes| q2{"Merge it yourself?"}
+    preview{"Preview a change in the existing app?"}
+    preview -->|Yes| mock("Ask for a mockup")
+    preview -->|No| q1{"Explore disposable ideas?"}
+    q1 -->|Yes| proto("Invoke the prototype skill")
+    q1 -->|No| q2{"Merge it yourself?"}
     q2 -->|Yes| stop("Say full stop")
     q2 -->|No| send("Say full send")
 ```
