@@ -8,10 +8,10 @@ metadata:
 
 # Direct Workflow
 
-Hand a direct request in T3 Code (from mobile or desktop, skipping an issue
-tracker or external coordinator) off to the durable `direct-task` workflow so
-orchestration runs in TypeScript at zero LLM coordinator cost and survives
-server restarts.
+Use only when the user explicitly asks for a durable workflow. Check for an
+existing owner, local changes, a PR or an approved commit first. Continue those
+in place. If a run was interrupted, inspect its journal, checkout and remote
+head before resuming it. Reuse the existing run ID and request key.
 
 Use a workflow that pushes the branch, finishes `no-comments`, review and
 verification before opening a ready PR. The owner checks CI, invokes repair
@@ -25,8 +25,11 @@ in step 3.
 1. Gather parameters from the user's request and current project:
    - `project`: the current project's root folder (not a temporary worktree
      path).
-   - `task`: the user's full request verbatim, plus any brief context already
-     gathered in this thread.
+   - `task`: the accepted outcome, constraints, exclusions and evidence pointers.
+     Exclude transcripts, superseded choices, mode triggers and reviewer instructions.
+   - `resumeBranch`: for existing unreviewed pushed work, pass the topic branch
+     without `origin/` and omit `branch`. Confirm its remote head matches the
+     intended commit. Never put a request to resume solely in task prose.
    - `title`: short 4 to 8 word title for the workflow run.
    - `mode`: `"ship"` if the user explicitly asked for `full send`, `ship it`,
      or `auto-merge`; otherwise `"review"` (leaves the verified PR open
@@ -36,8 +39,7 @@ in step 3.
    - `builder` and `reviewer`: omit unless the user explicitly overrides the coding or review model or effort. Resolve the requested selection with `orchestrator_capabilities` and pass `{ instanceId, model, options: [{ id, value }] }` for that role.
    - `attachments`: absolute paths of any local screenshots or files attached
      in this thread.
-   - `baseRef`: omit for `origin/main`, or pass an explicit branch if stacked
-     on unmerged work.
+   - `baseRef`: omit for `origin/main`. Keep stacked work in thread.
 2. Set `request_id` once per authorized request. Persist it before dispatch. Reuse it on retries, even across restarts. A new request gets a new key, including when its wording is identical. Prefer the calling system's stable request ID. Check the existing run before retrying an uncertain dispatch.
 3. Start the durable run through the `t3` CLI:
    ```sh

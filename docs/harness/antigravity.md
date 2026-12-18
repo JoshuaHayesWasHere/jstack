@@ -23,7 +23,7 @@ value the tool schema rejects.
 | `readonly: true` | Say "do not edit files" in the brief, and check `git status` afterward. |
 | `environment: "cloud"` | `Workspace: "branch"`. Name the branch or commit the worker checks out. |
 | `environment: "local"` | Omit `Workspace`. |
-| `run_in_background`, `resume`, `file_attachments` | Omit, spawn fresh with the earlier result pasted in, and list paths in the brief. |
+| `run_in_background`, `resume`, `file_attachments` | Omit, send the current decision, remaining work and evidence paths. Follow T3 routing when available. |
 
 ## Models
 

@@ -39,7 +39,7 @@ The [session-pickup](https://github.com/JoshuaHayesWasHere/jstack/blob/main/play
 
 ## Durable workflow handoff in T3 Code
 
-When running in T3 Code with Workflows enabled, [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) hands standalone changes to the durable `direct-task` workflow (`mode: "review"` for `full-stop`, `mode: "ship"` for `full-send`). That keeps `no-comments`, the score-driven `review-loop`, serialized verification, **Needs you** approvals, and zero-token CI waits out of the parent chat's context window. See [[Durable workflows]].
+Full send and full stop continue existing work at the first unfinished step. Only when explicitly requested, [`direct-workflow`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/direct-workflow/SKILL.md) hands standalone changes to the durable `direct-task` workflow (`mode: "review"` for `full-stop`, `mode: "ship"` for `full-send`). That keeps `no-comments`, the score-driven `review-loop`, serialized verification, **Needs you** approvals, and zero-token CI waits out of the parent chat's context window. See [[Durable workflows]].
 
 ## Shared steps in `full-stop` and `full-send`
 

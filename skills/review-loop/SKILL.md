@@ -49,7 +49,7 @@ or `HEAD` for uncommitted changes only.
 
 For initial publication, review the pushed head against the base. For local review include working
 tree changes and untracked files in scope.
-Use one diff command all rounds. State intent and out-of-scope in 1-2
+Use the full base diff for round one and the delta for rechecks. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
@@ -71,7 +71,9 @@ Resolve the reviewer seat in this order:
    Claude Opus 5.5 at `high`.
 
 Do not hardcode an ID. Record provider, model, and effort only if exposed.
-In T3, use `delegate_task` every round (`role: "review"`, `mode: "async"`)
+A workflow reviewer evaluates only its assigned revision and returns the verdict
+to the engine. Never dispatch from inside that review.
+In interactive T3, use `delegate_task` every round (`role: "review"`, `mode: "async"`)
 unless "Running a seat" runs that exact model and effort natively. Save
 `taskId`. New `clientRequestId` per round. `childThreadId` is storage, not the next target.
 Do not use `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
@@ -83,7 +85,9 @@ runs the configured reviewer, report the blocker. Do not substitute a model.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
-approval. On failure, cancel, verify stop, restart with the ledger.
+approval. On access or transport failure, preserve the ledger and head. Resume only
+after restoring access and confirming the prior worker stopped. A missing verdict
+has no score and never starts a code fix.
 
 Round 1 brief (T3 children get no history):
 
@@ -125,9 +129,13 @@ review grew the diff, cut first. Do not agree just to end the loop.
 For prepublication review, start a round whenever `VERDICT` is not `APPROVE`, `SCORE < target`, a blocker or
 should is open, behavior code changed, or approval does not cover the current
 behavior diff (unless deadlocked per the stopping rule above). Use a fresh
-`delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
-the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell the reviewer: open ids and changed code only.
+`delegate_task` in T3, or use a fresh native reviewer when the harness requires it.
+
+Keep the round 1 read-only rules, absolute repo path, severity definitions,
+score rubric and reply format, including the JSTACK_REVIEW line for T3 GitHub.
+Give the intent in one sentence, prior and current heads, changed code and
+open IDs with responses and evidence. For an unchanged dispute, review only
+the disputed IDs. Skip the original transcript and full base diff.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship

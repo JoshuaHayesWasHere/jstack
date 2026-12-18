@@ -32,6 +32,17 @@ fi
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
 
+for retired in 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
+    if grep -inF "$retired" docs/{rules,subagents}.md skills/{full-send,full-stop,direct-workflow,review-loop}/SKILL.md; then
+        echo "FAIL stale delivery instruction: $retired"
+        exit 1
+    fi
+done
+check "workflows can continue a pushed branch" skills/direct-workflow/SKILL.md 'resumeBranch'
+check "full send resumes existing work" skills/full-send/SKILL.md 'first unfinished step'
+sed -n '/^## 4\. Next round/,/^## 5\./p' skills/review-loop/SKILL.md | grep -q JSTACK_REVIEW || { echo "FAIL rechecks need a machine-readable verdict"; exit 1; }
+if ((fails)); then exit 1; fi
+
 gate=skills/review-loop/scripts/approve
 expect() {
     local expected=$1 status=0
