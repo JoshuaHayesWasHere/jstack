@@ -10,15 +10,16 @@ metadata:
 
 Keep review-only requests read-only. State the scope and known issues.
 
-Bring in three delegates to help with the user's request, usually for review
+Bring in the configured delegates to help with the user's request, usually for review
 or feedback. If the user's instructions name council members, use those.
 Otherwise use the models and efforts on the `council` line in
 `~/repos/jstack/docs/models.md` (routed by steps 1 and 2 of "Running a seat" in
-that file). If that file is missing, use Claude Opus 5.5, Gemini 4 Neon, and
-Claude Fable 5.2 at high effort.
+that file). If that file is missing, use one GPT-6.3 Astra reviewer, two Gemini 4
+Neon reviewers, and two Claude Sonnet 5.6 reviewers, all at high effort.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
+`delegate_task` to start one delegate per seat in parallel. Repeated models get
+independent delegates. Elsewhere, use
 the harness's subagent tools. If a configured provider or named member is
 unavailable, report it instead of substituting.
 

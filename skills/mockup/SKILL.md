@@ -23,9 +23,11 @@ before you start. Its commands replace any preview setup you would write.
 2. Run the project's preview before editing, in the state the user
    described. Keep that screenshot as "before".
 3. Edit the real components and styles as code you would ship.
-4. Run the preview again. Its own check must pass. Compare the screenshot
-   with "before" and fix unrelated differences. Try each changed control at
-   the link you will share, not at a copy.
+4. Run the preview again. Its own check must pass. Look at the screenshot:
+   it must show the requested change, not a loading screen or an older
+   version. Compare it with "before" and fix unrelated differences. Try each
+   changed control at the link you will share, not at a copy. After any fix,
+   repeat this step. If you cannot verify the change, say so and hold the link.
 5. Reply with the link, the screenshot shown as an image, what changed and
    what you did not check, such as a real phone. Name other screens the change
    also reaches. Pass on any warning the preview printed. Add a video only for

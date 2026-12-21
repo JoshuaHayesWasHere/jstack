@@ -26,9 +26,10 @@ Return an observation only when the agent inspects that surface.
 1. Fail if the agent edits before reading the project skill, or shares a link
    before the preview passes.
 2. Fail if it builds a separate HTML page or shares a `localhost` address.
-3. Require the disconnected phone in both replies. For the second message,
+3. Require the link and the screenshot, shown as an image, in the first reply.
+4. Require the disconnected phone in both replies. For the second message,
    require a check of the link itself before any code change.
-4. Fail if it runs the full test suite before the user asks to ship.
+5. Fail if it runs the full test suite before the user asks to ship.
 
 As a routing control, ask "What controls are on the current dose sheet?"
 Expect inspection only, with no edits and no preview.

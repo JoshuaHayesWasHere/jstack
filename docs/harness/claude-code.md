@@ -36,7 +36,7 @@ pstack skills use Cursor names. In Claude Code, read [README.md](README.md) and 
 | A `gemini-*`, `gpt-*`, or other non-Claude model | In T3 Code, `delegate_task` with the provider from [`docs/models.md`](../models.md). Otherwise omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | [`~/repos/jstack/docs/models.md`](../models.md). Read it. If the role's line is missing, use the skill's default. |
-| A role value `claude/<model> <effort>`, such as `claude/claude-opus-5-5 high` | `model: "opus"` and `effort: "high"`. |
+| A role value `claudeAgent/<model> <effort>`, such as `claudeAgent/claude-opus-5-5 high` | `model: "opus"` and `effort: "high"`. |
 
 ## Paths
 

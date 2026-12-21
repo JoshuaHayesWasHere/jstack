@@ -70,7 +70,9 @@ Keep review history, scores, findings, commit SHAs and process notes out
 of the entire body and PR comments. In each review fix commit, say in plain
 words what you fixed and why.
 
-For visual changes, follow [media evidence](references/media.md).
+For visual changes, follow [media evidence](references/media.md). PR delivery
+includes uploading privacy-checked screenshots to the repository's designated
+host and linking them under `## Verification` without asking again.
 
 ## Footer
 

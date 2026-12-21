@@ -29,8 +29,8 @@ To count the skills, run `ls ~/repos/jstack/skills | wc -l`.
 | Source | Link |
 | --- | --- |
 | `settings.json` | `~/.claude/settings.json` |
-| `~/.claude/settings.json` | `settings.json` in `~/.claude_prime` |
-| `~/.claude/skills`, `~/.claude/agents` | `skills` and `agents` in `~/.claude_prime` |
+| `~/.claude/settings.json` | `settings.json` in `~/.claudius` |
+| `~/.claude/skills`, `~/.claude/agents` | `skills` and `agents` in `~/.claudius` |
 | `skills/<name>/` | `~/.claude/skills/<name>` for Claude Code, `~/.agents/skills/<name>` for Codex, and `~/.gemini/config/skills/<name>` for Antigravity |
 | `agents/<name>.md` | `~/.claude/agents/<name>.md` and `~/.cursor/agents/<name>.md` |
 | `hooks/hooks.json` | Hook entries in `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.cursor/hooks.json`, and `~/.gemini/config/hooks.json` |

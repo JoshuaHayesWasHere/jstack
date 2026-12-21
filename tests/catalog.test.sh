@@ -17,7 +17,7 @@ for (const row of seats.filter(line => line && !line.startsWith('#'))) {
     roles.add(role)
     for (const seat of values.split(', ')) {
         if (seat === 'inherit-parent') continue
-        assert.match(seat, /^(claude|codex|cursor|antigravity)\/[\w.-]+ (low|medium|high|xhigh)$/, row)
+        assert.match(seat, /^(claudeAgent|codex|cursor|antigravity)\/[\w.-]+ (low|medium|high|xhigh)$/, row)
         assert(!seat.endsWith('/gemini-4-carbon xhigh'), row)
     }
 }

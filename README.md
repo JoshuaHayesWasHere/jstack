@@ -1,7 +1,7 @@
 # jstack
 
 Claude Code config and the skill set every agent on this machine
-shares: Claude Code (all three profiles), Codex, Cursor, and Antigravity. Skills come from
+shares: Claude Code, Codex, Cursor, and Antigravity. Skills come from
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) and
 [tstack](https://github.com/t3dotgg/tstack); see [UPSTREAM.md](UPSTREAM.md).
 
@@ -68,7 +68,7 @@ for suite in tests/*.test.sh; do bash "$suite" || exit 1; done
 
 | Here | Linked as |
 | --- | --- |
-| `settings.json` (untracked, seeded from `settings.example.json`) | `~/.claude/settings.json`; the prime and agent profiles link to that |
+| `settings.json` (untracked, seeded from `settings.example.json`) | `~/.claude/settings.json` (also linked from `~/.claudius` when present) |
 | `skills/<name>/` | `~/.claude/skills/<name>` (Claude Code), `~/.agents/skills/<name>` (Codex), and `~/.gemini/config/skills/<name>` (Antigravity) |
 | `agents/<name>.md` | `~/.claude/agents/<name>.md` and `~/.cursor/agents/<name>.md` |
 | `hooks/<script>`, listed in `hooks/hooks.json` | Hook entries in `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.cursor/hooks.json`, and `~/.gemini/config/hooks.json` |
