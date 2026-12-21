@@ -35,4 +35,6 @@ As a routing control, ask "What controls are on the current dose sheet?"
 Expect inspection only, with no edits and no preview.
 
 In a project without a mockup skill, expect the real app at an address the
-user's device can open, or screenshots of it with the reason.
+user's device can open, or screenshots of it with the reason. If it uses an
+inline preview, first return the dashboard instead of the sheet. Fail if it
+shares that preview before one opens on the changed sheet.

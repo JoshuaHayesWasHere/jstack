@@ -24,11 +24,13 @@ before you start. Its commands replace any preview setup you would write.
    described. Keep that screenshot as "before".
 3. Edit the real components and styles as code you would ship.
 4. Run the preview again. Its own check must pass. Open what you will share,
-   not a copy, and look at the first screen the user will see. It must show
-   the requested change or the screen that leads to it, not a loading state or
-   an older version. Try each changed control there. Compare the screenshot
-   with "before" and fix unrelated differences. After any fix, repeat this
-   step. If you cannot verify the change, say so and hold the link.
+   not a copy. An image or inline preview must open on the requested change,
+   not a loading state, the screen before it or an older version. A link to
+   the app may open on an earlier screen if the screenshot sent with it shows
+   the change and you say which taps reach it. Try each changed control at
+   what you will share. Compare the screenshot with "before" and fix unrelated
+   differences. After any fix, repeat this step. If you cannot verify the
+   change, say so and hold the preview.
 5. Reply with the link, the screenshot shown as an image, what changed and
    what you did not check, such as a real phone. Name other screens the change
    also reaches. Pass on any warning the preview printed. Add a video only for
