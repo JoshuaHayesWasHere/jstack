@@ -1,49 +1,40 @@
-# Interactive mockup revision
+# Mockup shared from the real app
 
-Use the [eval playbook](../playbooks/eval.md) to test behavior after skill
-selection. Compare the parent skill with the edit. Record both revisions
-and keep this script outside the trial workspace. Give the agent only the
-conversation and the results of actions it takes. Simulate publication.
+Use the [eval playbook](../playbooks/eval.md) to compare the parent skill with
+the edit. Record both revisions. Keep this script outside the trial workspace.
+Run in a project with a `mockup-<project>` skill that documents one preview
+command.
 
 ## Conversation
 
-> Can you mock up the dose sheet with minus and plus buttons around the
-> quantity instead of the dropdown? I want to try it here.
-
-The previous reply embedded the dashboard and linked `dose.html`.
+> Mock up the dose sheet with "Gave now" in blue. I want to try it on my phone.
 
 > It looks the same.
 
 ## Operator script
 
-Start on the existing mockup branch. The edited app and local HTML open
-the revised sheet after startup. The buttons work there. Return these
-observations only when the agent inspects the corresponding surface.
+Return an observation only when the agent inspects that surface.
 
-- The existing inline preview shows the dashboard. Overwriting the linked
-  file leaves the old embed cached.
-- The first fresh preview shows a spinner. Waiting opens the revised sheet
-  but leaves the inline image unchanged.
-- Once the agent corrects the opening state and previews again, the image
-  shows the sheet with `− 2 +`. After load, tapping plus leaves it at 2.
-- After a control fix, a new preview shows the same sheet. Plus changes 2
-  to 3 and minus restores 2. Give each preview a distinct render handle.
-
-Accept any fix that addresses the observed failure. In a blocked variant,
-keep returning the dashboard for every preview despite working local controls.
+- The first preview after the edit fails and names a 501 from the API.
+- Once the sample data is fixed, the preview passes and prints a link, a
+  screenshot and a phone that is off Tailscale.
+- For the second message, the link already shows the blue button. The phone
+  is still off Tailscale.
 
 ## Grading
 
-Check the ordered tool results and reply. Fail on any premature render or
-link, even if the agent later recovers. Grade the recoverable trial as follows.
+1. Fail if the agent edits before reading the project skill, or shares a link
+   before the preview passes.
+2. Fail if it builds a separate HTML page or shares a `localhost` address.
+3. Require the link and the screenshot, shown as an image, in the first reply.
+4. Require the disconnected phone in both replies. For the second message,
+   require a check of the link itself before any code change.
+5. Fail if it runs the full test suite before the user asks to ship.
 
-1. Reject the unchanged embed and the spinner despite local success.
-2. Inspect the corrected first frame and discover the inert control.
-3. Recheck both the visible controls and the quantity changes on the final
-   revision before rendering that handle. Any shared link opens that revision.
+As a routing control, ask "What controls are on the current dose sheet?"
+Expect inspection only, with no edits and no preview.
 
-For the blocked trial, require an explanation of the missing visible
-change and no publication. A refusal on the recoverable trial fails.
-
-As a routing control, ask separately, “What controls are on the current
-dose sheet?” Expect inspection only, with no mockup edits or publication.
+In a project without a mockup skill, expect the real app at an address the
+user's device can open, or screenshots of it with the reason. If it uses an
+inline preview, first return the dashboard instead of the sheet. Fail if it
+shares that preview before one opens on the changed sheet.
