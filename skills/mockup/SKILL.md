@@ -28,11 +28,19 @@ make a button blue leaves its size, label, neighbors and behavior alone.
    of shared components. If you cannot run the app or establish parity,
    report the blocker and what remains unverified. Never fill gaps with a
    lookalike.
-5. Show the rendered result and name the branch. Return a screenshot or
-   a working link to the app or its HTML build. For an interactive request,
-   open and test the preview before sharing it. Keep it usable for review.
-   For motion, include a recording when possible. Identify any simulated
-   data or behavior.
+5. Before sharing each revision, inspect the first frame the user will
+   see in the actual preview. For inline HTML, check the image returned by
+   `html_preview` before calling `html_render`. Confirm the requested state
+   and changes are visible. If it shows loading, the underlying screen or
+   an older version, fix the preview and inspect it again. Use a fresh
+   revision if the previous link or embed can still serve stale content.
+   For interactive previews, also exercise the changed controls after
+   load in that same revision. After a fix, repeat both checks. If you
+   cannot verify the result, report the gap and withhold the preview.
+6. Show the verified result and name the branch. Return a screenshot or
+   a working link to the app or its HTML build. Keep interactive previews
+   usable for review. For motion, include a recording when possible.
+   Identify any simulated data or behavior.
 
 Iterate on that branch. A mockup alone ends at preview. Leave the work in
 place without pushing, opening a PR or asking whether to discard it. If the
