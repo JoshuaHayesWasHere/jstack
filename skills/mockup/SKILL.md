@@ -23,11 +23,12 @@ before you start. Its commands replace any preview setup you would write.
 2. Run the project's preview before editing, in the state the user
    described. Keep that screenshot as "before".
 3. Edit the real components and styles as code you would ship.
-4. Run the preview again. Its own check must pass. Look at the screenshot:
-   it must show the requested change, not a loading screen or an older
-   version. Compare it with "before" and fix unrelated differences. Try each
-   changed control at the link you will share, not at a copy. After any fix,
-   repeat this step. If you cannot verify the change, say so and hold the link.
+4. Run the preview again. Its own check must pass. Open what you will share,
+   not a copy, and look at the first screen the user will see. It must show
+   the requested change or the screen that leads to it, not a loading state or
+   an older version. Try each changed control there. Compare the screenshot
+   with "before" and fix unrelated differences. After any fix, repeat this
+   step. If you cannot verify the change, say so and hold the link.
 5. Reply with the link, the screenshot shown as an image, what changed and
    what you did not check, such as a real phone. Name other screens the change
    also reaches. Pass on any warning the preview printed. Add a video only for
@@ -36,8 +37,9 @@ before you start. Its commands replace any preview setup you would write.
 For a small, exact edit such as wording, color or spacing, before and after
 screenshots are enough. Send the link too when there is one.
 
-For each revision repeat steps 3 to 5 and send the same link. Run type checks
-and the full tests when the user asks to ship, not on each revision.
+For each revision repeat steps 3 to 5 and send the same link. Use a new one if
+the old link or embed can still show the previous version. Run type checks and
+the full tests when the user asks to ship, not on each revision.
 
 If the project has no mockup skill, run the app and share a link the user's
 device can open, never `localhost`. Suggest adding a project skill once the
