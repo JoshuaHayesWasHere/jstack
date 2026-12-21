@@ -13,7 +13,7 @@ repo=$(cd "$(dirname "$0")" && pwd -P)
 
 skill_dirs=("$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.gemini/config/skills")
 agent_dirs=("$HOME/.claude/agents" "$HOME/.cursor/agents")
-profiles=("$HOME/.claude_prime")
+profile="$HOME/.claudius"
 
 run() { [ "$dry" -eq 1 ] || "$@"; }
 say() { if [ "$dry" -eq 1 ]; then echo "would: $*"; else echo "$*"; fi; }
@@ -56,12 +56,11 @@ if [ ! -e "$repo/settings.json" ]; then
     say "copied  settings.example.json to settings.json (edit it)"
 fi
 link "$repo/settings.json" "$HOME/.claude/settings.json"
-for p in "${profiles[@]}"; do
-    [ -d "$p" ] || continue
-    link "$HOME/.claude/settings.json" "$p/settings.json"
-    link "$HOME/.claude/skills" "$p/skills"
-    link "$HOME/.claude/agents" "$p/agents"
-done
+if [ -d "$profile" ]; then
+    link "$HOME/.claude/settings.json" "$profile/settings.json"
+    link "$HOME/.claude/skills" "$profile/skills"
+    link "$HOME/.claude/agents" "$profile/agents"
+fi
 
 for d in "${skill_dirs[@]}"; do
     prune "$d" skills

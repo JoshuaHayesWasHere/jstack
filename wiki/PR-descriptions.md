@@ -48,7 +48,8 @@ If the repository asks for attribution, end with the public model and harness na
 
 ## Evidence
 
-- Link to the before and after screenshots or recordings under `## Verification`. Publish only with explicit permission for the destination and contents.
+- Link to the before and after screenshots or recordings under `## Verification`. Authorization to deliver the PR covers uploading safe screenshots to the repository's designated host and linking them without asking again. Recordings still require explicit permission for the destination and contents.
+- Before uploading, inspect screenshots for private details and secrets. Recapture or redact sensitive content and check again. Anyone with the link can view a secret GitHub gist. Keep evidence local and report the gap if it cannot be shared safely or lacks an authorized destination.
 - The agent captures evidence from the real app at the final head commit. If a later push changes what the evidence shows, the agent captures it again and updates the description.
 - Images and videos go to hosting that GitHub can reach, never into the repository. The usual host is a secret gist, with each file linked at a URL pinned to the gist commit.
 - When the harness preview window cannot be captured, the agent uses headless Playwright with saved storage state.

@@ -20,7 +20,7 @@ For an open PR only the delivery owner may correct confirmed CI failures, confli
 
 ## 2. Start reviewer
 
-Use one fresh read-only reviewer per round. Follow `~/repos/jstack/docs/models.md` for routing and effort. An explicit model or named loop overrides the reviewer seat. Resolve the latest matching family through capabilities unless a version was specified. Default to the review-loop reviewer seat, then Opus 5.5 high if missing. Never silently substitute.
+Use one fresh read-only reviewer per round. Follow `~/repos/jstack/docs/models.md` for routing and effort. An explicit model or named loop overrides the reviewer seat. Resolve the latest matching family through capabilities unless a version was specified. Default to the review-loop reviewer seat, then GPT-6.3 Astra high if missing. Never silently substitute.
 
 For T3 GitHub publication the owner starts a fresh `delegate_task` with role review and a unique request ID every round. Title it `Review <change> · round N`. The status check needs its child thread. For other T3 reviews use native routing when eligible. Save task and child IDs before waiting. After interruption reconcile the child, revision, scope, base and model before continuing. Never count a missing result as a round. Elsewhere use a supported native reviewer. Never nest reviews, edit during review or poll. On transport failure confirm the prior worker stopped before retrying. Missing verdicts grant no approval and trigger no code changes.
 
