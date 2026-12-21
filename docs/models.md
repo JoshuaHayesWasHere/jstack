@@ -4,7 +4,7 @@ One line per role. Skills that read `pstack-models.mdc` read this file
 instead. Delete a line to fall back to the skill's default. Edit by hand.
 
 A value is `<provider>/<model> <effort>`. Providers are the T3 Code provider
-instances: `claude` (Claude Code), `codex` (Codex), `cursor` (Cursor),
+instances: `claudeAgent` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 `antigravity` (Antigravity).
 `inherit-parent` runs the role on the parent chat's model.
 
@@ -16,7 +16,7 @@ In T3, use `delegate_task` for GitHub publication reviews, background work, a se
 user-specified settings or a request for `delegate_task` by name. Check
 `orchestrator_capabilities` once per thread. For remaining cases follow these rules.
 
-1. If the seat's provider is the harness you are running in (`claude/` in
+1. If the seat's provider is the harness you are running in (`claudeAgent/` in
    Claude Code, `codex/` in Codex, `cursor/` in Cursor, `antigravity/` in
    Antigravity), spawn a native
    subagent with that model and effort, mapped by your harness file in
@@ -31,17 +31,17 @@ user-specified settings or a request for `delegate_task` by name. Check
 ```
 # defaults: 3
 # budget: standard (high)
-feature, refactoring: codex/gpt-6.3-astra medium
-bug-fix: codex/gpt-6.3-astra medium
-perf-issue: codex/gpt-6.3-astra medium
-hillclimb: codex/gpt-6.3-astra medium
-judgment and prose: antigravity/gemini-4-neon medium
-arena runners: codex/gpt-6.3-astra medium, codex/gpt-6.3-astra medium, codex/gpt-6.3-astra medium
-arena cross-judge pool: antigravity/gemini-4-neon medium, codex/gpt-6.2-sol medium, claude/claude-opus-5-5 medium
-swarm workers: codex/gpt-6.3-astra medium
-interrogate reviewers: claude/claude-sonnet-5-5 high, antigravity/gemini-4-carbon medium, antigravity/gemini-4-neon medium
-council: claude/claude-opus-5-5 high, antigravity/gemini-4-neon high, claude/claude-fable-5-2 high
-review-loop reviewer: claude/claude-opus-5-5 high
+feature, refactoring: claudeAgent/claude-opus-5-6 medium
+bug-fix: claudeAgent/claude-opus-5-6 medium
+perf-issue: claudeAgent/claude-opus-5-6 medium
+hillclimb: claudeAgent/claude-opus-5-6 medium
+judgment and prose: antigravity/gemini-4-neon xhigh
+arena runners: claudeAgent/claude-opus-5-6 medium, claudeAgent/claude-opus-5-6 medium, claudeAgent/claude-opus-5-6 medium
+arena cross-judge pool: antigravity/gemini-4-neon medium, codex/gpt-6.2-sol medium, claudeAgent/claude-opus-5-5 medium
+swarm workers: claudeAgent/claude-opus-5-6 medium
+interrogate reviewers: claudeAgent/claude-sonnet-5-5 high, antigravity/gemini-4-carbon medium, antigravity/gemini-4-neon medium
+council: codex/gpt-6.3-astra high, antigravity/gemini-4-neon high, antigravity/gemini-4-neon high, claudeAgent/claude-sonnet-5-6 high, claudeAgent/claude-sonnet-5-6 high
+review-loop reviewer: codex/gpt-6.3-astra high
 ```
 
 The cross-judge pool lists a non-Claude seat first, because Arena's judge

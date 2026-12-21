@@ -65,7 +65,7 @@ These are the original import points. Later selective ports use these revisions.
 - Playbooks: Cursor names replaced (`/loop`, the control skill, model slugs,
   transcript paths, `create-skill`), and mode handoffs added.
 - `arena`, `swarm`, `interrogate` (through arena), `council`, and `review-loop`
-  (adapted from upstream `sol-loop` to be model-agnostic, defaulting to Claude Opus 5.5 via `docs/models.md`)
+  (adapted from upstream `sol-loop` to be model-agnostic, defaulting to GPT-6.3 Astra via `docs/models.md`)
   read their seats from `docs/models.md`, with cross-provider seats through T3
   Code's `delegate_task`.
 - `scripts/worktree-audit.sh` searches Claude Code, Codex, Cursor, and
