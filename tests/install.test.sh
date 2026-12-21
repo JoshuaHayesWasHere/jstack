@@ -37,9 +37,13 @@ out=$(install --dry-run)
 check "a dry run only says what it would do" only_would "$out"
 check "a dry run creates nothing" not test -e "$HOME/.claude"
 check "a dry run copies no settings" not test -e "$repo/settings.json"
+mkdir -p "$HOME/.claudius"
 
 install >/dev/null
 check "skills are linked" test -L "$HOME/.claude/skills/full-send"
+for entry in settings.json skills agents; do
+    check "Claude profile shares $entry" test "$HOME/.claudius/$entry" -ef "$HOME/.claude/$entry"
+done
 check "Antigravity gets the skills" test -L "$HOME/.gemini/config/skills/full-send"
 check "Claude gets both hooks" test "$(hook_count "$HOME/.claude/settings.json")" = 2
 check "Codex gets both hooks" test "$(hook_count "$HOME/.codex/hooks.json")" = 2
