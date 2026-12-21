@@ -65,7 +65,7 @@ Decide what to build before you build it.
 | [`figure-it-out`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/figure-it-out/SKILL.md) | Typed | Builds a verifiable plan when no playbook fits. | pstack |
 | [`sharpen`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/sharpen/SKILL.md) | Typed | Rewrites your prompt to ask for more depth: what an expert would also do, the material they would start from, and how to check the result. It does not do the task. | pstack |
 | [`in-your-own-words`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/in-your-own-words/SKILL.md) | Typed | Restates your goal and the problem behind it before any work starts. | pstack |
-| [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Compares ownership, caller knowledge and migration costs for hard-to-reverse designs. | pstack |
+| [`architect`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/architect/SKILL.md) | Typed | Compares ownership, caller knowledge and migration costs for hard-to-reverse designs. Writes the brief when another agent will build the design. | pstack |
 | [`statechart`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/statechart/SKILL.md) | Typed | Checks a TLA+ model of a system that moves between states and draws it as a Mermaid statechart. Shows the shortest path to each state that breaks a rule. | pstack |
 | [`mockup`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/mockup/SKILL.md) | Automatic | Shows a requested change in the real app and keeps the feature branch for follow-up work. | jstack |
 
