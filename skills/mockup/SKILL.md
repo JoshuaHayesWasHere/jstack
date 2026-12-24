@@ -41,7 +41,7 @@ screenshots are enough. Send the link too when there is one.
 
 For each revision repeat steps 3 to 5 and send the same link. Use a new one if
 the old link or embed can still show the previous version. Run type checks and
-the full tests when the user asks to ship, not on each revision.
+the affected tests when the user asks to ship, not on each revision.
 
 If the project has no mockup skill, run the app and share a link the user's
 device can open, never `localhost`. Suggest adding a project skill once the

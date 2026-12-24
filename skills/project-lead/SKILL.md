@@ -27,6 +27,7 @@ When only waiting remains, end your turn. Never poll.
 - **Flat team:** Take exact models and effort from `~/repos/jstack/docs/models.md`. Run only as many builders as there are independent slices, capped at 12 parallel workers and reviewers.
 - **Contracts first:** assign one builder to land shared types and contracts as their own PR. Once it merges, branch the other builders from the updated default branch. Later contract changes need your approval and their own PR.
 - **No overlap:** give each builder its own worktree and explicit writable paths. Builders ask you before writing outside them.
+- **One measurer per machine:** builders may look for performance wins in parallel, but you assign who measures, one at a time, following **benchmark-checklist**.
 - **Quiet work:** no cross-agent chatter unless blocked, and no acknowledgements. Handoffs contain only the goal, verified state, dead ends not to retry and next step.
 
 ## Builder workflow and merge gate
