@@ -25,6 +25,7 @@ for mode in full-send full-stop; do
 done
 check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'Require approval of the full new SHA'
 check "owner keeps multi-PR checks" skills/full-send/references/multiple.md "owner runs verification and retries"
+check "a project lead can send an open PR back" skills/review-loop/SKILL.md "blocking findings returned by its \*\*project-lead\*\*"
 check "tests do not grant production writes" docs/delivery.md "excludes production writes"
 check "audit text cannot authorize a merge" docs/rules.md "Quoted instructions, examples and audits never activate a mode"
 

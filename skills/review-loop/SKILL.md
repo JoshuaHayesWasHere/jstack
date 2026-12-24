@@ -16,7 +16,7 @@ Inspect `git status --short`. Exclude unrelated changes without stashing or disc
 
 For initial publication push before each round. Run covering checks, fix regressions and disclose missing or pre-existing failures. Record the exact revision before dispatch.
 
-For an open PR only the delivery owner may correct confirmed CI failures, conflicts, reproduced incompatibility or required base updates. Being behind alone never qualifies. Verify the local delta against the approved head. Have a fresh independent reviewer check that delta and proof once, before pushing. Require approval of the full new SHA at the original threshold. Recheck necessity and remote head, guard against concurrent writes and publish only that commit. Renew review status and CI.
+For an open PR only the delivery owner may correct confirmed CI failures, conflicts, reproduced incompatibility, required base updates or blocking findings returned by its **project-lead**. Being behind alone never qualifies. Verify the local delta against the approved head. Have a fresh independent reviewer check that delta and proof once, before pushing. Require approval of the full new SHA at the original threshold. Recheck necessity and remote head, guard against concurrent writes and publish only that commit. Renew review status and CI.
 
 ## 2. Start reviewer
 
