@@ -29,6 +29,8 @@ check "a project lead can send an open PR back" skills/review-loop/SKILL.md "blo
 check "a project lead may run an integration worker" docs/delivery.md "except the integration worker in a \*\*project-lead\*\* run"
 check "a replacement builder never repeats an attempt" docs/delivery.md "Never repeat one"
 check "project-lead builders own their CI" docs/delivery.md "owns its PR under \*\*full-stop\*\*, including pending CI"
+check "an Antigravity project lead finds its tool map" docs/delivery.md "In Antigravity, read \[Project-lead runs\]"
+check "an Antigravity project lead schedules through T3" docs/harness/antigravity.md "schedule_task. with .bindToCurrentThread: true"
 check "several-PR rules defer to a project lead" skills/full-send/references/multiple.md "Project-lead runs"
 check "a replacement builder gets two attempts" docs/delivery.md "the replacement gets two of its own"
 check "local failures count as failed rounds" docs/delivery.md "fails local verification, review, its CI job"
