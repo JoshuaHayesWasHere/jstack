@@ -39,6 +39,7 @@ judgment and prose: antigravity/gemini-4-neon xhigh
 arena runners: claudeAgent/claude-opus-5-6 medium, claudeAgent/claude-opus-5-6 medium, claudeAgent/claude-opus-5-6 medium
 arena cross-judge pool: antigravity/gemini-4-neon medium, codex/gpt-6.2-sol medium, claudeAgent/claude-opus-5-5 medium
 swarm workers: claudeAgent/claude-opus-5-6 medium
+researcher: claudeAgent/claude-sonnet-5-6 high
 interrogate reviewers: claudeAgent/claude-sonnet-5-5 high, antigravity/gemini-4-carbon medium, antigravity/gemini-4-neon medium
 council: codex/gpt-6.3-astra high, antigravity/gemini-4-neon high, antigravity/gemini-4-neon high, claudeAgent/claude-sonnet-5-6 high, claudeAgent/claude-sonnet-5-6 high
 review-loop reviewer: codex/gpt-6.3-astra high

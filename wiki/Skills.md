@@ -120,6 +120,7 @@ Take the change to a pull request and through to merge.
 | [`leaving-pr-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/leaving-pr-comments/SKILL.md) | Older instructions | Keeps feedback private and prevents PR comments, replies and GitHub reviews. | tstack |
 | [`show-me-your-work`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/show-me-your-work/SKILL.md) | Typed | Keeps a TSV log with one row per decision on long or unattended runs, so a reviewer can follow the choices. | pstack |
 | [`t3-workflows`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/t3-workflows/SKILL.md) | Typed | Authors, edits, runs, and debugs durable T3 Code workflows (`~/.t3/workflows/*.ts`). | t3code |
+| [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) | Typed | Leads a long-running project. Assigns all work to builders, reviews their PRs, merges the ones that pass and reports hourly. Typing it authorizes those merges. | jstack |
 
 The delivery owner checks CI and completes the requested handoff or merge.
 

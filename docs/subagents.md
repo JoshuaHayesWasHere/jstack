@@ -11,6 +11,7 @@ Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` 
 - Give every role an explicit model from [models.md](models.md). Code
   playbooks read their own line (`feature, refactoring`, `bug-fix`,
   `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`.
+  Research, exploration, bulk reads and log triage read `researcher`.
   Trivial mechanical edits read `swarm workers`.
 - Only send the [harness map](harness/README.md) for unfamiliar Cursor tools or paths.
 
