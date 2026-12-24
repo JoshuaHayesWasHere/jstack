@@ -21,8 +21,8 @@ a GitHub review, change protection or bypass a check.
 2. For a confirmed transient failure, rerun the affected job once on the same
    SHA and return control to the owner. In T3 use `ci_rerun`.
 3. For a code defect, reproduce it and commit only the correction in an isolated
-   checkout of the failed SHA. Rerun the failing test or command and
-   run the affected tests.
+   checkout of the failed SHA. Run the affected tests once, including the one
+   that failed. If the failure was not a test, rerun the command that failed.
    Keep the commit local. Have an independent reviewer inspect only the delta
    from the failed SHA to this commit, using the original approval threshold.
    Keep the verdict and evidence private. Stop on failed verification, a rejected
