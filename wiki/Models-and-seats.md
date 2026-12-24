@@ -11,7 +11,7 @@ Each value is `<provider>/<model> <effort>`.
 ## How a seat runs
 
 1. If the seat's provider matches the tool you are in, the skill starts a native subagent. A `claudeAgent/` seat runs natively in Claude Code, a `codex/` seat in Codex, and a `cursor/` seat in Cursor. In Antigravity, only a seat on the session's own model and effort runs natively, since its subagents cannot pick either.
-2. Otherwise, in T3 Code, the skill starts the seat with `delegate_task`.
+2. Otherwise, in T3 Code, the skill starts the seat with `delegate_task`. Builders in a [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) run always get their own T3 thread, because a delegate cannot watch its PR.
 3. Outside T3 Code, the seat runs on the current model, and the skill says so.
 4. In T3 the agent reports unavailable seats and asks before substituting.
 

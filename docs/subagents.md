@@ -36,7 +36,7 @@ For unavailable seats follow [Running a seat](models.md#running-a-seat).
 You own every subagent's work. Review the diff and write your own summary. A
 second opinion is the same prompt on another vendor's model.
 
-Keep delivery checks, fixes and retries with their owner. Give a new independent assignment to a fresh
+Keep delivery checks, fixes and retries with their owner. A **project-lead** run replaces the owner after two failed rounds. Give a new independent assignment to a fresh
 subagent with the accepted scope, remaining work, branch, exact revision
 and pointers to relevant evidence. Omit the transcript, superseded decisions
 and instructions for other roles. Resume an existing subagent only when the work

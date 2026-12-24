@@ -16,6 +16,9 @@ In T3, use `delegate_task` for GitHub publication reviews, background work, a se
 user-specified settings or a request for `delegate_task` by name. Check
 `orchestrator_capabilities` once per thread. For remaining cases follow these rules.
 
+Start **project-lead** builders with `t3_thread_launch` in their own worktree, with the
+seat's provider, model and effort. A subagent or delegate cannot watch its PR.
+
 1. If the seat's provider is the harness you are running in (`claudeAgent/` in
    Claude Code, `codex/` in Codex, `cursor/` in Cursor, `antigravity/` in
    Antigravity), spawn a native
