@@ -18,9 +18,9 @@ For initial publication push before each round. Run covering checks, fix regress
 
 For an open PR only the delivery owner may correct confirmed CI failures, conflicts, reproduced incompatibility, required base updates or blocking findings returned by its **project-lead**. Being behind alone never qualifies. Verify the local delta against the approved head. Have a fresh independent reviewer check that delta and proof once, before pushing. Require approval of the full new SHA at the original threshold. Recheck necessity and remote head, guard against concurrent writes and publish only that commit. Renew review status and CI.
 
-### Docs-only changes
+### Docs-only PRs
 
-When every changed line is documentation for people, such as a README, a guide or a wiki page, run one review round. Ask only whether the text is true, matches the code and has working links. Leave nits. Run another round only to approve a fix for a blocker or should, and limit it to that fix. Instructions agents follow (skills, playbooks, the docs they read, AGENTS.md and CLAUDE.md), code, configuration and generated files take the full loop.
+When delivering a PR whose every changed line is documentation for people, such as a README, a guide or a wiki page, run one review round. Ask only whether the text is true, matches the code and has working links. Leave nits. Run another round only when the current head lacks a valid approval, and limit it to disputes and what changed. A review the user asks for by name takes the full loop. Instructions agents follow (skills, playbooks, the docs they read, AGENTS.md and CLAUDE.md), code, configuration and generated files take the full loop.
 
 ## 2. Start reviewer
 
