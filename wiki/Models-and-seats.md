@@ -14,7 +14,7 @@ Builders in a [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob
 
 Every other seat follows the first step that applies.
 
-1. In T3 Code, GitHub publication reviews, background work, a separate checkout and settings you asked for start with `delegate_task`, whatever the provider.
+1. In T3 Code, GitHub publication reviews, background work, a separate checkout, settings you asked for and requests for `delegate_task` by name start with `delegate_task`, whatever the provider.
 2. If the seat's provider matches the tool you are in, the skill starts a native subagent. A `claudeAgent/` seat runs natively in Claude Code, a `codex/` seat in Codex, and a `cursor/` seat in Cursor. In Antigravity, only a seat on the session's own model and effort runs natively, since its subagents cannot pick either.
 3. Otherwise, in T3 Code, the skill starts the seat with `delegate_task`.
 4. Outside T3 Code, the seat runs on the current model, and the skill says so.
@@ -26,7 +26,7 @@ In T3 the agent reports unavailable seats and asks before substituting.
 flowchart TD
     seat("A skill fills a seat") --> lead{"Builder in a project-lead run?"}
     lead -->|Yes| thread("Start its own T3 thread")
-    lead -->|No| must{"In T3 Code, and a publication review, background work, separate checkout or your settings?"}
+    lead -->|No| must{"In T3 Code, and a publication review, background work, separate checkout, your settings or delegate_task by name?"}
     must -->|Yes| delegate("Start the seat with delegate_task")
     must -->|No| match{"Seat provider matches your tool?"}
     match -->|Yes| native("Start a native subagent")
