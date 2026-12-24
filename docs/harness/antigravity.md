@@ -45,10 +45,32 @@ value the tool schema rejects.
 | `.cursor/rules/*.mdc`, always-applied rules | `AGENTS.md` or `GEMINI.md`, and `~/.gemini/AGENTS.md` for every project. |
 | Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.gemini/antigravity-cli/conversations/<id>.db`, one SQLite file per conversation, with its files in `~/.gemini/antigravity-cli/brain/<id>/`. Find this workspace's with `rg -l --binary <workspace path>`, and read only those. |
 
+## Project-lead runs
+
+Lead a **project-lead** run from a T3 Code thread. The lead's own model does not
+change the seats in [`docs/models.md`](../models.md). In a run, the table below
+overrides the Tools, Subagent fields and Models tables above.
+
+T3 Code loads most of its tools on demand. Find one with its `tool_search` and
+run it with its `tool_call`. Only call a tool missing after searching for its
+exact name.
+
+| The skill needs | Use | Never |
+| --- | --- | --- |
+| A builder | `t3_thread_launch`. Typing `/project-lead` is the user's request for these threads. | `invoke_subagent`, `swarm`, `run_workflow` |
+| A researcher, reviewer or integration worker | `delegate_task` | `swarm`, even for the `swarm workers` seat |
+| The hourly automation | `schedule_task` with `bindToCurrentThread: true` | The built-in `automation` skill or `schedule` tool. Its automations start disabled and open a fresh conversation. |
+| Your thread ID, for builder briefs | `parentThreadId` from `orchestrator_capabilities` | |
+
+If `t3_thread_launch` or `schedule_task` is missing, stop and tell the user the
+run needs T3 Code.
+
 ## Cursor-only features
 
 Antigravity has no Cursor Automations, Bugbot, or cloud agents. When a step
 needs one, write `Skipped in Antigravity: <step>. <reason>.` and go on. Keep PR feedback private.
+T3 Code's `schedule_task` is not a Cursor Automation, so never skip a step that
+asks for a T3 automation.
 
 Antigravity has its own `swarm` tool. "The **swarm** skill" means
 `~/repos/jstack/skills/swarm/SKILL.md`, never that tool.

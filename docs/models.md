@@ -14,7 +14,8 @@ Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising 
 
 Start **project-lead** builders with `t3_thread_launch` in their own worktree, with the
 seat's provider, model and effort. A subagent or delegate cannot watch its PR. This
-comes before every rule below and every table in `docs/harness/`.
+comes before every rule below and every table in `docs/harness/`. A lead in Antigravity
+first reads "Project-lead runs" in `docs/harness/antigravity.md`.
 
 For any other seat in T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
 user-specified settings or a request for `delegate_task` by name. Check
