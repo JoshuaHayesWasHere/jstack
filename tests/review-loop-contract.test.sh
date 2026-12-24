@@ -30,6 +30,7 @@ check "a project lead may run an integration worker" docs/delivery.md "except th
 check "a replacement builder never repeats an attempt" docs/delivery.md "Never repeat one"
 check "project-lead builders own their CI" docs/delivery.md "owns its PR under \*\*full-stop\*\*, including pending CI"
 check "an Antigravity project lead finds its tool map" docs/delivery.md "In Antigravity, read \[Project-lead runs\]"
+check "the skill leads an Antigravity lead to its tool map" docs/models.md "A lead in Antigravity"
 check "an Antigravity project lead schedules through T3" docs/harness/antigravity.md "schedule_task. with .bindToCurrentThread: true"
 check "several-PR rules defer to a project lead" skills/full-send/references/multiple.md "Project-lead runs"
 check "a replacement builder gets two attempts" docs/delivery.md "the replacement gets two of its own"

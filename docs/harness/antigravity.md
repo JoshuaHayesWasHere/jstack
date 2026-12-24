@@ -48,7 +48,8 @@ value the tool schema rejects.
 ## Project-lead runs
 
 Lead a **project-lead** run from a T3 Code thread. The lead's own model does not
-change the seats in [`docs/models.md`](../models.md).
+change the seats in [`docs/models.md`](../models.md). In a run, the table below
+overrides the Tools, Subagent fields and Models tables above.
 
 T3 Code loads most of its tools on demand. Find one with its `tool_search` and
 run it with its `tool_call`. Only call a tool missing after searching for its
