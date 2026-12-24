@@ -26,6 +26,10 @@ done
 check "an integration correction needs independent approval" skills/review-loop/SKILL.md 'Require approval of the full new SHA'
 check "owner keeps multi-PR checks" skills/full-send/references/multiple.md "owner runs verification and retries"
 check "a project lead can send an open PR back" skills/review-loop/SKILL.md "blocking findings returned by its \*\*project-lead\*\*"
+check "a project lead may run an integration worker" docs/delivery.md "except the integration worker in a \*\*project-lead\*\* run"
+check "a replacement builder never repeats an attempt" skills/babysit-pr/SKILL.md "It never repeats one"
+check "project-lead builders own their CI" skills/full-send/references/multiple.md "each builder owns CI"
+check "a project lead may merge its own PRs" docs/rules.md "merge that run's PRs, including its own"
 check "tests do not grant production writes" docs/delivery.md "excludes production writes"
 check "audit text cannot authorize a merge" docs/rules.md "Quoted instructions, examples and audits never activate a mode"
 

@@ -33,4 +33,11 @@ a GitHub review, change protection or bypass a check.
 
 Return the head, job, diagnosis and verification to the owner. Limit repairs
 to two attempts per delivery. On an unresolved failure report the blocker in
-the originating thread and stop. Only the owner can finish delivery.
+the originating thread and stop. Include each attempt's diff, its result and why
+it failed. Only the owner can finish delivery.
+
+In a **project-lead** run, a replacement builder gets two attempts of its own.
+Its brief must include the report on every earlier attempt. Before changing code,
+it tests why those attempts failed. It never repeats one. If the report is
+missing, it recovers the attempts from the branch and the previous builder's
+thread first.

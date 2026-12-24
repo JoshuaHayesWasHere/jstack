@@ -1,6 +1,6 @@
 # Shared delivery steps
 
-The active mode controls merging. The owner runs checks and retries in this thread. Never start a verification thread or workflow. Start at the first unfinished step.
+The active mode controls merging. The owner runs checks and retries in this thread. Never start a verification thread or workflow, except the integration worker in a **project-lead** run. Start at the first unfinished step.
 
 1. **Locate the work.** Check the checkout, diff, branch, owner, remote head, PR and evidence. Coordinators pass the mode to one owner. Continue active or paused runs with that owner. Reconcile interrupted workers and late pushes before retrying. Preserve unrelated work. Keep local changes and settled decisions. For an old PR use **modernize** to check continued relevance before updating. For an explicit transfer apply **takeover** once before resuming. Existing approved work goes straight to remaining gates. Implement an approved design only once.
 2. **Route.** Leave existing PRs, deployments and multi-PR coordination with their owner. For several PRs follow [coordination](../skills/full-send/references/multiple.md). Commit and push only to this task's branch. Create one before editing on the default branch. Run the matching playbook up to **Opening a PR**, then **no-comments** before review.

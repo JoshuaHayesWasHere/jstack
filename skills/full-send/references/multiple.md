@@ -8,7 +8,8 @@ Stack only dependent changes. Land parents first. After each merge, confirm the 
   branch for independent changes.
 - **After review and verification**, have the owner open it with `file-pr`.
   You own delivery. Check CI on the current head and invoke `babysit-pr` only for
-  a failed job. A delegated child never watches or merges a PR. Keep all
+  a failed job. In a **project-lead** run, each builder owns CI
+  for its PR and the lead does not repair it. A delegated child never watches or merges a PR. Keep all
   feedback private. Merge each authorized PR when its dependencies have landed and its own gate passes.
 - **Each owner runs verification and retries in the owning thread.** Reuse matching evidence. Delegate independent review only.
   Recheck affected behavior after a fix. Every new head needs approval.
