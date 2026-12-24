@@ -12,12 +12,13 @@ instances: `claudeAgent` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 
 Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising it for a difficult task.
 
-In T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
+Start **project-lead** builders with `t3_thread_launch` in their own worktree, with the
+seat's provider, model and effort. A subagent or delegate cannot watch its PR. This
+comes before every rule below and every table in `docs/harness/`.
+
+For any other seat in T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
 user-specified settings or a request for `delegate_task` by name. Check
 `orchestrator_capabilities` once per thread. For remaining cases follow these rules.
-
-Start **project-lead** builders with `t3_thread_launch` in their own worktree, with the
-seat's provider, model and effort. A subagent or delegate cannot watch its PR.
 
 1. If the seat's provider is the harness you are running in (`claudeAgent/` in
    Claude Code, `codex/` in Codex, `cursor/` in Cursor, `antigravity/` in

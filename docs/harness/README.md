@@ -29,4 +29,4 @@ For Cursor tools and paths in pstack skills, use the mappings below and the adap
 
 ## Models from other vendors
 
-See "Running a seat" in [`docs/models.md`](../models.md).
+See "Running a seat" in [`docs/models.md`](../models.md). Its **project-lead** builder and required `delegate_task` cases come before the model tables in the harness files.

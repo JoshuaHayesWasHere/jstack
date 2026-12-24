@@ -48,8 +48,8 @@ for suite in tests/*.test.sh; do bash "$suite" || exit 1; done
 ## Models and harnesses
 
 - [`docs/models.md`](docs/models.md): which model fills each role and panel
-  seat. Edit it by hand. Non-Claude seats run through T3 Code's
-  `delegate_task`.
+  seat. Edit it by hand. Its "Running a seat" section says
+  how each seat starts.
 - [`docs/rules.md`](docs/rules.md): the modes' shared rules, principles
   index, and which playbooks each mode runs.
 - [Shared delivery](docs/delivery.md) covers proof, review and readiness for both PR modes.

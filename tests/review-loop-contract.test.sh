@@ -35,6 +35,10 @@ check "local failures count as failed rounds" docs/delivery.md "fails local veri
 check "a brief tells a builder it has a lead" docs/worker.md "names a lead.s thread ID"
 check "resuming restores the scheduled wake" playbooks/session-pickup.md "restore the scheduled wake"
 check "project-lead builders get their own threads" docs/models.md "builders with .t3_thread_launch"
+if (( $(grep -n 't3_thread_launch' docs/models.md | head -1 | cut -d: -f1) > $(grep -n 'use `delegate_task`' docs/models.md | head -1 | cut -d: -f1) )); then
+    echo "FAIL the project-lead builder rule must come before delegate_task routing"
+    fails=$((fails + 1))
+fi
 check "a replacement keeps the original PR" skills/takeover/SKILL.md "continue on the original branch and PR"
 check "a project lead may merge its own PRs" docs/rules.md "merge that run's PRs, including its own"
 check "tests do not grant production writes" docs/delivery.md "excludes production writes"
