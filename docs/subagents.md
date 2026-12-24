@@ -20,7 +20,7 @@ Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` 
 For coding and fixes, keep the configured model and effort
 unless the user specifies otherwise.
 
-For other roles, keep the configured model. Raise effort one step, up to
+For **project-lead** assignments use the exact effort in models.md. For other roles, keep the configured model. Raise effort one step, up to
 `xhigh`, for the hardest or subtlest work. Lower one
 step for judgment, and two or more for routine work. No role runs above
 `xhigh`.

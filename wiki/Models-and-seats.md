@@ -10,15 +10,19 @@ Each value is `<provider>/<model> <effort>`.
 
 ## How a seat runs
 
+Builders in a [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) run always get their own T3 thread, because a subagent or delegate cannot watch its PR. Every other seat follows these steps.
+
 1. If the seat's provider matches the tool you are in, the skill starts a native subagent. A `claudeAgent/` seat runs natively in Claude Code, a `codex/` seat in Codex, and a `cursor/` seat in Cursor. In Antigravity, only a seat on the session's own model and effort runs natively, since its subagents cannot pick either.
-2. Otherwise, in T3 Code, the skill starts the seat with `delegate_task`. Builders in a [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) run always get their own T3 thread, because a delegate cannot watch its PR.
+2. Otherwise, in T3 Code, the skill starts the seat with `delegate_task`.
 3. Outside T3 Code, the seat runs on the current model, and the skill says so.
 4. In T3 the agent reports unavailable seats and asks before substituting.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    seat("A skill fills a seat") --> match{"Seat provider matches your tool?"}
+    seat("A skill fills a seat") --> lead{"Builder in a project-lead run?"}
+    lead -->|Yes| thread("Start its own T3 thread")
+    lead -->|No| match{"Seat provider matches your tool?"}
     match -->|Yes| native("Start a native subagent")
     match -->|No| t3{"In T3 Code?"}
     t3 -->|Yes| delegate("Start the seat with delegate_task")

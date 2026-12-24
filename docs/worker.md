@@ -1,5 +1,8 @@
 # Worker rules
 
+If your brief names a lead's thread ID and grants you a branch, you are a **project-lead** builder. Follow
+"Project-lead runs" in `~/repos/jstack/docs/delivery.md`.
+
 If you are a subagent or a **project-lead** builder reading this, these hold for every task, even where your
 brief does not repeat them. Your brief overrides one only when it says so in
 so many words. The operator is the person the whole run works for, not the

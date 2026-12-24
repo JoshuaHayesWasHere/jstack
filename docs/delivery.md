@@ -19,10 +19,11 @@ Require proof and independent approval covering the current head. All repository
 
 ## Project-lead runs
 
-These apply only when the user typed `/project-lead`. They never loosen the readiness gate.
+These apply in a run the user started by typing `/project-lead`, or `$project-lead` in Codex. A brief that names a lead's thread ID and grants you a branch makes you a builder in that run. They never loosen the readiness gate.
 
-- **Lead.** It is the active mode and delivery owner for its own PRs, including their independent review and CI. It may merge only this run's PRs.
+- **Lead.** It is the active mode and delivery owner for its own PRs, including their independent review and CI. It may merge only this run's PRs. It reports a blocker in its thread and carries on with other work instead of waiting on the question tool.
 - **Builder.** It runs in a top-level thread and owns its PR under **full-stop**, including pending CI and failed jobs. The lead's thread is its parent. Send the lead anything a step says to ask, report or escalate to the user, the parent or the originating thread. Never use the question tool.
-- **Failed rounds.** Count a fix to the open PR that fails its CI job, its review or the lead's recheck. Private review rounds before the PR opens and reruns of a transient failure do not count.
-- **Replacement.** The lead's brief is the explicit transfer. It lets the replacement continue on the same branch and PR. After two failed rounds the replacement is also the fresh worker that tests the failed premise. It follows the replacement rules in **babysit-pr** for every kind of failed round.
-- **After a merge.** The lead checks default-branch CI before its next merge and on every wake. The integration worker uses the `swarm workers` seat and only reports. Builders do not wait for it. The lead assigns any failure as new work and merges nothing that depends on the broken part until it is fixed.
+- **Failed rounds.** Count each attempted fix to the open PR that fails local verification, review, its CI job or the lead's recheck. CI repair attempts use this same count. Private review rounds before the PR opens and reruns of a transient failure do not count. After two, stop and send the lead each attempt's diff, its result and why it failed.
+- **Replacement.** The lead's brief is the explicit transfer and includes the report on every earlier attempt. Continue on the same branch and PR. After two failed rounds the replacement gets two of its own, and it is the fresh worker that tests the failed premise. One that replaces an owner that stopped earlier continues its count. Before changing code, test why the earlier attempts failed. Never repeat one. If the report is missing, first recover the attempts from the branch and the previous builder's thread.
+- **After a merge.** The lead checks default-branch CI before its next merge, on every wake and before finishing. The integration worker uses the `swarm workers` seat and only reports. Builders do not wait for it. The lead assigns any failure as new work and merges nothing that depends on the broken part until it is fixed.
+- **Pause and resume.** Use the **pause-safely** and **session-pickup** playbooks. The lead also tells its builders to pause or resume.
