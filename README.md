@@ -35,7 +35,7 @@ relative path. jstack has three layers:
 | [Hypothesize](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#hypothesize) | `swarm`, `arena` |
 | [Prove](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#prove) | `blast-radius`, `benchmark-checklist`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` |
 | [Review](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#review) | `review-loop`, `no-prose`, `council`, `interrogate`, `no-comments` |
-| [Ship](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#ship) | `modernize`, `takeover`, `file-pr`, `babysit-pr`, `leaving-pr-comments`, `show-me-your-work`, `t3-workflows` |
+| [Ship](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#ship) | `modernize`, `takeover`, `file-pr`, `babysit-pr`, `leaving-pr-comments`, `show-me-your-work`, `t3-workflows`, `project-lead` |
 | [Write](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#write) | `technical-writing`, `unslop`, `bro` |
 | [Learn](https://github.com/JoshuaHayesWasHere/jstack/wiki/Skills#learn) | `reflect`, `correct` |
 
@@ -48,8 +48,8 @@ for suite in tests/*.test.sh; do bash "$suite" || exit 1; done
 ## Models and harnesses
 
 - [`docs/models.md`](docs/models.md): which model fills each role and panel
-  seat. Edit it by hand. Non-Claude seats run through T3 Code's
-  `delegate_task`.
+  seat. Edit it by hand. Its "Running a seat" section says
+  how each seat starts.
 - [`docs/rules.md`](docs/rules.md): the modes' shared rules, principles
   index, and which playbooks each mode runs.
 - [Shared delivery](docs/delivery.md) covers proof, review and readiness for both PR modes.

@@ -33,4 +33,6 @@ a GitHub review, change protection or bypass a check.
 
 Return the head, job, diagnosis and verification to the owner. Limit repairs
 to two attempts per delivery. On an unresolved failure report the blocker in
-the originating thread and stop. Only the owner can finish delivery.
+the originating thread and stop. Only the owner can finish delivery. In a
+**project-lead** run, count attempts and replace the owner as "Project-lead runs"
+in `~/repos/jstack/docs/delivery.md` says.

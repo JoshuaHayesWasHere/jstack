@@ -59,6 +59,6 @@ If the repository asks for attribution, end with the public model and harness na
 - The agent checks the title, the body, quotes, and attachments for secrets and private details, such as a private email address or a machine hostname.
 - The agent also looks at every screenshot for those details, including window titles, terminal prompts, and file paths.
 - The agent writes the body to a file and passes it with `--body-file`.
-- The agent pushes the branch and finishes all review rounds and verification before opening a ready PR. Only confirmed CI failures and necessary integration updates permit corrections after opening. Each correction needs fresh independent approval before the owner pushes it. Review feedback stays in chat.
+- The agent pushes the branch and finishes all review rounds and verification before opening a ready PR. Only confirmed CI failures, necessary integration updates and blocking findings from a [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) permit corrections after opening. Each correction needs fresh independent approval before the owner pushes it. Review feedback stays in chat.
 - When the GraphQL rate limit is used up, the agent opens the PR through the REST API.
 - The agent keeps feedback in chat. It never posts comments, replies or GitHub reviews.

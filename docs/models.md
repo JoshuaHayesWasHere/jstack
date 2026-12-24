@@ -12,7 +12,11 @@ instances: `claudeAgent` (Claude Code), `codex` (Codex), `cursor` (Cursor),
 
 Cap runtime effort at `xhigh`, or `high` for Gemini 4 Carbon, even when raising it for a difficult task.
 
-In T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
+Start **project-lead** builders with `t3_thread_launch` in their own worktree, with the
+seat's provider, model and effort. A subagent or delegate cannot watch its PR. This
+comes before every rule below and every table in `docs/harness/`.
+
+For any other seat in T3, use `delegate_task` for GitHub publication reviews, background work, a separate checkout,
 user-specified settings or a request for `delegate_task` by name. Check
 `orchestrator_capabilities` once per thread. For remaining cases follow these rules.
 
@@ -39,6 +43,7 @@ judgment and prose: antigravity/gemini-4-neon xhigh
 arena runners: claudeAgent/claude-opus-5-6 medium, claudeAgent/claude-opus-5-6 medium, claudeAgent/claude-opus-5-6 medium
 arena cross-judge pool: antigravity/gemini-4-neon medium, codex/gpt-6.2-sol medium, claudeAgent/claude-opus-5-5 medium
 swarm workers: claudeAgent/claude-opus-5-6 medium
+researcher: claudeAgent/claude-sonnet-5-6 high
 interrogate reviewers: claudeAgent/claude-sonnet-5-5 high, antigravity/gemini-4-carbon medium, antigravity/gemini-4-neon medium
 council: codex/gpt-6.3-astra high, antigravity/gemini-4-neon high, antigravity/gemini-4-neon high, claudeAgent/claude-sonnet-5-6 high, claudeAgent/claude-sonnet-5-6 high
 review-loop reviewer: codex/gpt-6.3-astra high

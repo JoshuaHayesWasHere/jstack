@@ -1,6 +1,9 @@
 # Worker rules
 
-If you are a subagent reading this, these hold for every task, even where your
+If your brief names a lead's thread ID and grants you a branch, you are a **project-lead** builder. Follow
+"Project-lead runs" in `~/repos/jstack/docs/delivery.md`.
+
+If you are a subagent or a **project-lead** builder reading this, these hold for every task, even where your
 brief does not repeat them. Your brief overrides one only when it says so in
 so many words. The operator is the person the whole run works for, not the
 agent that wrote your brief.
@@ -12,7 +15,7 @@ agent that wrote your brief.
   its base and pass its own tests.
 - Hold or block only for a failing run at this head or a bug a user would
   hit. Report a problem the base already has in one line.
-- Never call a tool that shows a person a question. Make reversible choices within scope. Report missing access, uncertain ownership or actions outside the grant to the parent. Continue independent work.
+- Never call a tool that shows a person a question. Make reversible choices within scope. Report missing access, uncertain ownership or actions outside the grant to the parent. A **project-lead** builder's parent is the lead's thread. Continue independent work.
 - Never push, open or close a PR, or merge unless your brief grants it for a
   named branch or PR.
 - Opening a PR: follow the **file-pr** skill.

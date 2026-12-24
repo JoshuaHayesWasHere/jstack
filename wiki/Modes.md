@@ -1,4 +1,4 @@
-The three modes read `docs/rules.md` before their first step. PR work defaults to `full-stop`. Only explicit authorization to merge this change selects `full-send`.
+The three modes read `docs/rules.md` before their first step. PR work defaults to `full-stop`. Only explicit authorization to merge this change selects `full-send`. Typing `/project-lead` lets the lead merge that run's PRs, including its own. Its builders stay on `full-stop`.
 
 For a preview of an existing app change, ask for a **mockup**. The agent edits the app on a feature branch, compares the same screen before and after, and returns a screenshot or working preview. The branch stays available for further edits. Only an explicit request to use the prototype skill starts disposable experiments.
 

@@ -2,7 +2,7 @@ An agent that works unattended needs clear limits. A question it asks while you 
 
 ## Each mode grants only what it names
 
-A mode lists what the agent may do without asking. When you request parallel work or an evaluation, the agent can start it without asking again. Workers inherit the task limits. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) may merge this task's PRs. [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) may open a PR but never merge. [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) may never open a PR. These actions need separate authorization in every mode: deploys, deleted data, a force-push to a shared branch, and messages to people outside the run.
+A mode lists what the agent may do without asking. When you request parallel work or an evaluation, the agent can start it without asking again. Workers inherit the task limits. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) may merge this task's PRs. [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) may open a PR but never merge. Typing [`/project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) lets the lead merge that run's PRs, while its builders never merge. [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) may never open a PR. These actions need separate authorization in every mode: deploys, deleted data, a force-push to a shared branch, and messages to people outside the run.
 
 One rule has no exception. No agent may disable, skip, or soft-fail a check to get a green result. A disabled check stops guarding every case, not only the one it blocked.
 
@@ -23,6 +23,8 @@ flowchart TD
     ready --> watch("Parent holds the only watcher on the PR")
     watch --> merge("Parent merges")
 ```
+
+In a `/project-lead` run, each builder has its own thread and watches its own PR. It sends questions and blockers to the lead, and the lead merges.
 
 ## Questions go where you see them
 

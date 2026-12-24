@@ -1,5 +1,7 @@
 # Several PRs
 
+In a **project-lead** run, "Project-lead runs" in `~/repos/jstack/docs/delivery.md` replaces the CI, ownership and post-merge rules below.
+
 Stack only dependent changes. Land parents first. After each merge, confirm the child targets the intended base and recheck the integrated result before proceeding. Stop at the first blocked dependency. Independent PRs can continue.
 
 - **One owner per PR.** Keep existing owners. When authorized, assign an unowned PR

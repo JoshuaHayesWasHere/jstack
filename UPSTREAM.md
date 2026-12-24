@@ -59,6 +59,7 @@ These are the original import points. Later selective ports use these revisions.
 - `architect` adds a section on writing the brief for the agent that builds the design,
   adapted from [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/).
 - `skills/prototype/` is jstack’s mode for exploration on `proto/` branches.
+- `skills/project-lead/` is jstack's own. It runs builders under `full-stop` and merges their PRs.
 - `skills/t3-workflows/` is ported from `pingdotgg/t3code` with `metadata.group:
   Ship` added and em dashes replaced.
 - `review-loop` replaces its fixed 3-round budget with a deterministic 1-10

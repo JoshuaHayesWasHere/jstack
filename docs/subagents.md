@@ -11,6 +11,7 @@ Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` 
 - Give every role an explicit model from [models.md](models.md). Code
   playbooks read their own line (`feature, refactoring`, `bug-fix`,
   `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`.
+  Research, exploration, bulk reads and log triage read `researcher`.
   Trivial mechanical edits read `swarm workers`.
 - Only send the [harness map](harness/README.md) for unfamiliar Cursor tools or paths.
 
@@ -19,7 +20,7 @@ Open each brief with `Read ~/repos/jstack/docs/worker.md before anything else.` 
 For coding and fixes, keep the configured model and effort
 unless the user specifies otherwise.
 
-For other roles, keep the configured model. Raise effort one step, up to
+For **project-lead** assignments use the exact effort in models.md. For other roles, keep the configured model. Raise effort one step, up to
 `xhigh`, for the hardest or subtlest work. Lower one
 step for judgment, and two or more for routine work. No role runs above
 `xhigh`.
@@ -35,7 +36,7 @@ For unavailable seats follow [Running a seat](models.md#running-a-seat).
 You own every subagent's work. Review the diff and write your own summary. A
 second opinion is the same prompt on another vendor's model.
 
-Keep delivery checks, fixes and retries with their owner. Give a new independent assignment to a fresh
+Keep delivery checks, fixes and retries with their owner. A **project-lead** run replaces the owner after two failed rounds. Give a new independent assignment to a fresh
 subagent with the accepted scope, remaining work, branch, exact revision
 and pointers to relevant evidence. Omit the transcript, superseded decisions
 and instructions for other roles. Resume an existing subagent only when the work
