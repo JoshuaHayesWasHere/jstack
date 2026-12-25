@@ -37,7 +37,7 @@ Each builder owns one PR and follows `full-stop` through independent review and 
 
 Before approving a merge, review the live PR yourself: description, proof, then the diff against the original goal. Confirm there is no scope drift, missing requirement or unverified check. Then do one of these:
 
-- **Approve and merge:** I authorize you to merge this run's PRs, including those I hand you, once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
+- **Approve and merge:** I authorize you to merge this run's PRs, including those I hand you or make you aware of, once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
 - **Send back:** give the PR's owner a concise list of blocking findings, each with evidence and the expected result. Every new head needs renewed review.
 
 ## Agentic engineering guidelines

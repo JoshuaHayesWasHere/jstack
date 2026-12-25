@@ -41,7 +41,7 @@ The [session-pickup](https://github.com/JoshuaHayesWasHere/jstack/blob/main/play
 
 ## Shared steps in `full-stop` and `full-send`
 
-Both modes read [delivery.md](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md). For watcher notifications, quota limits and pending or incomplete checks, use the [CI procedure](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/ci.md). For an old PR, use `modernize` to decide whether the goal still applies. Use `takeover` for an explicit transfer of ownership. Neither grants permission to merge, except that work you hand to a `/project-lead` run joins that run.
+Both modes read [delivery.md](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md). For watcher notifications, quota limits and pending or incomplete checks, use the [CI procedure](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/ci.md). For an old PR, use `modernize` to decide whether the goal still applies. Use `takeover` for an explicit transfer of ownership. Neither grants permission to merge, except that work you hand to a project lead or make it aware of joins its run.
 
 1. Pick the playbook.
 2. Finish the change with the playbook's steps. Run [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) on the diff.
