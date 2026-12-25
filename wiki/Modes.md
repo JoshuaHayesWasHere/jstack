@@ -1,4 +1,4 @@
-The three modes read `docs/rules.md` before their first step. PR work defaults to `full-stop`. Only explicit authorization to merge this change selects `full-send`. Typing `/project-lead` lets the lead merge that run's PRs, including its own. Its builders stay on `full-stop`.
+The three modes read `docs/rules.md` before their first step. PR work defaults to `full-stop`. Only explicit authorization to merge this change selects `full-send`. Typing `/project-lead` lets the lead merge that run's PRs, including its own and any existing ones you hand over or make it aware of. Its builders stay on `full-stop`.
 
 For a preview of an existing app change, ask for a **mockup**. The agent edits the app on a feature branch, compares the same screen before and after, and returns a screenshot or working preview. The branch stays available for further edits. Only an explicit request to use the prototype skill starts disposable experiments.
 
@@ -41,7 +41,7 @@ The [session-pickup](https://github.com/JoshuaHayesWasHere/jstack/blob/main/play
 
 ## Shared steps in `full-stop` and `full-send`
 
-Both modes read [delivery.md](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md). For watcher notifications, quota limits and pending or incomplete checks, use the [CI procedure](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/ci.md). For an old PR, use `modernize` to decide whether the goal still applies. Use `takeover` for an explicit transfer of ownership. Neither grants permission to merge.
+Both modes read [delivery.md](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md). For watcher notifications, quota limits and pending or incomplete checks, use the [CI procedure](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/ci.md). For an old PR, use `modernize` to decide whether the goal still applies. Use `takeover` for an explicit transfer of ownership. Neither grants permission to merge, except that work you hand to a project lead or make it aware of joins its run.
 
 1. Pick the playbook.
 2. Finish the change with the playbook's steps. Run [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) on the diff.
