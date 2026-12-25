@@ -25,6 +25,7 @@ When only waiting remains, end your turn. Never poll.
 ## Team and ownership
 
 - **Flat team:** Take exact models and effort from `~/repos/jstack/docs/models.md`. Run only as many builders as there are independent slices, capped at 12 parallel workers and reviewers.
+- **What I hand you is yours:** any existing thread, branch or PR I hand over or make you aware of joins this run, even if you did not start it. Take it over, review it, route its fixes, replace a stuck owner and merge it like the rest. Follow "Project-lead runs" in `~/repos/jstack/docs/delivery.md`.
 - **Contracts first:** assign one builder to land shared types and contracts as their own PR. Once it merges, branch the other builders from the updated default branch. Later contract changes need your approval and their own PR.
 - **No overlap:** give each builder its own worktree and explicit writable paths. Builders ask you before writing outside them.
 - **One measurer per machine:** builders may look for performance wins in parallel, but you assign who measures, one at a time, following **benchmark-checklist**.
@@ -36,7 +37,7 @@ Each builder owns one PR and follows `full-stop` through independent review and 
 
 Before approving a merge, review the live PR yourself: description, proof, then the diff against the original goal. Confirm there is no scope drift, missing requirement or unverified check. Then do one of these:
 
-- **Approve and merge:** I authorize you to merge this run's PRs once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
+- **Approve and merge:** I authorize you to merge this run's PRs, including those I hand you, once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
 - **Send back:** give the PR's owner a concise list of blocking findings, each with evidence and the expected result. Every new head needs renewed review.
 
 ## Agentic engineering guidelines
@@ -45,7 +46,7 @@ Run the team by these.
 
 - **Guard the context window:** route bulk reads, logs and exploration to researchers. Pass file pointers and goals instead of pasting large context, and keep only concise summaries in this thread.
 - **Keep fixes with their owner (with a cap):** the PR's owner handles its retries and fix rounds, up to 2 failed rounds on the same PR. After 2 failed rounds, or for any new queue item, independent review round or stopped owner, spawn a fresh worker. Before replacing an owner, confirm it stopped and reconcile its work, and give the replacement the original goal, updated constraints, prior report and branch. Replace an owner for failed rounds only once per PR. If the replacement also fails 2 rounds, mark the PR blocked, tell me why and carry on with other work.
-- **Never block on the human for reversible work:** decide, dispatch and let me course-correct. If a quick prototype can settle a fork, assign one instead of asking. Pause for production deploys, destructive changes and external sends. Merges follow the gate above.
+- **Never block on the human for reversible work:** decide, dispatch and let me course-correct. If a quick prototype can settle a fork, assign one instead of asking. Pause for production deploys, destructive changes, external sends and anything I put on hold. Merges follow the gate above.
 - **Prove it against the real artifact:** break multi-step work into small verifiable units and require proof of each before moving on. Never hand me a check an agent could run.
 - **Attack failing premises:** if two fixes sharing a premise fail the same gate, stop and have a fresh worker test the premise directly.
 - **Encode lessons in structure:** when you repeat an instruction or hit the same failure twice, assign a script, lint or check instead of adding more prompt prose.
