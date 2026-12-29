@@ -37,6 +37,11 @@ def xdg(variable, default):
     return Path(os.environ.get(variable) or Path.home() / default) / "jstack"
 
 
+GITHUB_REMOTE = re.compile(
+    r"(?:(?:https?|ssh|git)://(?:[^/@]*@)?github\.com(?::\d+)?/|(?:[^/@:]+@)?github\.com:/?)"
+    r"([^/]+/[^/]+?)(?:\.git)?/?",
+    re.I,
+)
 CONFIG = xdg("XDG_CONFIG_HOME", ".config") / "pm-webhooks.json"
 SENT = xdg("XDG_STATE_HOME", ".local/state") / "pm-notify.json"
 
@@ -72,7 +77,7 @@ def current_repo():
         ).stdout.strip()
     except OSError:
         return ""
-    match = re.search(r"(?:^|[/@])github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", origin, re.I)
+    match = GITHUB_REMOTE.fullmatch(origin)
     return match[1] if match else ""
 
 
@@ -80,7 +85,7 @@ def set_key(repo):
     config = load_config()
     entry = find_entry(config, repo)
     if not entry or not entry.get("url"):
-        fail(f"add the webhook url for {repo} to {CONFIG} first")
+        fail(f"that OWNER/REPO has no webhook url in {CONFIG}. Add it first.")
     if sys.stdin.isatty():
         warnings.simplefilter("error", getpass.GetPassWarning)
         try:
@@ -175,8 +180,15 @@ def send(args):
     print(f"sent {message['message_id']}")
 
 
+class Parser(argparse.ArgumentParser):
+    # argparse would quote the bad argument, which could be a misplaced key.
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        fail("bad arguments", 2)
+
+
 def main():
-    parser = argparse.ArgumentParser(prog="pm-notify", description="Message this project's PM.")
+    parser = Parser(prog="pm-notify", description="Message this project's PM.")
     commands = parser.add_subparsers(dest="kind", required=True, metavar="COMMAND")
     for kind in KINDS:
         command = commands.add_parser(kind, help=f"send a {kind} message")

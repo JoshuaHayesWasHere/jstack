@@ -12,7 +12,15 @@ To take the key from a file or a secret prompt instead, add `< "$file"`. The com
 
 ## Add a project
 
-Add the repository and its webhook URL to `~/.config/jstack/pm-webhooks.json`, run `chmod 600` on the file, then add the key.
+Make the private file before you put the URL in it:
+
+```sh
+mkdir -p ~/.config/jstack
+touch ~/.config/jstack/pm-webhooks.json
+chmod 600 ~/.config/jstack/pm-webhooks.json
+```
+
+Add the repository and its webhook URL to that file, then add the key.
 
 ```json
 {

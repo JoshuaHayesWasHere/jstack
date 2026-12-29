@@ -135,6 +135,22 @@ class PmNotify(unittest.TestCase):
         self.assertEqual(self.run_script("done", "x", cwd=self.home), "")
         self.assertEqual(self.server.seen, [])
 
+    def test_matches_only_github_remotes(self):
+        self.configure()
+        for origin in ("ssh://git@github.com:22/acme/web.git", "git@github.com:acme/web.git"):
+            self.run_script("done", "x", cwd=self.checkout(origin))
+        self.assertEqual(len(self.server.seen), 2)
+        for origin in ("https://mirror.example/github.com/acme/web.git", "https://notgithub.com/acme/web"):
+            self.assertEqual(self.run_script("done", "x", cwd=self.checkout(origin)), "")
+        self.assertEqual(len(self.server.seen), 2)
+
+    def test_misplaced_key_is_not_echoed(self):
+        self.configure(key="")
+        for args in ((REPO, KEY), (REPO, "--key", KEY), (REPO, f"--key={KEY}")):
+            self.run_script("set-key", *args, code=2)
+        self.run_script("set-key", KEY, code=1)
+        self.run_script(KEY, code=2)
+
     def test_refuses_a_config_other_users_can_read(self):
         self.configure(mode=0o644)
         self.assertIn("chmod 600", self.run_script("done", "x", code=1))
