@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if (( $# < 3 || $# > 4 )); then
-    echo 'Usage: record-t3 OWNER/REPO BRANCH REVIEW_THREAD' >&2
+    echo 'Usage: record-t3 OWNER/REPO BRANCH REVIEW_THREAD [TARGET]' >&2
     exit 2
 fi
-# Older callers pass a score target as the fourth argument. It changes nothing.
-repo=$1 branch=$2 reviewer=$3
-[[ $repo =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ ]] || { echo "Invalid repository." >&2; exit 2; }
+repo=$1 branch=$2 reviewer=$3 target=${4:-9}
+[[ $repo =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ && $target =~ ^(9|10)$ ]] || { echo "Invalid repository or target." >&2; exit 2; }
 git check-ref-format "refs/heads/$branch"
 head=$(git rev-parse HEAD)
 remote_head() {
@@ -23,16 +22,14 @@ result=$(t3 thread show "$reviewer" --messages 1 --json |
       select(fields("VERDICT") == ["VERDICT: APPROVE"]) |
       select(all(.[]; test("\\[(blocker|should)\\]"; "i") | not)) |
       fields("JSTACK_REVIEW") as $status |
-      select($status | length == 1) |
-      ($status[0] | split(" ")) as $parts |
-      # Older replies put a score before the counts and repeat it on a SCORE line.
-      select(($parts | length) == 5 or fields("SCORE") == ["SCORE: " + $parts[3] + "/10"]) |
-      $status[0]') || { echo "Expected one verdict from a completed review child of this thread." >&2; exit 1; }
-[[ $result =~ ^JSTACK_REVIEW\ ([a-f0-9]{40})\ APPROVE\ (([1-9]|10)\ )?0\ 0$ ]] || {
+      select(fields("SCORE") == ["SCORE: " + ($status[0] | split(" ")[3]) + "/10"]) |
+      $status |
+      select(length == 1) | .[0]') || { echo "Expected one verdict from a completed review child of this thread." >&2; exit 1; }
+[[ $result =~ ^JSTACK_REVIEW\ ([a-f0-9]{40})\ APPROVE\ (9|10)\ 0\ 0$ ]] || {
     echo 'Missing independent approval with zero blockers and shoulds.' >&2
     exit 1
 }
-"$(dirname "$0")/approve" "${BASH_REMATCH[1]}" "$head" APPROVE 0 0 || { echo "Approval is stale." >&2; exit 1; }
+"$(dirname "$0")/approve" "${BASH_REMATCH[1]}" "$head" APPROVE "${BASH_REMATCH[2]}" 0 0 "$target" || { echo "Approval is stale or below target." >&2; exit 1; }
 gh api "repos/$repo/statuses/$head" -f state=success -f context=t3/review \
     -f description='Independent review passed' --silent
 [[ $head == "$(remote_head)" ]] || { echo 'Branch changed during review publication.' >&2; exit 1; }
