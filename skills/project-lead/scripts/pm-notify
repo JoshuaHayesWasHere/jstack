@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Message the PM of the project whose repo you run this in.
+
+  pm-notify {done,blocked,question,test} NOTE [--thread ID] [--message-id ID]
+  pm-notify set-key OWNER/REPO      (reads the key from a hidden prompt or stdin)
+
+Exit 0: sent, or nothing is configured for this repo. 1: not sent. 2: bad usage.
+"""
+import argparse
+import fcntl
+import getpass
+import http.client
+import json
+import os
+import random
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+import uuid
+import warnings
+from pathlib import Path
+
+KINDS = ("done", "blocked", "question", "test")
+MAX_NOTE = 500
+ATTEMPTS = 4
+TIMEOUT = 10
+CAP = 10
+CAP_WINDOW = 3600
+
+
+def xdg(variable, default):
+    return Path(os.environ.get(variable) or Path.home() / default) / "jstack"
+
+
+CONFIG = xdg("XDG_CONFIG_HOME", ".config") / "pm-webhooks.json"
+SENT = xdg("XDG_STATE_HOME", ".local/state") / "pm-notify.json"
+
+
+def fail(message, code=1):
+    print(f"pm-notify: {message}", file=sys.stderr)
+    sys.exit(code)
+
+
+def load_config():
+    try:
+        with CONFIG.open(encoding="utf-8") as file:
+            if stat.S_IMODE(os.fstat(file.fileno()).st_mode) & 0o077:
+                fail(f"{CONFIG} is open to other users. Run chmod 600 on it.")
+            config = json.load(file)
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        fail(f"cannot read {CONFIG} as JSON")
+    if not isinstance(config, dict) or not all(isinstance(e, dict) for e in config.values()):
+        fail(f"{CONFIG} must map each OWNER/REPO to its url and key")
+    return config
+
+
+def find_entry(config, repo):
+    return next((e for name, e in config.items() if name.lower() == repo.lower()), None)
+
+
+def current_repo():
+    try:
+        origin = subprocess.run(
+            ["git", "remote", "get-url", "origin"], capture_output=True, text=True
+        ).stdout.strip()
+    except OSError:
+        return ""
+    match = re.search(r"(?:^|[/@])github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", origin, re.I)
+    return match[1] if match else ""
+
+
+def set_key(repo):
+    config = load_config()
+    entry = find_entry(config, repo)
+    if not entry or not entry.get("url"):
+        fail(f"add the webhook url for {repo} to {CONFIG} first")
+    if sys.stdin.isatty():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        try:
+            key = getpass.getpass("Webhook key: ")
+        except getpass.GetPassWarning:
+            fail("cannot hide the prompt here. Pass the key on stdin.")
+    else:
+        key = sys.stdin.read()
+    key = key.strip()
+    if not re.fullmatch(r"[!-~]+", key):
+        fail("the key is empty or has characters a header cannot carry")
+    entry["key"] = key
+    target = CONFIG.resolve()
+    handle, temporary = tempfile.mkstemp(dir=target.parent)
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as file:
+            json.dump(config, file, indent=2)
+            file.write("\n")
+        os.replace(temporary, target)
+    except BaseException:
+        os.unlink(temporary)
+        raise
+    print(f"saved the key for {repo}")
+
+
+def take_slot(thread):
+    SENT.parent.mkdir(parents=True, exist_ok=True)
+    with SENT.open("a+", encoding="utf-8") as file:
+        fcntl.flock(file, fcntl.LOCK_EX)
+        file.seek(0)
+        try:
+            sent = json.load(file)
+        except ValueError:
+            sent = {}
+        cutoff = time.time() - CAP_WINDOW
+        sent = {t: recent for t, times in sent.items() if (recent := [x for x in times if x > cutoff])}
+        if len(sent.get(thread, [])) >= CAP:
+            fail(f"not sent. This thread already sent {CAP} messages in the last hour.")
+        sent.setdefault(thread, []).append(time.time())
+        file.truncate(0)
+        json.dump(sent, file)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    # urllib would forward the Authorization header to the new host.
+    def redirect_request(self, *args):
+        return None
+
+
+def post(url, key, message):
+    opener = urllib.request.build_opener(NoRedirect)
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
+    reason = None
+    for attempt in range(ATTEMPTS):
+        if attempt:
+            time.sleep(2 ** (attempt - 1) + random.random() / 2)
+        try:
+            request = urllib.request.Request(url, json.dumps(message).encode(), headers)
+            opener.open(request, timeout=TIMEOUT).close()
+            return None
+        except urllib.error.HTTPError as error:
+            error.close()
+            reason = f"the webhook answered HTTP {error.code}"
+            if error.code != 429 and error.code < 500:
+                return reason
+        except ValueError:
+            return "the configured url or key is malformed"
+        except (OSError, http.client.HTTPException):
+            reason = "the webhook could not be reached"
+    return f"{reason} after {ATTEMPTS} attempts"
+
+
+def send(args):
+    entry = find_entry(load_config(), current_repo()) or {}
+    url, key = entry.get("url"), entry.get("key")
+    if not url or not key:
+        return
+    note = args.note.strip()
+    if not 0 < len(note) <= MAX_NOTE:
+        fail(f"the note must have 1 to {MAX_NOTE} characters", 2)
+    if not args.thread:
+        fail("T3CODE_THREAD_ID is not set. Pass --thread.", 2)
+    message = {
+        "message_id": args.message_id or str(uuid.uuid4()),
+        "thread_id": args.thread,
+        "kind": args.kind,
+        "note": note,
+    }
+    take_slot(args.thread)
+    if problem := post(url, key, message):
+        fail(f"not sent, {problem}. To retry, add --message-id {message['message_id']}")
+    print(f"sent {message['message_id']}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="pm-notify", description="Message this project's PM.")
+    commands = parser.add_subparsers(dest="kind", required=True, metavar="COMMAND")
+    for kind in KINDS:
+        command = commands.add_parser(kind, help=f"send a {kind} message")
+        command.add_argument("note")
+        command.add_argument("--thread", default=os.environ.get("T3CODE_THREAD_ID"))
+        command.add_argument("--message-id", help="reuse the id of a message that failed to send")
+    command = commands.add_parser("set-key", help="save a key from a hidden prompt or stdin")
+    command.add_argument("repo", metavar="OWNER/REPO")
+    args = parser.parse_args()
+    if args.kind == "set-key":
+        set_key(args.repo)
+    else:
+        send(args)
+
+
+if __name__ == "__main__":
+    main()

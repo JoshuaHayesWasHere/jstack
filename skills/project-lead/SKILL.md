@@ -40,6 +40,14 @@ Before approving a merge, review the live PR yourself: description, proof, then 
 - **Approve and merge:** I authorize you to merge this run's PRs, including those I hand you or make you aware of, once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
 - **Send back:** give the PR's owner a concise list of blocking findings, each with evidence and the expected result. Every new head needs renewed review.
 
+## Messages to the PM
+
+Some projects have a PM that listens on a webhook. From the project's checkout, run `~/repos/jstack/skills/project-lead/scripts/pm-notify done "<short note>"`. Use `blocked` for a blocker and `question` for a decision, and use `test` only when I ask for a test message.
+
+- Only you, the orchestrator thread, send. Builders, reviewers and other workers never do.
+- Send only for a finished batch, a blocker or a decision that needs the PM. These sends need no further approval. Keep secrets out of the note.
+- No output with exit 0 means this project has no PM webhook or key. Carry on. If a send fails, mention it in your next report and carry on.
+
 ## Agentic engineering guidelines
 
 Run the team by these.

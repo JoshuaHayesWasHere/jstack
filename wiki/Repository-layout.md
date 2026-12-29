@@ -3,6 +3,7 @@
 | Path | Holds |
 | --- | --- |
 | `skills/<name>/` | One folder per skill, all at one level. Skills open each other by relative path. |
+| `skills/project-lead/scripts/pm-notify` | Sends a project lead's updates to the project's PM. See [[Message a project PM]]. |
 | `playbooks/<title>.md` | The playbooks. See [[Playbooks]]. |
 | `agents/comment-sicko.md` | The comment reviewer that [`no-comments`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/no-comments/SKILL.md) starts. |
 | `agents/web-fetch.md` | The web reader. It replaces Claude Code's built-in `web-fetch` agent and sets its model, effort and tools. |

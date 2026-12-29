@@ -10,6 +10,7 @@
 - [[Ship a change]]
 - [[Add a skill]]
 - [[Change a model seat]]
+- [[Message a project PM]]
 - [[Turn off a synced skill]]
 - [[Update from upstream]]
 - [[Publish the wiki]]
