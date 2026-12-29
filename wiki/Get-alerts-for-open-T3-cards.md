@@ -13,8 +13,8 @@
 	```json
 	{
 	  "destinations": {
-	    "default": { "url": "https://example.com/default", "key": "" },
-	    "secrets": { "url": "https://example.com/secrets", "key": "" },
+	    "default": { "url": "", "key": "" },
+	    "secrets": { "url": "", "key": "" },
 	    "Example PM": { "url": "", "key": "", "projects": ["T3-PROJECT-ID"] }
 	  }
 	}
@@ -27,15 +27,21 @@
 	  ~/repos/jstack/scripts/open-card-watcher set-token
 	```
 
-3. [Add the keys](#add-the-keys).
+3. Set the URL of each destination. A destination without one sends nothing.
 
-4. Send a test message to every destination:
+	```sh
+	~/repos/jstack/scripts/open-card-watcher set-url "Example PM" WEBHOOK-URL
+	```
+
+4. [Add the keys](#add-the-keys).
+
+5. Send a test message to every destination:
 
 	```sh
 	~/repos/jstack/scripts/open-card-watcher test --all
 	```
 
-5. Install and start the service:
+6. Install and start the service:
 
 	```sh
 	mkdir -p ~/.config/systemd/user
@@ -46,7 +52,7 @@
 
 	It starts again at each login. Cards that are already open at the very first start never send an alert.
 
-6. Check the log. `T3 can be read` means it is working.
+7. Check the log. `T3 can be read` means it is working.
 
 	```sh
 	journalctl --user -u open-card-watcher -f
@@ -73,7 +79,7 @@ To add one key in your own terminal, run `~/repos/jstack/scripts/open-card-watch
 ## Change a URL
 
 ```sh
-~/repos/jstack/scripts/open-card-watcher set-url "Example PM" https://example.com/webhook
+~/repos/jstack/scripts/open-card-watcher set-url "Example PM" WEBHOOK-URL
 ```
 
 Leave out the URL to pass it on stdin. The keys stay as they are, and the running service reads the change at its next check.
@@ -89,8 +95,8 @@ Leave out the URL to pass it on stdin. The keys stay as they are, and the runnin
 - Several projects can share one destination. A child thread uses its own project's destination.
 - A destination without a URL or key never falls back to `default`. The watcher logs the card and sends it later if the card is still open once you add the missing part.
 - A failed send is tried again after 30 seconds, then at growing intervals of up to 10 minutes, while the card is open. Every try carries the same `message_id`.
-- Each destination gets at most 20 alerts an hour. Cards over that limit wait.
-- A question that only asks to merge a pull request is not sent to a project's destination. The watcher logs that it skipped the card. The card is still sent if it offers another choice or mentions a release, security or money. This does not apply to `default` or `secrets`.
+- The watcher tries each destination at most 20 times an hour, and failed tries count. Cards over that limit wait.
+- A question that only asks to merge a pull request is not sent to a project's destination. The watcher logs that it skipped the card. The check is strict. The card is still sent if it says anything beyond the pull request, its checks and the merge, such as what the change does. This does not apply to `default` or `secrets`.
 
 ## Which cards count as open
 

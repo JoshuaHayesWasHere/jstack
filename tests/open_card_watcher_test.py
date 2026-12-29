@@ -88,7 +88,7 @@ class OpenCardWatcher(unittest.TestCase):
 
     def started_earlier(self):
         self.state.parent.mkdir(parents=True, exist_ok=True)
-        self.state.write_text(json.dumps({"first_started_at": time.time() - 86400, "sent": {}}))
+        self.state.write_text(json.dumps({"first_started_at": time.time() - 86400, "sent": {}, "attempts": {}}))
 
     def thread(self, name, project="other", run="running"):
         self.t3["threads"][name] = {"project": project, "shown": None, "detail": {
@@ -232,7 +232,7 @@ class OpenCardWatcher(unittest.TestCase):
         skipped = {
             "ask": ("PR #7 is green. May I merge it?", ("Yes", "No")),
             "bare": ("PR #7 is green and reviewed. Merge #7?", hold),
-            "options": ("PR #7 is green. What should I do with it?", hold),
+            "link": ("https://github.com/acme/web/pull/7 is ready. May I merge?", ()),
         }
         sent = {
             "release": ("May I merge PR #7 and release it?", ("Yes", "No")),
@@ -240,6 +240,10 @@ class OpenCardWatcher(unittest.TestCase):
             "security": ("PR #7 changes who has access. Merge #7?", hold),
             "spending": ("PR #7 raises our monthly costs. Merge #7?", hold),
             "choice": ("PR #7 fails one check. Merge #7?", ("Merge #7", "Fix the check first")),
+            "mfa": ("PR #7 disables MFA. Merge #7?", hold),
+            "bill": ("PR #7 raises our bill by 500 USD. Merge #7?", hold),
+            "price": ("Merge PR #7 for $500?", hold),
+            "either": ("May I merge PR #7 or should I revert the migration?", ()),
             "extra": ("May I merge PR #7?", ("Yes, merge and turn on the webhook", "No")),
             "topic": ("PR #7 needs a product decision before it can merge. Which one?", ("Red", "Blue")),
             "not-a-pr": ("May I merge the two lists?", ("Yes", "No")),
@@ -248,7 +252,7 @@ class OpenCardWatcher(unittest.TestCase):
         self.thread("mapped", "web")
         self.thread("unmapped")
         for name, (text, options) in (skipped | sent).items():
-            self.question("mapped", name, text=text, options=options)
+            self.question("mapped", name, header="Question 1", text=text, options=options)
         self.question("unmapped", "ask-default", text=skipped["ask"][0], options=skipped["ask"][1])
         log = self.watch()
         self.assertEqual(sorted(self.sent()), sorted([("Example-PM", name) for name in sent] + [("default", "ask-default")]))
@@ -287,9 +291,32 @@ class OpenCardWatcher(unittest.TestCase):
             self.question("t-1", f"q-{number}")
         self.thread("t-2", "web")
         self.question("t-2", "mapped")
-        self.assertIn("got 20 alerts in the last hour", self.watch())
+        self.assertIn("default had 20 tries in the last hour", self.watch())
         self.assertEqual(len(self.sent()), 21)
         self.assertIn(("Example-PM", "mapped"), self.sent())
+
+    def test_failed_tries_count_toward_the_cap(self):
+        self.started_earlier()
+        self.thread("t-1")
+        for number in range(25):
+            self.question("t-1", f"q-{number}")
+        self.server.statuses = [503] * 25
+        self.watch()
+        self.watch()
+        self.assertEqual(len(self.sent()), 20)
+
+    def test_a_secret_card_that_just_closed_never_fires(self):
+        self.started_earlier()
+        for name, status, run in (("saved", "saved", "running"), ("cancelled", "cancelled", "running"),
+                                  ("ended", "pending", "completed"), ("cut-off", "pending", "completed")):
+            self.thread(name, run=run)
+            self.secret(name, name, status=status)
+        self.t3["threads"]["cut-off"]["detail"]["turnItems"] = []
+        self.thread("long-run")
+        shown = self.secret("long-run", "long-run")
+        self.t3["threads"]["long-run"]["detail"]["turnItems"] = []
+        self.watch()
+        self.assertEqual(self.sent(), [("secrets", shown)])
 
     def test_long_or_odd_headers_stay_out_of_the_summary(self):
         self.started_earlier()

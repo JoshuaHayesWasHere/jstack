@@ -32,24 +32,15 @@ from pathlib import Path
 from typing import NamedTuple
 
 DEFAULT, SECRETS = "default", "secrets"
-# When unsure whether a card only asks to merge, send it.
-PULL_REQUEST = re.compile(r"\bPRs?\b|\bpull requests?\b|#\d+", re.I)
-ASKS_TO_MERGE = re.compile(
-    r"\b(?:may|can|could|should|shall) I (?:now |go ahead and )?(?:squash[- ])?merge\b"
-    r"|\b(?:ok|okay|approval|approve|want me) to (?:squash[- ])?merge\b"
-    r"|(?:^|[.!?:]\s+)(?:squash[- ])?merge (?:it|this|these|now|PRs?|#\d+)\b[^.?!]*\?",
-    re.I,
-)
-RECOMMENDED = re.compile(r"\(recommended\)", re.I)
-MERGE_OPTION = re.compile(r"(?:squash[- ])?merge\b", re.I)
-PLAIN_OPTION = re.compile(r"(?:(?:squash[- ])?merge|yes|no|not|don['’]t|do not|hold|wait|keep|leave|close|later)\b", re.I)
-ANOTHER_STEP = re.compile(r"\b(?:and|then|after|plus)\b(?! (?:PR )?#\d)", re.I)
-SENSITIVE = re.compile(
-    r"releas|deploy|publish|\bship|roll ?out|roll ?back|\bprod\b|production|testflight|app store|go live|install"
-    r"|secur|vulnerab|\bCVE|auth|credential|secret|token|password|passkey|\bkeys?\b|permission|\baccess|privacy|private|encrypt|\bsign[- ]?(?:in|out)|\blog[- ]?(?:in|out)"
-    r"|spend|\bcosts?\b|\bpaid\b|\bpay|billing|budget|\bpric|purchas|subscri|invoice|refund|quota|[$€£]",
-    re.I,
-)
+# A card with any word outside this list may hold another decision, so it is sent.
+MERGE_WORDS = set("""
+    a all also an and any approval approve approved are as at been branch can cancel checked checks ci close closed
+    could do done don't every everything final for go good green has have head held hold i in into is it it's its keep
+    later latest leave main may me merge mergeable merged merging my no not now ok okay on open passed passes passing
+    please pr pr's prs pull question ready recommended request requests review reviewed reviews shall should squash
+    test tests that the them then these they this to unmerged until wait want was with yes yet you
+""".split())
+PULL_REQUEST = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+|#\d+|\b(?:PR|pull request) \d+\b", re.I)
 # T3 closes a secret card after 10 minutes unless the agent asked for longer.
 GRACE = {"question": 600, "secret": 300}
 POLL = 30
@@ -224,27 +215,29 @@ def question_summary(questions):
 
 def only_asks_to_merge(questions):
     for question in questions:
-        options = question.get("options") or []
-        labels = [RECOMMENDED.sub("", option.get("label", "")).strip() for option in options]
-        text = " ".join([question.get("header", ""), question["question"], *(option.get("description", "") for option in options), *labels])
-        asks = ASKS_TO_MERGE.search(question["question"]) or any(MERGE_OPTION.match(label) for label in labels)
-        plain = all(PLAIN_OPTION.match(label) and not ANOTHER_STEP.search(label) for label in labels)
-        last_sentence = re.split(r"[.!?]\s", question["question"].strip())[-1]
-        if not (asks and plain and PULL_REQUEST.search(text)) or ANOTHER_STEP.search(last_sentence) or SENSITIVE.search(text):
+        parts = [question.get("header", ""), question["question"]]
+        for option in question.get("options") or []:
+            parts += option.get("label", ""), option.get("description", "")
+        text = " ".join(parts).replace("’", "'")
+        words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?|[^\s\w.,:;?!()/'\"-]", PULL_REQUEST.sub(" ", text).lower())
+        if not PULL_REQUEST.search(text) or "merge" not in words or not MERGE_WORDS.issuperset(words):
             return False
     return bool(questions)
 
 
 def cards_in(thread, detail):
     shown = thread["pendingRuntimeRequest"]
-    secrets = {shown["id"]: shown["createdAt"]} if shown["id"].startswith(SECRET_ID) else {}
     live_runs = {run["id"] for run in detail["runs"] if run["status"] in LIVE_RUN}
+    # The detail leaves out old items, so a long run can show its secret card only here.
+    secrets = {shown["id"]: shown["createdAt"]} if live_runs and shown["id"].startswith(SECRET_ID) else {}
     questions = {}
     for item in detail["turnItems"]:
         if item["type"] == "user_input_request":
             questions[item["requestId"]] = item
-        elif item["type"] == "secret_request" and item["secretStatus"] == "pending" and item["runId"] in live_runs:
-            secrets[item["id"]] = item["startedAt"] or item["updatedAt"]
+        elif item["type"] == "secret_request":
+            secrets.pop(item["id"], None)
+            if item["secretStatus"] == "pending" and item["runId"] in live_runs:
+                secrets[item["id"]] = item["startedAt"] or item["updatedAt"]
     for request in detail["runtimeRequests"]:
         item = questions.get(request["id"])
         if request["kind"] != "user_input" or request["status"] != "pending" or item is None:
@@ -265,7 +258,7 @@ class Watcher:
         try:
             self.state = json.loads(STATE.read_text(encoding="utf-8"))
         except FileNotFoundError:
-            self.state = {"first_started_at": time.time(), "sent": {}}
+            self.state = {"first_started_at": time.time(), "sent": {}, "attempts": {}}
             write_private(STATE, self.state)
         except (OSError, ValueError):
             raise Problem(f"cannot read {STATE}") from None
@@ -274,6 +267,12 @@ class Watcher:
         if self.said.get(topic) != message:
             self.said[topic] = message
             print(message, flush=True)
+
+    def save(self):
+        try:
+            write_private(STATE, self.state)
+        except OSError:
+            self.say("state", f"cannot write {STATE}. A restart may repeat an alert with the same id.")
 
     def poll(self, config):
         token = config.get("t3_token")
@@ -325,10 +324,12 @@ class Watcher:
         failures, next_try = self.retries.get(request_id, (0, 0))
         if now < next_try:
             return
-        recent = [s for s in self.state["sent"].values() if s["destination"] == name and s["at"] > now - CAP_WINDOW]
-        if len(recent) >= CAP:
-            self.say(request_id, f"holding {card}: {name} got {CAP} alerts in the last hour")
+        attempts = [at for at in self.state["attempts"].get(name, []) if at > now - CAP_WINDOW]
+        if len(attempts) >= CAP:
+            self.say(request_id, f"holding {card}: {name} had {CAP} tries in the last hour")
             return
+        self.state["attempts"][name] = [*attempts, now]
+        self.save()
         try:
             post(destinations[name], message)
         except Problem as problem:
@@ -336,12 +337,9 @@ class Watcher:
             self.retries[request_id] = failures + 1, now + wait
             print(f"not sent, {card} to {name}: {problem}. Next try in {wait} s if the card is still open.", flush=True)
             return
-        self.state["sent"][request_id] = {"destination": name, "at": now}
+        self.state["sent"][request_id] = now
         print(f"sent {card} to {name}", flush=True)
-        try:
-            write_private(STATE, self.state)
-        except OSError:
-            print(f"cannot write {STATE}. A restart may repeat this alert with the same id.", flush=True)
+        self.save()
 
 
 def run(args):
