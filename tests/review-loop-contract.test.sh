@@ -13,9 +13,11 @@ check() {
     fi
 }
 
-check "review-loop defines 1-10 SCORE reply field" skills/review-loop/SKILL.md '^SCORE: <1-10>/10$'
+check "review-loop defines the recorded review line" skills/review-loop/SKILL.md '^JSTACK_REVIEW <sha> <verdict> <blockers> <shoulds>$'
 check "review-loop defines VERDICT reply field" skills/review-loop/SKILL.md '^VERDICT: APPROVE or CHANGES$'
-check "review-loop defaults target score to 9/10" skills/review-loop/SKILL.md 'Target score defaults to \*\*9/10\*\*'
+check "review-loop gates on verified findings" skills/review-loop/SKILL.md 'zero verified blockers and zero verified shoulds on the current revision'
+check "review-loop escalates a stall after three rounds" skills/review-loop/SKILL.md 'three rounds in a row without progress'
+check "council gates on verified findings" skills/council/SKILL.md '^blocker or should is open'
 check "agent instructions still get the full loop" skills/review-loop/SKILL.md "Instructions agents follow .* take the full loop"
 check "CI corrections stay private through review" skills/review-loop/SKILL.md "once, before pushing"
 check "the retired comment path keeps PRs quiet" skills/leaving-pr-comments/SKILL.md "^Never post a PR comment"
@@ -79,20 +81,23 @@ expect() {
         exit 1
     fi
 }
-expect 0 head head APPROVE 10 0 0
-expect 0 head head APPROVE 9 0 0
-expect 1 head head APPROVE 8 0 0
-expect 1 head head APPROVE 9 0 0 10
-expect 0 head head APPROVE 10 0 0 10
-expect 0 head head APPROVE 9 0 0 9
+expect 0 head head APPROVE 0 0
+expect 1 old head APPROVE 0 0
+expect 1 head head APPROVE 1 0
+expect 1 head head APPROVE 0 1
+expect 1 head head CHANGES 0 0
+expect 2 "" "" APPROVE 0 0
+expect 2 head head APPROVE 0
+expect 2 head head MAYBE 0 0
+expect 2 head head APPROVE x 0
+for score in 1 8 9 10; do
+    expect 0 head head APPROVE "$score" 0 0
+    expect 0 head head APPROVE "$score" 0 0 9
+    expect 0 head head APPROVE "$score" 0 0 10
+done
 expect 1 old head APPROVE 10 0 0
 expect 1 head head APPROVE 10 1 0
-expect 1 head head APPROVE 10 0 1
+expect 1 head head APPROVE 10 0 1 9
 expect 1 head head CHANGES 10 0 0
-expect 1 head head CHANGES 8 0 1 9
-expect 1 head head APPROVE 8 0 0 9
-expect 2 head head APPROVE 10 0 0 8
 expect 2 head head APPROVE 11 0 0
-expect 2 "" "" APPROVE 10 0 0
-expect 2 head head APPROVE 10 0
 echo "ok   review decisions require matching revisions, approval and no open findings"

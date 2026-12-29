@@ -31,15 +31,18 @@ Do not wait idle. When a result arrives, check its findings against the code
 at once and decide what to fix while the other delegates run. Do not edit
 files while a delegate still reviews the same checkout. If the user's
 instructions mark a delegate as non-blocking, do not wait for it; treat a
-late result as feedback and do not record its score.
+late result as feedback and leave it out of the gate.
 
-For a code review, ask each delegate for a score out of 10.
+For a code review, ask each delegate for the verdict and findings in the
+[review-loop](../review-loop/SKILL.md#2-start-reviewer) reply format. The review passes
+when every delegate you wait for approves the current revision and no verified
+blocker or should is open.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
 Finish PR review rounds on the pushed branch before opening the PR. Report
-scores and findings in chat only. Write `no score` for a missing score.
+verdicts and findings in chat only. Write `no verdict` for a missing verdict.
 Once the PR opens, council feedback cannot prompt edits. Leave necessary
 corrections to the [delivery owner](../review-loop/SKILL.md#1-scope).
 
-For review only, return the findings and unresolved disagreements. Before filing, if the user authorized changes, fix confirmed defects and recheck those claims. Stop when the acceptance criteria hold. Escalate a remaining substantive disagreement with the evidence on each side.
+For review only, return the findings and unresolved disagreements. Before filing, if the user authorized changes, fix confirmed defects and recheck those claims. Stop when the review passes. Apply the [review-loop stop limits](../review-loop/SKILL.md#4-next-round). Escalate a remaining substantive disagreement with the evidence on each side.
