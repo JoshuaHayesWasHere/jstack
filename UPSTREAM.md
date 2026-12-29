@@ -62,9 +62,9 @@ These are the original import points. Later selective ports use these revisions.
 - `skills/project-lead/` is jstack's own. It runs builders under `full-stop` and merges their PRs.
 - `skills/t3-workflows/` is ported from `pingdotgg/t3code` with `metadata.group:
   Ship` added and em dashes replaced.
-- `review-loop` replaces its fixed 3-round budget with a deterministic 1-10
-  score and `APPROVE` convergence gate (9/10 by default, 10/10 on request, zero blockers
-  and zero shoulds). Review finishes on the pushed branch before filing.
+- `review-loop` replaces its fixed 3-round budget with a gate that needs
+  `APPROVE` with zero verified blockers and zero verified shoulds. It escalates after
+  three rounds in a row without progress. Review finishes on the pushed branch before filing.
 - Playbooks: Cursor names replaced (`/loop`, the control skill, model slugs,
   transcript paths, `create-skill`), and mode handoffs added.
 - `arena`, `swarm`, `interrogate` (through arena), `council`, and `review-loop`

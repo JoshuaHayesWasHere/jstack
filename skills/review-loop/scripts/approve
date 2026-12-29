@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -eu
-if [[ $# -lt 6 || $# -gt 7 || -z $1 || -z $2 || ! $3 =~ ^(APPROVE|CHANGES)$ ||
-      ! $4 =~ ^([1-9]|10)$ || ! $5 =~ ^[0-9]+$ || ! $6 =~ ^[0-9]+$ || ! ${7-9} =~ ^(9|10)$ ]]; then
-    echo 'Usage: approve REVIEWED CURRENT VERDICT SCORE BLOCKERS SHOULDS [TARGET]' >&2
+usage() {
+    echo 'Usage: approve REVIEWED CURRENT VERDICT BLOCKERS SHOULDS' >&2
     exit 2
+}
+# Older callers pass VERDICT SCORE BLOCKERS SHOULDS [TARGET]. The score and target change nothing.
+if [[ $# == 6 || $# == 7 ]]; then
+    [[ $4 =~ ^([1-9]|10)$ ]] || usage
+    set -- "$1" "$2" "$3" "$5" "$6"
 fi
-[[ $1 == "$2" && $3 == APPROVE && $5 == 0 && $6 == 0 && $4 -ge ${7-9} ]]
+[[ $# == 5 && -n $1 && -n $2 && $3 =~ ^(APPROVE|CHANGES)$ && $4 =~ ^[0-9]+$ && $5 =~ ^[0-9]+$ ]] || usage
+[[ $1 == "$2" && $3 == APPROVE && $4 == 0 && $5 == 0 ]]

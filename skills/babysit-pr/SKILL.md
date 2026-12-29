@@ -24,7 +24,7 @@ a GitHub review, change protection or bypass a check.
    checkout of the failed SHA. Run the affected tests once, including the one
    that failed. If the failure was not a test, rerun the command that failed.
    Keep the commit local. Have an independent reviewer inspect only the delta
-   from the failed SHA to this commit, using the original approval threshold.
+   from the failed SHA to this commit, using the review-loop approval rule.
    Keep the verdict and evidence private. Stop on failed verification, a rejected
    fix or a missing reviewer.
 4. Recheck that the same failure still applies to the same open PR and SHA.
