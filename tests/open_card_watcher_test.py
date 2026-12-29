@@ -228,9 +228,10 @@ class OpenCardWatcher(unittest.TestCase):
         self.assertEqual((projects["scratch"], projects["web"]), ("", "web"))
 
     def test_bare_merge_approvals_stay_away_from_project_destinations(self):
-        hold = ("Merge #7 now (Recommended)", "Keep #7 held for now", "Close #7")
+        hold = ("Merge #7 now (Recommended)", "Keep #7 held for now")
         skipped = {
             "ask": ("PR #7 is green. May I merge it?", ("Yes", "No")),
+            "several": ("Merge #7, #8 and #9?", ("Merge now", "Not yet")),
             "bare": ("PR #7 is green and reviewed. Merge #7?", hold),
             "link": ("https://github.com/acme/web/pull/7 is ready. May I merge?", ()),
         }
@@ -244,6 +245,10 @@ class OpenCardWatcher(unittest.TestCase):
             "bill": ("PR #7 raises our bill by 500 USD. Merge #7?", hold),
             "price": ("Merge PR #7 for $500?", hold),
             "either": ("May I merge PR #7 or should I revert the migration?", ()),
+            "close-other": ("Merge PR #7 and close PR #8?", ("Yes", "No")),
+            "cancel": ("May I merge PR #7 and cancel CI?", ("Yes", "No")),
+            "close": ("Merge #7?", ("Merge #7", "Close #7")),
+            "unready": ("PR #7 is not reviewed. Merge #7?", hold),
             "extra": ("May I merge PR #7?", ("Yes, merge and turn on the webhook", "No")),
             "topic": ("PR #7 needs a product decision before it can merge. Which one?", ("Red", "Blue")),
             "not-a-pr": ("May I merge the two lists?", ("Yes", "No")),
@@ -256,7 +261,7 @@ class OpenCardWatcher(unittest.TestCase):
         self.question("unmapped", "ask-default", text=skipped["ask"][0], options=skipped["ask"][1])
         log = self.watch()
         self.assertEqual(sorted(self.sent()), sorted([("Example-PM", name) for name in sent] + [("default", "ask-default")]))
-        self.assertEqual(log.count("for Example PM: it only asks to merge a pull request"), 3)
+        self.assertEqual(log.count("for Example PM: it only asks to merge a pull request"), 4)
 
     def test_an_unset_destination_holds_the_card_without_fallback(self):
         self.started_earlier()

@@ -32,15 +32,17 @@ from pathlib import Path
 from typing import NamedTuple
 
 DEFAULT, SECRETS = "default", "secrets"
-# A card with any word outside this list may hold another decision, so it is sent.
-MERGE_WORDS = set("""
-    a all also an and any approval approve approved are as at been branch can cancel checked checks ci close closed
-    could do done don't every everything final for go good green has have head held hold i in into is it it's its keep
-    later latest leave main may me merge mergeable merged merging my no not now ok okay on open passed passes passing
-    please pr pr's prs pull question ready recommended request requests review reviewed reviews shall should squash
-    test tests that the them then these they this to unmerged until wait want was with yes yet you
-""".split())
-PULL_REQUEST = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+|#\d+|\b(?:PR|pull request) \d+\b", re.I)
+# A merge approval must match these shapes in full. Any other wording may hold another decision, so it is sent.
+PR = r"(?:https://github\.com/[\w.-]+/[\w.-]+/pull/\d+|(?:the )?(?:prs?|pull requests?) #?\d+|#\d+)"
+PRS = rf"{PR}(?:(?:, and |, | and ){PR})*"
+MERGE = rf"(?:squash[- ])?merge(?: (?:{PRS}|it|them|this|this pr|the pr))?(?: now)?(?: (?:to|into) main)?"
+STATUS = rf"(?:{PRS} (?:is|are)|(?:all )?checks are|and|,|\s|open|green|ready|reviewed|approved|mergeable|(?:all )?checks (?:pass|passed))+"
+MERGE_QUESTION = re.compile(rf"(?:{STATUS}\. )?(?:(?:may|can|could|should|shall) i |(?:is it )?ok to |do you want me to )?{MERGE}\?")
+MERGE_ANSWER = re.compile(
+    rf"(?:yes|no|not yet|not now|wait|hold|later|(?:yes, )?{MERGE}|(?:no, )?(?:don't|do not) merge(?: (?:it|{PRS}))?"
+    rf"|(?:keep|leave|hold) (?:it|{PRS})(?: (?:open|held|unmerged))?(?: for now)?)\.?"
+)
+MERGE_HEADER = re.compile(rf"(?:question(?: \d+)?|(?:merge )?{PR}|merge(?: pr)?|merge approval)?")
 # T3 closes a secret card after 10 minutes unless the agent asked for longer.
 GRACE = {"question": 600, "secret": 300}
 POLL = 30
@@ -214,15 +216,20 @@ def question_summary(questions):
 
 
 def only_asks_to_merge(questions):
-    for question in questions:
-        parts = [question.get("header", ""), question["question"]]
-        for option in question.get("options") or []:
-            parts += option.get("label", ""), option.get("description", "")
-        text = " ".join(parts).replace("’", "'")
-        words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?|[^\s\w.,:;?!()/'\"-]", PULL_REQUEST.sub(" ", text).lower())
-        if not PULL_REQUEST.search(text) or "merge" not in words or not MERGE_WORDS.issuperset(words):
-            return False
-    return bool(questions)
+    def matches(shape, text):
+        plain = re.sub(r"\(recommended\)", "", text.lower().replace("’", "'"))
+        return shape.fullmatch(" ".join(plain.split()))
+
+    if len(questions) != 1:
+        return False
+    options = questions[0].get("options") or []
+    answers = [text for o in options for text in (o.get("label", ""), o.get("description", "")) if text]
+    return bool(
+        matches(MERGE_HEADER, questions[0].get("header", ""))
+        and matches(MERGE_QUESTION, questions[0]["question"])
+        and all(matches(MERGE_ANSWER, answer) for answer in answers)
+        and re.search(PR, " ".join([questions[0]["question"], *answers]).lower())
+    )
 
 
 def cards_in(thread, detail):

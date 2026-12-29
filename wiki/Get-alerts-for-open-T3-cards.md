@@ -96,7 +96,7 @@ Leave out the URL to pass it on stdin. The keys stay as they are, and the runnin
 - A destination without a URL or key never falls back to `default`. The watcher logs the card and sends it later if the card is still open once you add the missing part.
 - A failed send is tried again after 30 seconds, then at growing intervals of up to 10 minutes, while the card is open. Every try carries the same `message_id`.
 - The watcher tries each destination at most 20 times an hour, and failed tries count. Cards over that limit wait.
-- A question that only asks to merge a pull request is not sent to a project's destination. The watcher logs that it skipped the card. The check is strict. The card is still sent if it says anything beyond the pull request, its checks and the merge, such as what the change does. This does not apply to `default` or `secrets`.
+- A question that only asks to merge a pull request is not sent to a project's destination. The watcher logs that it skipped the card. The check is strict. The card is still sent if it says or offers anything more, such as what the change does or an option to close the pull request. This does not apply to `default` or `secrets`.
 
 ## Which cards count as open
 
