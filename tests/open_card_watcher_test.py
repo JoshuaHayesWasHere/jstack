@@ -251,6 +251,8 @@ class OpenCardWatcher(unittest.TestCase):
             "other-pr": ("Merge PR #7?", ("Merge PR #7 | Leave #8 open", "No")),
             "which-pr": ("Merge #7 and #8?", ("Merge #7", "Merge #8")),
             "other-repo": ("Merge #7?", ("Merge https://github.com/acme/api/pull/7", "No")),
+            "same-number": ("Merge #7 and https://github.com/acme/api/pull/7?",
+                            ("Merge them", "Merge https://github.com/acme/api/pull/7")),
             "unready": ("PR #7 is not reviewed. Merge #7?", hold),
             "extra": ("May I merge PR #7?", ("Yes, merge and turn on the webhook", "No")),
             "topic": ("PR #7 needs a product decision before it can merge. Which one?", ("Red", "Blue")),

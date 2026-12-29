@@ -33,7 +33,8 @@ from typing import NamedTuple
 
 DEFAULT, SECRETS = "default", "secrets"
 # A merge approval must match these shapes in full. Any other wording may hold another decision, so it is sent.
-PR = r"(?:https://github\.com/[\w.-]+/[\w.-]+/pull/\d+|(?:the )?(?:prs?|pull requests?) #?\d+|#\d+)"
+PR_URL = r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+"
+PR = rf"(?:{PR_URL}|(?:the )?(?:prs?|pull requests?) #?\d+|#\d+)"
 PRS = rf"{PR}(?:(?:, and |, | and ){PR})*"
 MERGE = rf"(?:squash[- ])?merge(?: (?:{PRS}|it|them|this|this pr|the pr))?(?: now)?(?: (?:to|into) main)?"
 STATUS = rf"(?:{PRS} (?:is|are)|(?:all )?checks are|and|,|\s|open|green|ready|reviewed|approved|mergeable|(?:all )?checks (?:pass|passed))+"
@@ -220,7 +221,9 @@ def only_asks_to_merge(questions):
         return " ".join(re.sub(r"\(recommended\)", "", text.lower().replace("’", "'")).split())
 
     def named(text):
-        return set(re.findall(r"https://\S+/pull/\d+", text)) | set(re.findall(r"(?:#|/pull/|(?:prs?|requests?) )(\d+)", text))
+        # A url and a bare number may be different repositories, so they never count as the same one.
+        found = re.findall(rf"({PR_URL})|(?:#|(?:prs?|requests?) )(\d+)", text)
+        return {url or number for url, number in found}
 
     if len(questions) != 1:
         return False
