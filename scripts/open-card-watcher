@@ -216,19 +216,24 @@ def question_summary(questions):
 
 
 def only_asks_to_merge(questions):
-    def matches(shape, text):
-        plain = re.sub(r"\(recommended\)", "", text.lower().replace("’", "'"))
-        return shape.fullmatch(" ".join(plain.split()))
+    def plain(text):
+        return " ".join(re.sub(r"\(recommended\)", "", text.lower().replace("’", "'")).split())
+
+    def named(text):
+        return set(re.findall(r"https://\S+/pull/\d+", text)) | set(re.findall(r"(?:#|/pull/|(?:prs?|requests?) )(\d+)", text))
 
     if len(questions) != 1:
         return False
+    question, header = plain(questions[0]["question"]), plain(questions[0].get("header", ""))
     options = questions[0].get("options") or []
-    answers = [text for o in options for text in (o.get("label", ""), o.get("description", "")) if text]
+    answers = [plain(text) for o in options for text in (o.get("label", ""), o.get("description", "")) if text]
     return bool(
-        matches(MERGE_HEADER, questions[0].get("header", ""))
-        and matches(MERGE_QUESTION, questions[0]["question"])
-        and all(matches(MERGE_ANSWER, answer) for answer in answers)
-        and re.search(PR, " ".join([questions[0]["question"], *answers]).lower())
+        named(question)
+        and MERGE_QUESTION.fullmatch(question)
+        and MERGE_HEADER.fullmatch(header)
+        and all(MERGE_ANSWER.fullmatch(answer) for answer in answers)
+        # Naming other pull requests than the question does is another decision.
+        and all(named(text) in (set(), named(question)) for text in (header, *answers))
     )
 
 

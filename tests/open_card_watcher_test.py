@@ -102,7 +102,7 @@ class OpenCardWatcher(unittest.TestCase):
         detail["runtimeRequests"].append({"id": request_id, "kind": kind, "status": status, "createdAt": ago(age),
                                           "responseCapability": {"type": capability}})
         detail["turnItems"].append({"id": f"item-{request_id}", "type": "user_input_request", "requestId": request_id,
-                                    "runId": "run-1", "questions": [{"header": header, "question": text, "options": [{"label": o} for o in options]}]})
+                                    "runId": "run-1", "questions": [{"header": header, "question": text, "options": [dict(zip(("label", "description"), o.split(" | "))) for o in options]}]})
 
     def secret(self, thread, name, age=400, status="pending"):
         request_id = f"turn-item:secret-request:{name}"
@@ -230,7 +230,7 @@ class OpenCardWatcher(unittest.TestCase):
     def test_bare_merge_approvals_stay_away_from_project_destinations(self):
         hold = ("Merge #7 now (Recommended)", "Keep #7 held for now")
         skipped = {
-            "ask": ("PR #7 is green. May I merge it?", ("Yes", "No")),
+            "ask": ("PR #7 is green. May I merge it?", ("Yes | Merge PR #7 now.", "No | Leave it open.")),
             "several": ("Merge #7, #8 and #9?", ("Merge now", "Not yet")),
             "bare": ("PR #7 is green and reviewed. Merge #7?", hold),
             "link": ("https://github.com/acme/web/pull/7 is ready. May I merge?", ()),
@@ -248,6 +248,9 @@ class OpenCardWatcher(unittest.TestCase):
             "close-other": ("Merge PR #7 and close PR #8?", ("Yes", "No")),
             "cancel": ("May I merge PR #7 and cancel CI?", ("Yes", "No")),
             "close": ("Merge #7?", ("Merge #7", "Close #7")),
+            "other-pr": ("Merge PR #7?", ("Merge PR #7 | Leave #8 open", "No")),
+            "which-pr": ("Merge #7 and #8?", ("Merge #7", "Merge #8")),
+            "other-repo": ("Merge #7?", ("Merge https://github.com/acme/api/pull/7", "No")),
             "unready": ("PR #7 is not reviewed. Merge #7?", hold),
             "extra": ("May I merge PR #7?", ("Yes, merge and turn on the webhook", "No")),
             "topic": ("PR #7 needs a product decision before it can merge. Which one?", ("Red", "Blue")),
@@ -258,7 +261,7 @@ class OpenCardWatcher(unittest.TestCase):
         self.thread("unmapped")
         for name, (text, options) in (skipped | sent).items():
             self.question("mapped", name, header="Question 1", text=text, options=options)
-        self.question("unmapped", "ask-default", text=skipped["ask"][0], options=skipped["ask"][1])
+        self.question("unmapped", "ask-default", header="Question 1", text=skipped["ask"][0], options=skipped["ask"][1])
         log = self.watch()
         self.assertEqual(sorted(self.sent()), sorted([("Example-PM", name) for name in sent] + [("default", "ask-default")]))
         self.assertEqual(log.count("for Example PM: it only asks to merge a pull request"), 4)
