@@ -13,6 +13,7 @@
 - [[Turn off a synced skill]]
 - [[Update from upstream]]
 - [[Publish the wiki]]
+- [[Get alerts for open T3 cards]]
 
 **Reference**
 

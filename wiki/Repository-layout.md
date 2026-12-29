@@ -14,6 +14,7 @@
 | `docs/models.md` | The model for each role. See [[Models and seats]]. |
 | `docs/harness/` | Maps pstack's Cursor names to Claude Code, Codex, Cursor, and Antigravity. |
 | `scripts/worktree-audit.sh` | Sorts worktrees into cleanup buckets. |
+| `scripts/open-card-watcher`, `scripts/open-card-watcher.service` | Sends an alert when a T3 card stays open. See [[Get alerts for open T3 cards]]. |
 | `scripts/publish-wiki` | Copies `wiki/` to the GitHub wiki. |
 | `scripts/codex-trust-hooks.mjs` | Trusts the Codex hooks that `install` wrote. |
 | `wiki/` | The source of these pages. |

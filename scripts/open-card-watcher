@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""Send one webhook alert for each T3 question or secret card that stays open.
+
+  open-card-watcher run                   watch until stopped
+  open-card-watcher test NAME... | --all  send a test message
+  open-card-watcher list                  show which destinations have a url and a key
+  open-card-watcher set-url NAME [URL]    save a url, from the argument or stdin
+  open-card-watcher set-key NAME          save a key, from a hidden prompt or stdin
+  open-card-watcher set-token             save the T3 read token, from a hidden prompt or stdin
+
+Exit 0: done. 1: failed. 2: bad usage.
+"""
+import argparse
+import fcntl
+import getpass
+import http.client
+import json
+import os
+import re
+import stat
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+import warnings
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+from typing import NamedTuple
+
+DEFAULT, SECRETS = "default", "secrets"
+# When unsure whether a card only asks to merge, send it.
+PULL_REQUEST = re.compile(r"\bPRs?\b|\bpull requests?\b|#\d+", re.I)
+ASKS_TO_MERGE = re.compile(
+    r"\b(?:may|can|could|should|shall) I (?:now |go ahead and )?(?:squash[- ])?merge\b"
+    r"|\b(?:ok|okay|approval|approve|want me) to (?:squash[- ])?merge\b"
+    r"|(?:^|[.!?:]\s+)(?:squash[- ])?merge (?:it|this|these|now|PRs?|#\d+)\b[^.?!]*\?",
+    re.I,
+)
+RECOMMENDED = re.compile(r"\(recommended\)", re.I)
+MERGE_OPTION = re.compile(r"(?:squash[- ])?merge\b", re.I)
+PLAIN_OPTION = re.compile(r"(?:(?:squash[- ])?merge|yes|no|not|don['’]t|do not|hold|wait|keep|leave|close|later)\b", re.I)
+ANOTHER_STEP = re.compile(r"\b(?:and|then|after|plus)\b(?! (?:PR )?#\d)", re.I)
+SENSITIVE = re.compile(
+    r"releas|deploy|publish|\bship|roll ?out|roll ?back|\bprod\b|production|testflight|app store|go live|install"
+    r"|secur|vulnerab|\bCVE|auth|credential|secret|token|password|passkey|\bkeys?\b|permission|\baccess|privacy|private|encrypt|\bsign[- ]?(?:in|out)|\blog[- ]?(?:in|out)"
+    r"|spend|\bcosts?\b|\bpaid\b|\bpay|billing|budget|\bpric|purchas|subscri|invoice|refund|quota|[$€£]",
+    re.I,
+)
+# T3 closes a secret card after 10 minutes unless the agent asked for longer.
+GRACE = {"question": 600, "secret": 300}
+POLL = 30
+TIMEOUT = 10
+CAP, CAP_WINDOW = 20, 3600
+RETRY_FIRST, RETRY_MOST = 30, 600
+PLAIN_WORD = re.compile(r"[A-Za-z0-9'&,.-]{1,14}")
+SECRET_ID = "turn-item:secret-request:"
+LIVE_RUN = {"preparing", "starting", "running", "waiting"}
+SHELL = "/api/orchestration/shell?omitIdleSubagents=1&omitOlderSettled=1"
+
+
+def xdg(variable, default):
+    return Path(os.environ.get(variable) or Path.home() / default) / "jstack"
+
+
+CONFIG = xdg("XDG_CONFIG_HOME", ".config") / "open-card-watcher.json"
+STATE = xdg("XDG_STATE_HOME", ".local/state") / "open-card-watcher.json"
+UNKNOWN_SHAPE = (ValueError, KeyError, TypeError, AttributeError)
+T3_HOME = Path(os.environ.get("T3CODE_HOME") or Path.home() / ".t3")
+
+
+class Problem(Exception):
+    pass
+
+
+class Card(NamedTuple):
+    request_id: str
+    kind: str
+    created_at: str
+    summary: str
+    merge_only: bool = False
+
+
+def write_private(path, value):
+    target = path.resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=target.parent)
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as file:
+            json.dump(value, file, indent=2)
+            file.write("\n")
+        os.replace(temporary, target)
+    except BaseException:
+        os.unlink(temporary)
+        raise
+
+
+@contextmanager
+def locked(path, wait=True):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(f"{path}.lock", "w") as file:
+        try:
+            fcntl.flock(file, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        except BlockingIOError:
+            raise Problem("another watcher is already running") from None
+        yield
+
+
+def load_config():
+    try:
+        with CONFIG.open(encoding="utf-8") as file:
+            if stat.S_IMODE(os.fstat(file.fileno()).st_mode) & 0o077:
+                raise Problem(f"{CONFIG} is open to other users. Run chmod 600 on it.")
+            config = json.load(file)
+        destinations = config["destinations"]
+        projects = [p for d in destinations.values() for p in d.get("projects", [])]
+        grace = {**GRACE, **config.get("grace_seconds", {})}
+        numbers = [*grace.values(), config.get("poll_seconds", POLL)]
+        valid = set(grace) == set(GRACE) and all(type(n) in (int, float) and n > 0 for n in numbers)
+    except (OSError, *UNKNOWN_SHAPE):
+        raise Problem(f"cannot read {CONFIG}, or its shape is wrong") from None
+    if not valid:
+        raise Problem("grace_seconds and poll_seconds must be positive numbers")
+    if len(projects) != len(set(projects)):
+        raise Problem("a project is mapped to two destinations")
+    if any(destinations.get(name, {}).get("projects") for name in (DEFAULT, SECRETS)):
+        raise Problem(f"projects cannot be mapped to {DEFAULT} or {SECRETS}")
+    return config
+
+
+def find_destination(config, name):
+    if name not in config["destinations"]:
+        raise Problem("no destination has that name. Run open-card-watcher list.")
+    return config["destinations"][name]
+
+
+def valid_url(url):
+    try:
+        parts = urllib.parse.urlsplit(url)
+        local = parts.scheme == "http" and parts.hostname == "127.0.0.1"
+        return bool(re.fullmatch(r"[!-~]+", url) and parts.hostname) and (local or parts.scheme == "https")
+    except ValueError:
+        return False
+
+
+def read_hidden(prompt):
+    if not sys.stdin.isatty():
+        value = sys.stdin.read()
+    else:
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        try:
+            value = getpass.getpass(prompt)
+        except getpass.GetPassWarning:
+            raise Problem("cannot hide the prompt here. Pass the value on stdin.") from None
+    value = value.strip()
+    if not re.fullmatch(r"[!-~]+", value):
+        raise Problem("the value is empty or has characters a header cannot carry")
+    return value
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    # urllib would forward the Authorization header to the new host.
+    def redirect_request(self, *args):
+        return None
+
+
+WEBHOOK = urllib.request.build_opener(NoRedirect)
+LOCAL = urllib.request.build_opener(NoRedirect, urllib.request.ProxyHandler({}))
+
+
+def fetch(opener, request):
+    """Return the body, or raise Problem without the url, token or key in it."""
+    try:
+        with opener.open(request, timeout=TIMEOUT) as response:
+            return response.read()
+    except urllib.error.HTTPError as error:
+        error.close()
+        raise Problem(f"HTTP {error.code}") from None
+    except ValueError:
+        raise Problem("a malformed url or header") from None
+    except (OSError, http.client.HTTPException):
+        raise Problem("no connection") from None
+
+
+def t3_get(path, token=""):
+    try:
+        origin = json.loads((T3_HOME / "userdata/server-runtime.json").read_text())["origin"]
+    except (OSError, ValueError, KeyError):
+        raise Problem("no running T3 server found") from None
+    headers = {"x-t3-orchestration-protocol": "2"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return json.loads(fetch(LOCAL, urllib.request.Request(origin + path, headers=headers)))
+
+
+def environment_id():
+    return t3_get("/.well-known/t3/environment")["environmentId"]
+
+
+def post(destination, message):
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {destination['key']}"}
+    fetch(WEBHOOK, urllib.request.Request(destination["url"], json.dumps(message).encode(), headers))
+
+
+def missing(destination):
+    if not destination.get("url"):
+        return "no url is set"
+    if not valid_url(destination["url"]):
+        return "the url is not https"
+    return "" if destination.get("key") else "no key is set"
+
+
+def question_summary(questions):
+    # Some providers put the whole question in the header.
+    headers = [" ".join(q.get("header", "").split()) for q in questions]
+    labels = [h for h in headers if 0 < len(h) <= 24 and all(PLAIN_WORD.fullmatch(word) for word in h.split())]
+    labels = [h for h in labels if not re.fullmatch(r"Question( \d+)?", h)]
+    waiting = "1 question is" if len(questions) == 1 else f"{len(questions)} questions are"
+    return f"{waiting} waiting" + (f": {', '.join(labels[:3])}" if labels else "")
+
+
+def only_asks_to_merge(questions):
+    for question in questions:
+        options = question.get("options") or []
+        labels = [RECOMMENDED.sub("", option.get("label", "")).strip() for option in options]
+        text = " ".join([question.get("header", ""), question["question"], *(option.get("description", "") for option in options), *labels])
+        asks = ASKS_TO_MERGE.search(question["question"]) or any(MERGE_OPTION.match(label) for label in labels)
+        plain = all(PLAIN_OPTION.match(label) and not ANOTHER_STEP.search(label) for label in labels)
+        last_sentence = re.split(r"[.!?]\s", question["question"].strip())[-1]
+        if not (asks and plain and PULL_REQUEST.search(text)) or ANOTHER_STEP.search(last_sentence) or SENSITIVE.search(text):
+            return False
+    return bool(questions)
+
+
+def cards_in(thread, detail):
+    shown = thread["pendingRuntimeRequest"]
+    secrets = {shown["id"]: shown["createdAt"]} if shown["id"].startswith(SECRET_ID) else {}
+    live_runs = {run["id"] for run in detail["runs"] if run["status"] in LIVE_RUN}
+    questions = {}
+    for item in detail["turnItems"]:
+        if item["type"] == "user_input_request":
+            questions[item["requestId"]] = item
+        elif item["type"] == "secret_request" and item["secretStatus"] == "pending" and item["runId"] in live_runs:
+            secrets[item["id"]] = item["startedAt"] or item["updatedAt"]
+    for request in detail["runtimeRequests"]:
+        item = questions.get(request["id"])
+        if request["kind"] != "user_input" or request["status"] != "pending" or item is None:
+            continue
+        # A "message" question can be answered after its run ends. A "live" one dies with the run.
+        answer_by = request["responseCapability"]["type"]
+        if answer_by == "message" or (answer_by == "live" and item["runId"] in live_runs):
+            questions_asked = item["questions"]
+            yield Card(request["id"], "question", request["createdAt"], question_summary(questions_asked), only_asks_to_merge(questions_asked))
+    for request_id, created_at in secrets.items():
+        yield Card(request_id, "secret", created_at, "A private secret prompt is waiting")
+
+
+class Watcher:
+    def __init__(self):
+        self.retries = {}
+        self.said = {}
+        try:
+            self.state = json.loads(STATE.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            self.state = {"first_started_at": time.time(), "sent": {}}
+            write_private(STATE, self.state)
+        except (OSError, ValueError):
+            raise Problem(f"cannot read {STATE}") from None
+
+    def say(self, topic, message):
+        if self.said.get(topic) != message:
+            self.said[topic] = message
+            print(message, flush=True)
+
+    def poll(self, config):
+        token = config.get("t3_token")
+        if not token:
+            raise Problem("no T3 token is set. Run open-card-watcher set-token.")
+        environment = environment_id()
+        shell = t3_get(SHELL, token)
+        no_project = {p["id"] for p in shell["projects"] if Path(p["workspaceRoot"]) == T3_HOME / "scratch"}
+        for thread in shell["threads"]:
+            if not thread["pendingRuntimeRequest"]:
+                continue
+            thread_id, project = thread["id"], thread["projectId"]
+            try:
+                path = f"/api/orchestration/threads/{urllib.parse.quote(thread_id, safe='')}/bounded?deferWork=1"
+                cards = list(cards_in(thread, t3_get(path, token)["projection"]))
+            except Problem as problem:
+                self.say(thread_id, f"skipped thread {thread_id} for now: {problem}")
+                continue
+            except UNKNOWN_SHAPE as error:
+                self.say(thread_id, f"skipped thread {thread_id}: unknown shape ({type(error).__name__})")
+                continue
+            for card in cards:
+                created = datetime.fromisoformat(card.created_at).timestamp()
+                ready = created + config["grace_seconds"][card.kind] <= time.time()
+                if created <= self.state["first_started_at"] or card.request_id in self.state["sent"] or not ready:
+                    continue
+                self.deliver(config, project, card.merge_only, {
+                    "message_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{environment}/{card.request_id}")),
+                    "kind": card.kind,
+                    "environment_id": environment,
+                    "project": "" if project in no_project else project,
+                    "thread_id": thread_id,
+                    "request_id": card.request_id,
+                    "summary": card.summary,
+                })
+
+    def deliver(self, config, project, merge_only, message):
+        destinations = config["destinations"]
+        mapped = (name for name, d in destinations.items() if project in d.get("projects", []))
+        name = SECRETS if message["kind"] == "secret" else next(mapped, DEFAULT)
+        request_id, card = message["request_id"], f"{message['kind']} {message['message_id']}"
+        if merge_only and name not in (DEFAULT, SECRETS):
+            self.say(request_id, f"skipped {card} for {name}: it only asks to merge a pull request")
+            return
+        if reason := missing(destinations.get(name, {})):
+            self.say(request_id, f"holding {card}: {reason} for {name}")
+            return
+        now = time.time()
+        failures, next_try = self.retries.get(request_id, (0, 0))
+        if now < next_try:
+            return
+        recent = [s for s in self.state["sent"].values() if s["destination"] == name and s["at"] > now - CAP_WINDOW]
+        if len(recent) >= CAP:
+            self.say(request_id, f"holding {card}: {name} got {CAP} alerts in the last hour")
+            return
+        try:
+            post(destinations[name], message)
+        except Problem as problem:
+            wait = min(RETRY_FIRST * 2**failures, RETRY_MOST)
+            self.retries[request_id] = failures + 1, now + wait
+            print(f"not sent, {card} to {name}: {problem}. Next try in {wait} s if the card is still open.", flush=True)
+            return
+        self.state["sent"][request_id] = {"destination": name, "at": now}
+        print(f"sent {card} to {name}", flush=True)
+        try:
+            write_private(STATE, self.state)
+        except OSError:
+            print(f"cannot write {STATE}. A restart may repeat this alert with the same id.", flush=True)
+
+
+def run(args):
+    with locked(STATE, wait=False):
+        watcher = Watcher()
+        print("watching for open cards", flush=True)
+        while True:
+            pause = POLL
+            try:
+                config = load_config()
+                config["grace_seconds"] = {**GRACE, **config.get("grace_seconds", {})}
+                pause = config.get("poll_seconds", POLL)
+                watcher.poll(config)
+                watcher.say("poll", "T3 can be read")
+            except Problem as problem:
+                watcher.say("poll", f"cannot check for cards: {problem}")
+            except UNKNOWN_SHAPE as error:
+                watcher.say("poll", f"cannot check for cards: T3 sent an unknown shape ({type(error).__name__})")
+            time.sleep(pause)
+
+
+def test(args):
+    config = load_config()
+    if bool(args.names) == args.all:
+        raise Problem("give destination names or --all")
+    names = list(config["destinations"]) if args.all else args.names
+    chosen = [(name, find_destination(config, name)) for name in names]
+    try:
+        environment = environment_id()
+    except (Problem, ValueError, KeyError):
+        environment = ""
+    failed = False
+    for name, destination in chosen:
+        message = dict.fromkeys(("project", "thread_id", "request_id"), "")
+        message |= {"message_id": str(uuid.uuid4()), "kind": "test", "environment_id": environment,
+                    "summary": "Test message from open-card-watcher"}
+        reason = missing(destination)
+        if not reason:
+            try:
+                post(destination, message)
+            except Problem as problem:
+                reason = str(problem)
+        failed = failed or bool(reason)
+        print(f"{name}: not sent, {reason}" if reason else f"{name}: sent test {message['message_id']}")
+    return int(failed)
+
+
+def show(args):
+    for name, destination in load_config()["destinations"].items():
+        url, key = ("set" if destination.get(field) else "unset" for field in ("url", "key"))
+        print(f"{name}: url {url}, key {key}, projects {len(destination.get('projects', []))}")
+
+
+def set_url(args):
+    url = (args.url or sys.stdin.read()).strip()
+    if not valid_url(url):
+        raise Problem("that is not an https url")
+    with locked(CONFIG):
+        config = load_config()
+        find_destination(config, args.name)["url"] = url
+        write_private(CONFIG, config)
+    print(f"saved the url for {args.name}")
+
+
+def set_key(args):
+    find_destination(load_config(), args.name)
+    key = read_hidden(f"Webhook key for {args.name}: ")
+    with locked(CONFIG):
+        config = load_config()
+        find_destination(config, args.name)["key"] = key
+        write_private(CONFIG, config)
+    print(f"saved the key for {args.name}")
+
+
+def set_token(args):
+    token = read_hidden("T3 read token: ")
+    with locked(CONFIG):
+        config = load_config()
+        config["t3_token"] = token
+        write_private(CONFIG, config)
+    print("saved the T3 token")
+
+
+class Parser(argparse.ArgumentParser):
+    # argparse would quote the bad argument, which could be a misplaced key.
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        print("open-card-watcher: bad arguments", file=sys.stderr)
+        sys.exit(2)
+
+
+def main():
+    parser = Parser(prog="open-card-watcher", description="Alert on T3 cards that stay open.")
+    commands = parser.add_subparsers(required=True, metavar="COMMAND")
+
+    def command(name, action, text):
+        added = commands.add_parser(name, help=text)
+        added.set_defaults(action=action)
+        return added
+
+    command("run", run, "watch until stopped")
+    command("list", show, "show which destinations have a url and a key")
+    tester = command("test", test, "send a test message")
+    tester.add_argument("names", nargs="*", metavar="NAME")
+    tester.add_argument("--all", action="store_true")
+    url = command("set-url", set_url, "save a url, from the argument or stdin")
+    url.add_argument("name", metavar="NAME")
+    url.add_argument("url", nargs="?", metavar="URL")
+    command("set-key", set_key, "save a key, from a hidden prompt or stdin").add_argument("name", metavar="NAME")
+    command("set-token", set_token, "save the T3 read token, from a hidden prompt or stdin")
+    args = parser.parse_args()
+    try:
+        return args.action(args)
+    except Problem as problem:
+        print(f"open-card-watcher: {problem}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

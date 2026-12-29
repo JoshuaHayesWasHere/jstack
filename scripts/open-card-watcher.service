@@ -1,0 +1,11 @@
+[Unit]
+Description=Alert on T3 question and secret cards that stay open
+
+[Service]
+ExecStart=%h/repos/jstack/scripts/open-card-watcher run
+Restart=always
+RestartSec=30
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
