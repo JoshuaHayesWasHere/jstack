@@ -63,3 +63,37 @@ Every hour, post a brief report:
 3. The permanent fix being landed, and who owns it. If the bottleneck has not repeated, say so and do not invent a fix.
 
 On every second report, do a meta check: are we on the highest-leverage work toward the goal, should we scale workers up or down, and are we missing anything big? Propose changes to the goal instead of adopting them.
+
+## Reports to the PM
+
+The PM is the bot or thread that briefs you on batches of work for this project. You cannot message it. Its routine reads this thread, so you report by ending your turn with one of the blocks below. Skip this section if no PM briefs you.
+
+When a whole batch the PM briefed finishes or fails, end the turn with exactly one block:
+
+```
+BATCH REPORT
+Project: <project>
+Batch: <the PM's brief, in a few words>
+Outcome: finished | failed
+Landed: <PR numbers and merge SHAs, or none>
+Left: <what is not done, or none>
+Preview: <preview link, or none>
+Merged, not in a build: <PRs merged but not yet in a shipped build, or none>
+Blockers: <blockers, or none>
+Needs you: <what the PM must decide or do, or nothing.>
+```
+
+When a preview Joshua asked for goes live, end the turn with one block:
+
+```
+PREVIEW LIVE
+Project: <project>
+Preview: <link>
+For: <what Joshua asked to see>
+Needs you: nothing.
+```
+
+- **Failed builder thread.** If a builder thread has status failed, an error or a crashed turn, end the turn in which you learn of it with one `BATCH REPORT` for its batch. Set `Outcome: failed` and name the builder thread in `Blockers`. Start any replacement before you write the block. If the batch carries on, it still gets its own report when it ends. A failed CI job or review round is not a failed thread.
+- **Placement.** Write the block as plain text without a code fence, with `BATCH REPORT` or `PREVIEW LIVE` at the start of its own line. Nothing follows it. An hourly report due in the same turn goes above it.
+- **One block per event.** Never repeat a block on a later wake. If a batch report and its preview are due in the same turn, send only the `BATCH REPORT` with the link in `Preview`. If several batches are due, put their blocks one after another.
+- **Nothing else goes to the PM.** Send no per-PR, per-merge or hourly messages, and add no schedule for these reports. The hourly report above stays in this thread as it is.
