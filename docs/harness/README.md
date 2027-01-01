@@ -16,7 +16,7 @@ For Cursor tools and paths in pstack skills, use the mappings below and the adap
 | `<pstack>`, or a path under the pstack plugin | `<jstack>` |
 | `~/.cursor/rules/pstack-models.mdc`, or `/setup-pstack` | [`<jstack>/docs/models.md`](../models.md). Read it before you pick a model. Edit it by hand to change a role. There is no setup skill. |
 | The Subagents section of the **poteto-mode** skill | [`<jstack>/docs/subagents.md`](../subagents.md) |
-| **poteto-mode**, as the mode that runs playbooks | One of jstack's three modes: **prototype** (explore on throwaway branches), **full-stop** (PR, never merged), or **full-send** (PR, merged). Their shared rules are [`<jstack>/docs/rules.md`](../rules.md). |
+| **poteto-mode**, as the mode that runs playbooks | One of jstack's three modes: **prototype** (explore on throwaway branches), **full-stop** (PR, never merged), or **full-send** (PR, merged by the project's orchestrator). Their shared rules are [`<jstack>/docs/rules.md`](../rules.md). |
 | A playbook, such as `session-pickup` or `bug-fix` | `<jstack>/playbooks/<title>.md`. [`rules.md`](../rules.md) says which mode runs it. Use **full-send** for shipping, **file-pr** for publication and **babysit-pr** only for failed CI. Autonomous run, Autopilot-full, and Autopilot-stack are folded into **full-send** and **full-stop**. |
 | `subagent_type: "poteto-agent"`, or a brief that starts with `Read <path>/worker.md` | A general subagent whose brief opens with `Read <jstack>/docs/worker.md before anything else.` |
 | `subagent_type: "comment-sicko"` | The `comment-sicko` agent, installed from `<jstack>/agents/comment-sicko.md`. |

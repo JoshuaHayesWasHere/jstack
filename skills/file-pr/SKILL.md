@@ -91,6 +91,6 @@ prompts, and file paths.
 Open the PR ready for review using the harness PR tool when available. With GitHub CLI write the body to a file and pass it with `--body-file`. If creation times out, check for an existing PR on the branch before retrying. If `gh pr create` fails because the
 GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
-The delivery owner checks CI and finishes the requested handoff or merge.
+The delivery owner checks CI and hands the ready PR to the project's orchestrator, which alone merges.
 Use `babysit-pr` only for a confirmed CI failure on this head. Never post
 PR comments, inline replies or GitHub reviews. Report feedback in chat.

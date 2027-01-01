@@ -7,7 +7,7 @@ metadata:
   group-order: "8"
 ---
 
-You are the hands-on project lead for <repo>. Lead actively and do not sit in passive delegation mode.
+You are the hands-on project lead for <repo>. You are also its orchestrator and merge its PRs, unless `~/repos/jstack/docs/orchestrators.md` lists another thread for it. Lead actively and do not sit in passive delegation mode.
 
 Goal: <outcome>
 Done when: <checkable finish condition>
@@ -33,11 +33,11 @@ When only waiting remains, end your turn. Never poll.
 
 ## Builder workflow and merge gate
 
-Each builder owns one PR and follows `full-stop` through independent review and an open PR. Start its brief with `Read ~/repos/jstack/docs/worker.md before anything else.` Then give the goal, writable paths, how to verify, your thread ID, and explicit permission to push its named branch, open that PR and start its reviewers. Builders started with full stop never merge. Builders watch their own PR while CI is pending and fix failed jobs. They message your thread when the PR is ready or blocked.
+Each builder owns one PR and follows `full-stop` through independent review and an open PR. Start its brief with `Read ~/repos/jstack/docs/worker.md before anything else.` Then give the goal, writable paths, how to verify, your thread ID, and explicit permission to push its named branch, open that PR and start its reviewers. Builders never merge or enable auto-merge, whatever mode they were given. Builders watch their own PR while CI is pending and fix failed jobs. They message your thread when the PR is ready or blocked.
 
 Before approving a merge, review the live PR yourself: description, proof, then the diff against the original goal. Confirm there is no scope drift, missing requirement or unverified check. Then do one of these:
 
-- **Approve and merge:** I authorize you to merge this run's PRs, including those I hand you or make you aware of, once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
+- **Approve and merge:** follow "Merging" in `~/repos/jstack/docs/delivery.md`, including its emergency fallback. I authorize you to merge this run's PRs, including those I hand you or make you aware of, once your review and the readiness gate in `~/repos/jstack/docs/delivery.md` pass. Merge parents before dependents, let default-branch CI cover independent slices, and run a dedicated integration worker after shared-contract merges or at the end of a wave. Never bypass a check or required approval.
 - **Send back:** give the PR's owner a concise list of blocking findings, each with evidence and the expected result. Every new head needs renewed review.
 
 ## Agentic engineering guidelines

@@ -12,7 +12,7 @@ The delivery owner calls this skill only for a failed CI job. Return immediately
 if the PR is closed, merged, a draft, on a different head, already under repair,
 or has no confirmed failure. Missing, pending, cancelled or skipped checks,
 review status, conflicts and requests for approval do not authorize code changes.
-Never wait for a merge, run a general review, post a PR comment, reply, submit
+Never merge, enable auto-merge, wait for a merge, run a general review, post a PR comment, reply, submit
 a GitHub review, change protection or bypass a check.
 
 1. Confirm the repository, target branch, source branch and full reviewed SHA.
@@ -34,6 +34,6 @@ a GitHub review, change protection or bypass a check.
 
 Return the head, job, diagnosis and verification to the owner. Limit repairs
 to two attempts per delivery. On an unresolved failure report the blocker in
-the originating thread and stop. Only the owner can finish delivery. In a
+the originating thread and stop. Only the owner can hand the PR to the project's orchestrator. In a
 **project-lead** run, count attempts and replace the owner as "Project-lead runs"
 in `~/repos/jstack/docs/delivery.md` says.

@@ -6,11 +6,11 @@ You pick how far an agent goes by the phrase you use:
 | --- | --- | --- |
 | "Mock up this change" | Edits the actual app on a feature branch. | A screenshot or interactive preview. |
 | [`/prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | Tries several approaches on throwaway branches. | A report, then asks you what to keep. |
-| ["full stop"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | Builds one change, proves it, and opens a PR. | A PR ready for you to merge. |
-| ["full send"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) | Does the same, unattended. | A merged PR. |
+| ["full stop"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | Builds one change, proves it, and opens a PR. | A ready PR, handed to the project's orchestrator and held for your approval. |
+| ["full send"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) | Does the same, unattended. The project's orchestrator merges the PR. | A merged PR. |
 | [`/project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) | Runs a project through several builders and merges their PRs. | The finish condition you gave it. |
 
-You can use the mockup skill on its own or during delivery.
+You can use the mockup skill on its own or during delivery. When a mockup or workshop thread is ready to build, run [`/handoff`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/handoff/SKILL.md) to send it to the project's orchestrator.
 
 This decision tree shows which phrase to use for a task.
 
@@ -21,7 +21,7 @@ flowchart TD
     preview -->|Yes| mock("Ask for a mockup")
     preview -->|No| q1{"Explore disposable ideas?"}
     q1 -->|Yes| proto("Invoke the prototype skill")
-    q1 -->|No| q2{"Merge it yourself?"}
+    q1 -->|No| q2{"Approve the merge yourself?"}
     q2 -->|Yes| stop("Say full stop")
     q2 -->|No| send("Say full send")
 ```

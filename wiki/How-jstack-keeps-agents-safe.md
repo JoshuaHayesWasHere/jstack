@@ -2,15 +2,15 @@ An agent that works unattended needs clear limits. A question it asks while you 
 
 ## Each mode grants only what it names
 
-A mode lists what the agent may do without asking. When you request parallel work or an evaluation, the agent can start it without asking again. Workers inherit the task limits. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) may merge this task's PRs. [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) may open a PR but never merge. Typing [`/project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) lets the lead merge that run's PRs, including existing ones you hand over or make it aware of, while its builders never merge. [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) may never open a PR. These actions need separate authorization in every mode: deploys, deleted data, a force-push to a shared branch, and messages to people outside the run.
+A mode lists what the agent may do without asking. When you request parallel work or an evaluation, the agent can start it without asking again. Workers inherit the task limits. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) gets this task's PRs merged by the project's orchestrator, and never merges them itself. [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) may open a PR, which the orchestrator holds for your approval. Typing [`/project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) lets the lead merge that run's PRs, including existing ones you hand over or make it aware of, while its builders never merge. [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) may never open a PR. These actions need separate authorization in every mode: deploys, deleted data, a force-push to a shared branch, and messages to people outside the run.
 
 One rule has no exception. No agent may disable, skip, or soft-fail a check to get a green result. A disabled check stops guarding every case, not only the one it blocked.
 
 ## Subagents get less than their parent
 
-A mode often starts subagents to do parts of the work. Every subagent reads `docs/worker.md` first. It may not push, open a PR, close a PR, or merge unless its brief grants that for a named branch or PR.
+A mode often starts subagents to do parts of the work. Every subagent reads `docs/worker.md` first. It may not push, open a PR, or close a PR unless its brief grants that for a named branch or PR. It may never merge.
 
-When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds and pushes the change. The owner runs checks and retries and obtains independent review before opening the PR. The parent holds the only watcher and merges after the checks pass.
+When `full-send` runs several PRs, each PR gets an owner subagent. The owner builds and pushes the change. The owner runs checks and retries and obtains independent review before opening the PR. The parent holds the only watcher and hands the PR to the project's orchestrator after the checks pass. The orchestrator merges it.
 
 This flowchart shows one PR in a several-PR `full-send` run.
 
@@ -21,10 +21,13 @@ flowchart TD
     build --> verify("Owner runs checks and requests independent review")
     verify --> ready("Owner opens the reviewed PR")
     ready --> watch("Parent holds the only watcher on the PR")
-    watch --> merge("Parent merges")
+    watch --> hand("Parent hands the PR to the orchestrator")
+    hand --> merge("Orchestrator merges")
 ```
 
 In a `/project-lead` run, each builder has its own thread and watches its own PR. It sends questions and blockers to the lead, and the lead merges.
+
+[Shared delivery](https://github.com/JoshuaHayesWasHere/jstack/blob/main/docs/delivery.md#merging) has one emergency fallback for an orchestrator that is sluggish or blocked. Even then, the builder does not merge.
 
 ## Questions go where you see them
 

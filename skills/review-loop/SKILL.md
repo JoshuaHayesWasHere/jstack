@@ -60,7 +60,7 @@ For prepublication rechecks give the original rules, rubric and JSTACK_REVIEW fo
 
 ## 5. Stop and ship
 
-Finish private review and proof before filing. Never post PR feedback or GitHub reviews. Report model, rounds, score history, diff growth, fixes, declined findings, usage if available and push state in chat.
+Finish private review and proof before filing. Never post PR feedback or GitHub reviews. An approval never permits the PR's owner to merge. Report model, rounds, score history, diff growth, fixes, declined findings, usage if available and push state in chat.
 
 For in-thread GitHub publication in T3, run this skill's
 `scripts/record-t3 OWNER/REPO BRANCH REVIEW_THREAD [TARGET]` from the reviewed
