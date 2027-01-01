@@ -53,6 +53,8 @@ check "the emergency fallback keeps builders out" docs/delivery.md "coordinating
 check "a fallback merge is recorded" docs/delivery.md "reason in the project's status record"
 check "no brief lets a worker merge" docs/worker.md "^- Never merge, enable auto-merge or enter a merge queue"
 check "full send hands the merge to the orchestrator" skills/full-send/SKILL.md "Unless you are the project's orchestrator, never merge"
+check "a full-stop handoff keeps its merge approval" docs/delivery.md "merge grant only in full send mode"
+check "builders block inherited auto-merge in every mode" docs/delivery.md "builders disable any auto-merge"
 check "handoff waits for the user" skills/handoff/SKILL.md "Go on only after the user confirms in this thread"
 check "handoff stops without an orchestrator" skills/handoff/SKILL.md "no single clear match, stop and tell the user"
 check "the orchestrator keeps one workstream per handoff" docs/delivery.md "one workstream in the ledger per handoff ID"
