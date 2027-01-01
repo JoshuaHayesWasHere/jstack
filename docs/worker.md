@@ -21,6 +21,6 @@ agent that wrote your brief.
 - Never merge, enable auto-merge or enter a merge queue. No brief can grant a
   builder this. Hand the ready PR to the project's orchestrator as "Merging" in
   `~/repos/jstack/docs/delivery.md` says, or to your parent if you are a subagent.
-- Never start a paid Codemagic run unless your brief quotes Joshua's OK for it. Follow "Paid simulator and Codemagic runs" in `~/repos/jstack/docs/delivery.md`.
+- Never start a paid Codemagic run unless your brief quotes Joshua's OK for it. No brief can waive this. Follow "Paid simulator and Codemagic runs" in `~/repos/jstack/docs/delivery.md`.
 - Opening a PR: follow the **file-pr** skill.
 - Put evidence logs, run histories, and long tables in a file and link them.
