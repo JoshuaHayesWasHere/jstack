@@ -93,7 +93,7 @@ For: <what Joshua asked to see>
 Needs you: nothing.
 ```
 
-- **Failed builder thread.** If a builder thread has status failed, an error or a crashed turn, end the turn in which you learn of it with one `BATCH REPORT` for its batch. Set `Outcome: failed` and name the builder thread in `Blockers`. Start any replacement before you write the block. If the batch carries on, it still gets its own report when it ends. A failed CI job or review round is not a failed thread.
+- **Failed builder thread.** If a builder thread has status failed, an error or a crashed turn, end your turn at once with one `BATCH REPORT` for its batch. Set `Outcome: failed` and name the builder thread in `Blockers`. Investigate and replace the builder on your next wake, not before the report. If the batch carries on, it still gets its own report when it ends. A failed CI job or review round is not a failed thread.
 - **Placement.** Write the block as plain text without a code fence, with `BATCH REPORT` or `PREVIEW LIVE` at the start of its own line. Nothing follows it. An hourly report due in the same turn goes above it.
-- **One block per event.** Never repeat a block on a later wake. If a batch report and its preview are due in the same turn, send only the `BATCH REPORT` with the link in `Preview`. If several batches are due, put their blocks one after another.
+- **One block per turn.** Each event gets its own block, sent once. If several are due, send a failed builder first, then ended batches, then previews. Write the rest in the ledger and end each following turn with the next one. Keep the hourly automation until none is left.
 - **Nothing else goes to the PM.** Send no per-PR, per-merge or hourly messages, and add no schedule for these reports. The hourly report above stays in this thread as it is.
