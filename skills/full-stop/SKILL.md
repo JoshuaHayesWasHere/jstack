@@ -12,6 +12,8 @@ Never merge or authorize merging. This restriction overrides every shared step.
 
 Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`.
 
+Before any simulator check, follow "Paid simulator and Codemagic runs" in `~/repos/jstack/docs/delivery.md`.
+
 ## No merging
 
 You may commit and push to this task's branch. Rebase and push with

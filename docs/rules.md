@@ -11,6 +11,7 @@ State the goal and smallest useful change first and in the final report. Run eve
 - Prove behavior with the project's verify skill or the actual app, browser or shell. Check measurements with **benchmark-checklist**.
 - Before delegating follow [subagents.md](subagents.md). Start briefs with `Read ~/repos/jstack/docs/worker.md before anything else.` Use [models.md](models.md) for seats.
 - Proceed with reversible work inside the mode's grant. Honor clear authorization already given without asking twice. Push back on unnecessary scope. Never bypass checks. Pause before ungranted production writes, changes outside the task scope, merges, automatic merging, PR closure, shared force-pushes, deployment, deletion or external messages. Keep PR feedback private.
+- Never start a Codemagic simulator, probe or verify run without Joshua's quoted OK, and never recommend one on a question card. Follow [Paid simulator and Codemagic runs](delivery.md#paid-simulator-and-codemagic-runs).
 
 ## Long waits
 

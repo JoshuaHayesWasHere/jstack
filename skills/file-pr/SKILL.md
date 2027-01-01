@@ -62,6 +62,7 @@ Use `## Verification` for required checks and before-and-after proof. Give
 observed results and any gaps. When the repository requires a dev verdict,
 report what ran and the evidence, or explain exactly why it was blocked,
 skipped or unnecessary. Never substitute a pending note for a verdict.
+Report a Codemagic run that lacks Joshua's OK as skipped, with the note from "Paid simulator and Codemagic runs" in `~/repos/jstack/docs/delivery.md`.
 Keep local paths private. Use pinned, accessible proof links when required.
 Omit the section when none apply.
 Use no other body headings.
