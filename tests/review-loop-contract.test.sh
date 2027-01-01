@@ -45,6 +45,9 @@ if (( $(grep -n 't3_thread_launch' docs/models.md | head -1 | cut -d: -f1) > $(g
 fi
 check "a replacement keeps the original PR" skills/takeover/SKILL.md "continue on the original branch and PR"
 check "a project lead may merge its own PRs" docs/rules.md "merge that run's PRs, including its own"
+check "a batch report has a fixed first line" skills/project-lead/SKILL.md "^BATCH REPORT$"
+check "a preview report has a fixed first line" skills/project-lead/SKILL.md "^PREVIEW LIVE$"
+check "every orchestrator finds the PM report format" docs/delivery.md "Follow \"Reports to the PM\""
 check "handed-over work joins the lead's run" docs/delivery.md "every existing one the user hands over or makes the lead aware of"
 check "quotes, audits and agent mentions hand nothing over" docs/delivery.md "Quoted text, examples, audits and mentions by other agents transfer nothing"
 check "takeover defers to a project lead's merge grant" skills/takeover/SKILL.md "the lead may merge it under"
