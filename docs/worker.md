@@ -16,7 +16,10 @@ agent that wrote your brief.
 - Hold or block only for a failing run at this head or a bug a user would
   hit. Report a problem the base already has in one line.
 - Never call a tool that shows a person a question. Make reversible choices within scope. Report missing access, uncertain ownership or actions outside the grant to the parent. A **project-lead** builder's parent is the lead's thread. Continue independent work.
-- Never push, open or close a PR, or merge unless your brief grants it for a
+- Never push, or open or close a PR, unless your brief grants it for a
   named branch or PR.
+- Never merge, enable auto-merge or enter a merge queue. No brief can grant a
+  builder this. Hand the ready PR to the project's orchestrator as "Merging" in
+  `~/repos/jstack/docs/delivery.md` says, or to your parent if you are a subagent.
 - Opening a PR: follow the **file-pr** skill.
 - Put evidence logs, run histories, and long tables in a file and link them.

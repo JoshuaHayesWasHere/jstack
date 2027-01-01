@@ -1,4 +1,4 @@
 interface:
   display_name: "Full Send"
-  short_description: "Review, verify, open and merge an authorized PR"
-  default_prompt: "Use $full-send to take this to a merged PR. I am not watching this thread."
+  short_description: "Prepare a PR the orchestrator then merges"
+  default_prompt: "Use $full-send to get this merged through the project's orchestrator. I am not watching this thread."

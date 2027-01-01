@@ -12,6 +12,8 @@
 | `docs/worker.md` | Instructions for each worker. |
 | `docs/delivery.md`, `docs/ci.md` | Shared PR steps and the procedure for pending or incomplete checks. |
 | `docs/models.md` | The model for each role. See [[Models and seats]]. |
+| `docs/orchestrators.example.md` | The published template for the orchestrator map. |
+| `docs/orchestrators.md` | The live map from each project to its orchestrator thread. Not tracked, because it names private projects. |
 | `docs/harness/` | Maps pstack's Cursor names to Claude Code, Codex, Cursor, and Antigravity. |
 | `scripts/worktree-audit.sh` | Sorts worktrees into cleanup buckets. |
 | `scripts/publish-wiki` | Copies `wiki/` to the GitHub wiki. |

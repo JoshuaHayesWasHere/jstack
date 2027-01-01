@@ -2,7 +2,8 @@
 
 The delivery owner alone handles pending CI. In T3, read the live head and checks first.
 If checks are still pending use `watch_pull_request` with the full PR `url`
-and `until: "merged"` for an authorized merge or `until: "checks"` for handoff.
+and `until: "checks"`. Only the project's orchestrator uses `until: "merged"`,
+for a PR it is about to merge.
 Never pass a PR number by itself.
 Confirm `watching: true` before ending the turn. If registration fails, correct
 the arguments or report the blocker. On a wake, reread the actual jobs and

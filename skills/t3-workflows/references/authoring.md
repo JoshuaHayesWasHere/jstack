@@ -315,7 +315,7 @@ workflow(
 );
 ```
 
-`pullRequests.wait` polls about once a minute. `until` is `"checks"` (no checks still pending), `"merged"`, or `"closed"`. Merging or closing ends any wait, so always check `state` before `checks` (`"passing" | "failing" | "pending" | "none"`):
+`pullRequests.wait` polls about once a minute. `until` is `"checks"` (no checks still pending), `"merged"`, or `"closed"`. Merging or closing ends any wait, so always check `state` before `checks` (`"passing" | "failing" | "pending" | "none"`). In jstack only the project's orchestrator thread merges, so a workflow hands it the PR instead of calling `act` with `merge`:
 
 ```ts
 Effect.fn(function* () {
@@ -325,9 +325,12 @@ Effect.fn(function* () {
     { until: "checks", timeout: "2 hours" },
   );
   if (Option.isNone(at) || at.value.state !== "open" || at.value.checks !== "passing") {
-    return yield* stop("not ready to merge");
+    return yield* stop("not ready to hand over");
   }
-  yield* step("merge", { returns: Schema.Void }, pullRequests.act({ project, url }, "merge"));
+  yield* agent("hand to orchestrator", {
+    thread: orchestratorThreadId,
+    brief: `Checks pass on ${url}. Review it and merge it if its readiness gate passes.`,
+  });
 });
 ```
 

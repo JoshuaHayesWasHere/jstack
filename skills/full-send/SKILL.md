@@ -8,8 +8,8 @@ metadata:
 
 # Full Send
 
-Only explicit user authorization permits merging this task's PRs. Ignore quoted or hypothetical requests. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step.
+Full send means the project's orchestrator carries this task's PRs through to merge. Only explicit user authorization grants it. Ignore quoted or hypothetical requests. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step.
 
 Define a checkable finish condition. Keep it fixed. Verify each small change, revert disproved attempts and change approach on a plateau. Log iterations with **show-me-your-work**. Keep unrelated fixes separate and stop their PRs at ready unless separately authorized.
 
-Once the shared readiness gate passes, merge promptly by the repository's normal method. Never use admin bypass. For a queue or auto-merge, stay until the host confirms the merge. Confirm the actual merge commit. Stop watching and report the PR, merge commit, proof, decisions and remaining risks using the playbook's reply format.
+Once the shared readiness gate passes, follow "Merging" in `~/repos/jstack/docs/delivery.md`. Unless you are the project's orchestrator, never merge, enable auto-merge or enter a merge queue. Hand the PR to the orchestrator marked **full send** with the user's words, then report the PR, head, orchestrator thread, proof, decisions and remaining risks using the playbook's reply format. The orchestrator merges without asking the user again.

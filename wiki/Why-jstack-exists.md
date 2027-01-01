@@ -12,7 +12,7 @@ pstack, from Lauren Tan, has depth. Its 24 principles say how to think about a c
 
 tstack, from Theo Browne, has the shape for unattended work. [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) takes a change to a merged PR with nobody watching. It proves the change, gets a review, files the PR, watches CI, and merges. tstack is small and works in Claude Code and Codex. It has no principles or playbooks. It assumes the agent already knows how to build the change.
 
-jstack keeps tstack's shape and gives it pstack's depth. `poteto-mode` is not in jstack. The in-thread modes read the shared rules and principle index in `docs/rules.md`. Parents use `docs/subagents.md` and workers read `docs/worker.md`. Its playbooks became the first step of `full-send` and [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md).
+jstack keeps tstack's shape and gives it pstack's depth. One thing differs: the project's orchestrator merges, not the agent that built the change. `poteto-mode` is not in jstack. The in-thread modes read the shared rules and principle index in `docs/rules.md`. Parents use `docs/subagents.md` and workers read `docs/worker.md`. Its playbooks became the first step of `full-send` and [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md).
 
 ## Three modes, one dial
 
@@ -23,8 +23,8 @@ tstack had two endpoints: merged, or ready to merge. Neither one covers the work
 The three modes form one dial. The phrase you say decides how far the agent goes and what it may do on the way:
 
 1. Invoke the prototype skill to explore ideas and decide which branches to keep.
-2. "full stop" builds and stops before the merge.
-3. "full send" builds and merges.
+2. "full stop" builds, then the project's orchestrator holds the PR for your approval.
+3. "full send" builds, then the orchestrator merges.
 
 A route you promote from a prototype becomes a "full stop" or "full send" run on the same branch.
 

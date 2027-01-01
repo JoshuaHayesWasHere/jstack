@@ -2,8 +2,8 @@ Use this guide to take a change to a pull request with the [`full stop`](https:/
 
 ## Pick the mode
 
-- If you want to review and merge the PR yourself, say "full stop".
-- If you want the agent to merge it without you, say "full send".
+- If you want to approve the PR before it merges, say "full stop".
+- If you want it merged without you, say "full send". The project's orchestrator thread does the merge, not the agent that built it.
 - If you do not yet know what to build, invoke the prototype skill instead. See [[Your first prototype]].
 
 ## Give the task
@@ -17,7 +17,7 @@ Use this guide to take a change to a pull request with the [`full stop`](https:/
 
 3. Leave the agent to work. It does not need you unless it asks a question.
 
-This flowchart shows a `full stop` run from your message to your merge.
+This flowchart shows a `full stop` run from your message to the merge.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -25,9 +25,10 @@ flowchart TD
     ask("You state the change and say full stop") --> build("Agent picks a playbook, finishes the change, runs no-comments, and proves it")
     build --> review("Review the pushed branch for APPROVE, zero blockers or shoulds, and at least 9/10 by default")
     review --> pr("Agent files the verified PR and checks CI")
-    pr --> gate("Agent checks the shared readiness gate and stops")
-    gate --> report("Agent reports the PR link, head commit, proof, and review outcome")
-    report --> merge("You merge when you agree")
+    pr --> gate("Agent checks the shared readiness gate")
+    gate --> report("Agent hands the PR to the orchestrator, reports and stops")
+    report --> approve("You tell the orchestrator to merge")
+    approve --> merge("Orchestrator merges")
 ```
 
 The agent picks a playbook, such as [Bug fix](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/bug-fix.md) or [Feature](https://github.com/JoshuaHayesWasHere/jstack/blob/main/playbooks/feature.md), and copies its steps into a todo list. You see the list in its first reply.
@@ -42,7 +43,7 @@ The agent asks only when it cannot continue alone. It uses the harness's questio
 
 ## Read the handoff
 
-- After "full stop", the final message has the PR link, the head commit, the proof, and the review outcome. The PR is open and not merged. Merge it when you agree.
-- After "full send", the final message has the PR link, the merge commit, the proof, and each decision the agent made for you.
+- After "full stop", the final message has the PR link, the head commit, the proof, and the review outcome. The PR is open and not merged, and the project's orchestrator has it. Tell the orchestrator to merge it when you agree.
+- After "full send", the final message has the PR link, the orchestrator thread, the proof, and each decision the agent made for you. The orchestrator reports the merge commit.
 
 Both modes write the PR description in the shape on [[PR descriptions]]. For the rights each mode has, see [[Modes]]. For the steps a playbook runs, see [[Playbooks]].

@@ -2,7 +2,9 @@
 
 In a **project-lead** run, "Project-lead runs" in `~/repos/jstack/docs/delivery.md` replaces the CI, ownership and post-merge rules below.
 
-Stack only dependent changes. Land parents first. After each merge, confirm the child targets the intended base and recheck the integrated result before proceeding. Stop at the first blocked dependency. Independent PRs can continue.
+Only the project's orchestrator merges, as "Merging" in `~/repos/jstack/docs/delivery.md` says. If you coordinate these PRs and are not the orchestrator, hand it each ready PR with the order they must land in.
+
+Stack only dependent changes. The orchestrator lands parents first. After each merge, it confirms the child targets the intended base and rechecks the integrated result before proceeding. It stops at the first blocked dependency. Independent PRs can continue.
 
 - **One owner per PR.** Keep existing owners. When authorized, assign an unowned PR
   to a worker for its remaining steps. Its brief grants push and PR
@@ -11,7 +13,7 @@ Stack only dependent changes. Land parents first. After each merge, confirm the 
 - **After review and verification**, have the owner open it with `file-pr`.
   You own delivery. Check CI on the current head and invoke `babysit-pr` only for
   a failed job. A delegated child never watches or merges a PR. Keep all
-  feedback private. Merge each authorized PR when its dependencies have landed and its own gate passes.
+  feedback private. The orchestrator merges each authorized PR when its dependencies have landed and its own gate passes.
 - **Each owner runs verification and retries in the owning thread.** Reuse matching evidence. Delegate independent review only.
   Recheck affected behavior after a fix. Every new head needs approval.
 - **Block only for what you can show**: a failing run at the head, a bug a

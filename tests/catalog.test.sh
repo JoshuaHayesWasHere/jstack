@@ -75,6 +75,10 @@ if git ls-files --error-unmatch settings.json >/dev/null 2>&1; then
     echo 'Keep live settings private. Edit settings.example.json instead.' >&2
     exit 1
 fi
+if git ls-files --error-unmatch docs/orchestrators.md >/dev/null 2>&1; then
+    echo 'Keep the live orchestrator map private. Edit docs/orchestrators.example.md instead.' >&2
+    exit 1
+fi
 if git grep -n $'\u2014' -- '*.md' '*.mdc' '*.yaml'; then
     echo 'Replace em dashes in instructions.' >&2
     exit 1
