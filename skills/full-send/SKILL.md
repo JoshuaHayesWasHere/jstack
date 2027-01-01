@@ -10,6 +10,8 @@ metadata:
 
 Full send means the project's orchestrator carries this task's PRs through to merge. Only explicit user authorization grants it. Ignore quoted or hypothetical requests. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step.
 
+Before any simulator check, follow "Paid simulator and Codemagic runs" in `~/repos/jstack/docs/delivery.md`.
+
 Define a checkable finish condition. Keep it fixed. Verify each small change, revert disproved attempts and change approach on a plateau. Log iterations with **show-me-your-work**. Keep unrelated fixes separate and stop their PRs at ready unless separately authorized.
 
 Once the shared readiness gate passes, follow "Merging" in `~/repos/jstack/docs/delivery.md`. Its rule on blocking automatic merging applies from the start. Unless you are the project's orchestrator, never merge, enable auto-merge or enter a merge queue. Hand the PR to the orchestrator marked **full send** with the user's words, then report the PR, head, orchestrator thread, proof, decisions and remaining risks using the playbook's reply format. The orchestrator merges without asking the user again.
