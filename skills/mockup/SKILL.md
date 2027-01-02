@@ -8,9 +8,10 @@ metadata:
 
 # Mockup
 
-Let the user try the real app with only their change in it, then ship that
-same code. Everything outside the request stays as it is. Take creative
-liberty only within the part the user opened up for design.
+Let the user try the real app with only their change in it, then hand that
+same code to the project's orchestrator to ship. Everything outside the request
+stays as it is. Take creative liberty only within the part the user opened up
+for design.
 
 This skill covers how a mockup is made and judged. The project's own mockup
 skill covers how to run and share the app. Find it as `mockup-<project>` in
@@ -40,8 +41,8 @@ For a small, exact edit such as wording, color or spacing, before and after
 screenshots are enough. Send the link too when there is one.
 
 For each revision repeat steps 3 to 5 and send the same link. Use a new one if
-the old link or embed can still show the previous version. Run type checks and
-the affected tests when the user asks to ship, not on each revision.
+the old link or embed can still show the previous version. Leave type checks and
+tests to the builders.
 
 If the project has no mockup skill, run the app and share a link the user's
 device can open, never `localhost`. Suggest adding a project skill once the
@@ -49,5 +50,11 @@ setup has been needed twice. Never build a standalone copy, mount components
 in a separate page or layer controls over a screenshot. If the real app cannot
 be shared, send screenshots of it and say why.
 
-A mockup ends at the preview. Do not push or open a PR. If the user asks to
-ship, continue from the same code under the delivery rules.
+A mockup ends at the preview. Do not push or open a PR. When the user explicitly
+approves building or shipping it, such as "Good, send this", "full send" or
+"Implement this and pass off to orchestrator", run [handoff](../handoff/SKILL.md)
+right away. Do not ask again and do not build it here. Approval of the look alone,
+such as "looks good", is not a request to ship.
+
+If this thread is the project's orchestrator, or already owns the change as its
+builder through a brief or an open PR, continue under the delivery rules instead.

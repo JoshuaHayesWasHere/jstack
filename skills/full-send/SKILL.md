@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Continue delivery when the user requests full send. Exclude mentions, audits and quoted instructions.
+description: Continue delivery when the user requests full send. Exclude mentions, audits, quoted instructions and mockup or workshop threads, which use handoff.
 metadata:
   group: Modes
   group-order: "1"
@@ -8,7 +8,7 @@ metadata:
 
 # Full Send
 
-Full send means the project's orchestrator carries this task's PRs through to merge. Only explicit user authorization grants it. Ignore quoted or hypothetical requests. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step.
+Full send means the project's orchestrator carries this task's PRs through to merge. Only explicit user authorization grants it. Ignore quoted or hypothetical requests. In a mockup or workshop thread that does not already own the change as its builder or orchestrator, run [handoff](../handoff/SKILL.md) instead and stop here. Read `~/repos/jstack/docs/rules.md` then `~/repos/jstack/docs/delivery.md`. Start at the first unfinished step.
 
 Define a checkable finish condition. Keep it fixed. Verify each small change, revert disproved attempts and change approach on a plateau. Log iterations with **show-me-your-work**. Keep unrelated fixes separate and stop their PRs at ready unless separately authorized.
 

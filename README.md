@@ -14,7 +14,7 @@ behind the design. Its source is [`wiki/`](wiki/). To publish changes, run
 
 ## Skills
 
-Ask for a [mockup](skills/mockup/SKILL.md) to see a UI change in the real app on a feature branch. Invoke [prototype](skills/prototype/SKILL.md) explicitly for disposable experiments.
+Ask for a [mockup](skills/mockup/SKILL.md) to see a UI change in the real app on a feature branch. In T3, say "Good, send this" to [hand it off](skills/handoff/SKILL.md) for implementation and merge. The workshop settles after the transfer. Invoke [prototype](skills/prototype/SKILL.md) explicitly for disposable experiments.
 
 Skills live flat in `skills/<name>/`, because they open each other by
 relative path. jstack has three layers:
