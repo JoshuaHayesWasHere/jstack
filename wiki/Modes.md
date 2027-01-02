@@ -2,6 +2,8 @@ The three modes read `docs/rules.md` before their first step. PR work defaults t
 
 For a preview of an existing app change, ask for a **mockup**. The agent edits the app on a feature branch, compares the same screen before and after, and returns a screenshot or working preview. The branch stays available for further edits. Only an explicit request to use the prototype skill starts disposable experiments.
 
+In a T3 workshop, approving the design alone keeps the preview open. Asking the workshop to hand it off for implementation lets the orchestrator merge once checks pass, unless you hold the merge. The workshop settles after sending. See [[Ship a change]] for release approvals.
+
 | | [`prototype`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/prototype/SKILL.md) | [`full-stop`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-stop/SKILL.md) | [`full-send`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) |
 | --- | --- | --- | --- |
 | Phrase | `$prototype` or `/prototype` | "full stop" | "full send" |

@@ -54,7 +54,7 @@ Run the team by these.
 
 ## Cadence
 
-At the start, create an hourly T3 automation bound to this thread, and disable or delete it as soon as `Done when:` is met or the run is stopped. When I ask you to pause, follow `~/repos/jstack/playbooks/pause-safely.md`. Keep the queue, owners, PRs, decisions, dead ends and bottlenecks in a ledger file outside the repo, and reread it on every wake.
+At the start, create an hourly T3 automation bound to this thread, and disable or delete it as soon as `Done when:` is met or the run is stopped. When I ask you to pause, follow `~/repos/jstack/playbooks/pause-safely.md`. Keep the queue, owners, PRs, decisions, dead ends and bottlenecks in a ledger file outside the repo, and reread it on every wake. Post its absolute path in this thread. Track each handoff in it as "Handoffs" in `~/repos/jstack/docs/delivery.md` says.
 
 Every hour, post a brief report:
 

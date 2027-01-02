@@ -55,7 +55,9 @@ check "no brief lets a worker merge" docs/worker.md "^- Never merge, enable auto
 check "full send hands the merge to the orchestrator" skills/full-send/SKILL.md "Unless you are the project's orchestrator, never merge"
 check "a full-stop handoff keeps its merge approval" docs/delivery.md "merge grant only in full send mode"
 check "builders block inherited auto-merge in every mode" docs/delivery.md "builders disable any auto-merge"
-check "handoff waits for the user" skills/handoff/SKILL.md "Go on only after the user confirms in this thread"
+check "mockup routes delivery to handoff" skills/mockup/SKILL.md 'handoff/SKILL.md'
+check "handoff deduplicates retries" skills/handoff/SKILL.md 'clientRequestId'
+check "handoff settles the workshop" skills/handoff/SKILL.md 't3_thread_organize'
 check "handoff stops without an orchestrator" skills/handoff/SKILL.md "no single clear match, stop and tell the user"
 check "the orchestrator keeps one workstream per handoff" docs/delivery.md "one workstream in the ledger per handoff ID"
 check "tests do not grant production writes" docs/delivery.md "excludes production writes"
@@ -69,7 +71,7 @@ fi
 
 if ((fails)); then echo "$fails failed"; exit 1; fi
 
-for retired in direct-workflow direct-task '[[Durable workflows]]' 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session'; do
+for retired in direct-workflow direct-task '[[Durable workflows]]' 'prefer handing it to a durable workflow' 'full request verbatim' 'every later directive' 'Send the round 1 brief' 'observed yourself in this session' 'Go on only after the user confirms in this thread' 'Message the workshop thread when'; do
     if grep -rinF --include='*.md' "$retired" docs skills playbooks wiki README.md UPSTREAM.md; then
         echo "FAIL stale delivery instruction: $retired"
         exit 1

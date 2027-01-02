@@ -10,7 +10,7 @@ You pick how far an agent goes by the phrase you use:
 | ["full send"](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/full-send/SKILL.md) | Does the same, unattended. The project's orchestrator merges the PR. | A merged PR. |
 | [`/project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) | Runs a project through several builders and merges their PRs. | The finish condition you gave it. |
 
-You can use the mockup skill on its own or during delivery. When a mockup or workshop thread is ready to build, run [`/handoff`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/handoff/SKILL.md) to send it to the project's orchestrator.
+In a T3 workshop, say "Good, send this" to approve implementation and merge. The [handoff](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/handoff/SKILL.md) runs automatically and the workshop settles. See [[Ship a change]] for how to revise the design or hold the merge.
 
 This decision tree shows which phrase to use for a task.
 

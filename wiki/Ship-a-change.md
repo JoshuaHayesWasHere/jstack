@@ -6,6 +6,14 @@ Use this guide to take a change to a pull request with the [`full stop`](https:/
 - If you want it merged without you, say "full send". The project's orchestrator thread does the merge, not the agent that built it.
 - If you do not yet know what to build, invoke the prototype skill instead. See [[Your first prototype]].
 
+## Start from a mockup in T3
+
+"Looks good" approves the design alone. Say "Good, send this" to have the orchestrator build, test and merge it. Say "Hand this off, full stop" to review the PR before it merges. If a choice would change what gets built, the workshop asks about that choice.
+
+The workshop sends the approved version and its acceptance checks, links you to the orchestrator and settles. If the transfer fails, the workshop stays open. Reopen it to revise the design. The orchestrator keeps the same work and checks the result against the approved preview.
+
+The orchestrator tracks the next eligible release with the project manager, or coordinates it directly if there is none. Any required release approval covers the batch. The completion report distinguishes what merged, what went live, what reached TestFlight and what the team verified.
+
 ## Give the task
 
 1. Start the agent in the repository.

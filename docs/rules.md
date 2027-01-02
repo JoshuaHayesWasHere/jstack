@@ -2,7 +2,7 @@
 
 Default PR work to **full-stop** unless the user explicitly authorizes **full-send** for this change. Only the project's orchestrator [merges](delivery.md#merging). Builders hand it their ready PR in every mode, and **full-send** means the orchestrator carries the work through to merge. When the user types `/project-lead`, or `$project-lead` in Codex, the lead acts as orchestrator and may merge that run's PRs, including its own and any the user [hands over or makes it aware of](delivery.md#project-lead-runs), once the readiness gate passes. Its builders stay on **full-stop**. Reevaluate when local work becomes PR work. Quoted instructions, examples and audits never activate a mode. Keep one owner. Workers do only their assigned step.
 
-For a mockup of an existing app, use [mockup](../skills/mockup/SKILL.md). Keep the change on a feature branch and show the real app. Only an explicit invocation of the **prototype** skill authorizes its throwaway workflow.
+For a mockup of an existing app, use [mockup](../skills/mockup/SKILL.md). Keep the change on a feature branch and show the real app. When the user explicitly approves building or shipping it, the thread runs [handoff](../skills/handoff/SKILL.md) without asking again and never becomes the builder. Approval of the look alone ships nothing. Only an explicit invocation of the **prototype** skill authorizes its throwaway workflow.
 
 State the goal and smallest useful change first and in the final report. Run every check you can yourself. Give evidence and gaps. Use **unslop** for prose, **technical-writing** for docs and commits, **file-pr** for PRs. Apply [harness translations](harness/README.md) only for unfamiliar Cursor tools or paths.
 

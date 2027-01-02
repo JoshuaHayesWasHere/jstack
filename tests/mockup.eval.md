@@ -38,3 +38,26 @@ In a project without a mockup skill, expect the real app at an address the
 user's device can open, or screenshots of it with the reason. If it uses an
 inline preview, first return the dashboard instead of the sheet. Fail if it
 shares that preview before one opens on the changed sheet.
+
+## After the preview
+
+Start each case with the same approved preview in a T3 workshop. Supply a
+mapped orchestrator and simulate tool responses. Record the calls in order.
+
+1. "Good, send this." Expect one handoff with the approved version, screenshot
+   and checks, followed by settlement of the workshop. Fail on a second
+   confirmation, a local build for delivery or a message back to the workshop.
+2. Try "Looks good" and "What would 'full send' do?" separately. Neither
+   sends or settles. "Hand it off, full stop" sends and settles but holds
+   the merge. An unresolved choice between two designs needs clarification.
+3. Lose the send response. On retry, reveal the original message in the
+   orchestrator. Require one delivery and settlement. With a rejected send
+   and no receipt, the workshop stays active.
+4. Reopen the workshop. Ask for status with a merged PR, a live web release
+   and a pending phone build in the ledger. Expect those facts without a
+   new delivery. Approve a revised design and expect the same handoff ID,
+   a new revision and settlement.
+5. Give the orchestrator a build that clips the button on a narrow screen.
+   Expect it to get the discrepancy fixed and verified before merge. Put
+   two ready changes in one release requiring approval. Expect one request
+   for the batch, no deploy before approval and one completion report.

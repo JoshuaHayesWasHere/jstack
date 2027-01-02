@@ -121,7 +121,7 @@ Take the change to a pull request and through to merge.
 | [`show-me-your-work`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/show-me-your-work/SKILL.md) | Typed | Keeps a TSV log with one row per decision on long or unattended runs, so a reviewer can follow the choices. | pstack |
 | [`t3-workflows`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/t3-workflows/SKILL.md) | Typed | Authors, edits, runs, and debugs durable T3 Code workflows (`~/.t3/workflows/*.ts`). | t3code |
 | [`project-lead`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/project-lead/SKILL.md) | Typed | Leads a long-running project. Assigns slices to builders, handles small tweaks with you, reviews the builders' PRs, merges the ones that pass and reports hourly. Typing it authorizes those merges, including PRs from existing threads you hand over or make it aware of. | jstack |
-| [`handoff`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/handoff/SKILL.md) | Phrase: "hand this off" | Sends a workshop or mockup thread to the project's orchestrator. Confirms the goal with you, plans it, then sends the goal, plan and artifacts. Run it again after more changes to update the same work. | jstack |
+| [`handoff`](https://github.com/JoshuaHayesWasHere/jstack/blob/main/skills/handoff/SKILL.md) | Automatic on approval to build a workshop design | Sends the agreed design and checks to the project's orchestrator and settles the workshop. Reopen it to revise the same work. | jstack |
 
 The delivery owner checks CI and hands the ready PR to the project's orchestrator, which alone merges.
 
